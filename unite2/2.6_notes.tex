@@ -1,0 +1,135 @@
+\documentclass{mmebernatchez}
+\lecon{2.6}\titrelecon{La résolution d'inéquations polynomiales}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\newcommand{\droite}[1]{\begin{tikzpicture}[x=0.6cm]\draw[-{Stealth[length=5pt]}] (-1.5,0)--(10.6,0);\foreach \k in {-1,...,10}{\draw (\k,0.08)--(\k,-0.08) node[below,font=\scriptsize]{$\k$};}#1\end{tikzpicture}}
+\begin{document}
+
+\partie{A}{Introduction aux inéquations}
+
+\begin{minipage}[t]{0.4\linewidth}\vspace{0pt}
+\begin{tikzpicture}\begin{axis}[mmeb,width=5.6cm,height=5cm,xmin=-9,xmax=5,ymin=-18,ymax=14,xtick={-6,-4,-2,2,4},ytick={-16,-8,8}]
+\addplot[domain=-8.5:4.5,samples=100]{x^2+4*x-12};
+\draw[dashed,encre!50] (axis cs:-6,-18)--(axis cs:-6,14);\draw[dashed,encre!50] (axis cs:2,-18)--(axis cs:2,14);
+\node[font=\scriptsize] at (axis cs:-4.6,11) {$y=x^2+4x-12$};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\linewidth}\vspace{2pt}
+La forme factorisée est $y=(x+6)(x-2)$ : les zéros sont $-6$ et $2$. De gauche à droite le long de l'axe des $x$ :
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item la fonction est \textbf{positive} lorsque $x<-6$ ;
+\item la fonction est \textbf{négative} lorsque $-6<x<2$ ;
+\item la fonction est \textbf{positive} lorsque $x>2$.
+\end{itemize}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|c|}\hline
+Intervalle & $x<-6$ & $-6<x<2$ & $x>2$\\\hline
+Signe de la fonction & $+$ & $-$ & $+$\\\hline
+\end{tabular}
+\end{minipage}
+
+\begin{aretenir}
+Une \textbf{inéquation polynomiale} est obtenue en remplaçant le signe $=$ d'une équation polynomiale par un signe d'inégalité ($<$, $\le$, $>$, $\ge$).\par
+Les zéros réels d'une fonction polynomiale (les abscisses à l'origine) divisent l'axe des $x$ en \blanc{2.4cm}{intervalles} où la fonction est soit positive, soit négative.
+\end{aretenir}
+
+\begin{exemple}[Inéquations et droites numériques]
+Écris une inéquation (et l'intervalle) qui correspond à chaque droite numérique.\par\vspace{3pt}
+a) \droite{\draw[bleu,line width=2pt,-{Stealth[length=6pt]}] (4,0)--(-1.4,0);\fill[bleu] (4,0) circle (3pt);} \quad \rouge{$x\le4$ \ ou \ $]-\infty\,;4]$}\par\vspace{4pt}
+b) \droite{\draw[bleu,line width=2pt] (3,0)--(9,0);\fill[bleu] (3,0) circle (3pt);\draw[bleu,line width=1pt,fill=white] (9,0) circle (3pt);} \quad \rouge{$3\le x<9$ \ ou \ $[3\,;9[$}
+\end{exemple}
+
+\partie{B}{Résoudre une inéquation à partir du graphique}
+
+\begin{exemple}[Lire le graphique]
+\begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
+\begin{tikzpicture}\begin{axis}[mmeb,width=6cm,height=5.2cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-3,-2,-1,1,2,3,4},ytick={-4,-2,2,4}]
+\addplot[domain=-4.6:4.9,samples=120]{0.1*(x-1)*(x+3)*(x-4)};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.53\linewidth}\vspace{4pt}
+Voici le graphique de $f(x)=0{,}1(x-1)(x+3)(x-4)$.\par\vspace{3pt}
+a) Résous $f(x)<0$.
+\rep{40pt}{$x<-3$ ou $1<x<4$ \qquad $]-\infty\,;-3[\ \cup\ ]1\,;4[$}
+b) Résous $f(x)\ge0$.
+\rep{40pt}{$-3\le x\le1$ ou $x\ge4$ \qquad $[-3\,;1]\ \cup\ [4\,;+\infty[$}
+\end{minipage}
+\end{exemple}
+
+\partie{C}{Résoudre des inéquations linéaires}
+
+\begin{aretenir}
+On résout une inéquation linéaire comme une équation, \textbf{sauf} : quand on multiplie ou divise les deux côtés par un nombre \blanc{1.8cm}{négatif}, il faut \blanc{1.8cm}{inverser} le symbole d'inégalité.
+\end{aretenir}
+
+\begin{exemple}[Inéquations linéaires]
+a) $x-8\ge3$ \qquad b) $-4-2x<12$
+\rep{55pt}{a) $x\ge11$ \qquad b) $-2x<16$ \ $\Rightarrow$ \ $x>-8$ \ (on inverse en divisant par $-2$)}
+\end{exemple}
+
+\partie{D}{Résoudre des inéquations de degré 2 et plus}
+
+\begin{aretenir}
+\begin{enumerate}[leftmargin=18pt,itemsep=1pt]
+\item Déplace tous les termes d'un côté de l'inéquation (l'autre côté vaut $0$).
+\item Factorise le polynôme pour trouver les zéros.
+\item Trouve les intervalles où la fonction est positive ou négative :\par
+\textbf{Méthode 1} : esquisse le graphique (zéros, degré, coefficient dominant) ;\par
+\textbf{Méthode 2} : un \textbf{tableau des signes} : les zéros divisent l'axe en intervalles ; un point d'essai dans chaque intervalle donne le signe de chaque facteur ; on multiplie les signes.
+\end{enumerate}
+\end{aretenir}
+
+\begin{exemple}[Deux méthodes]
+Résous $2x^2+3x-9>0$.
+\rep{35pt}{$(2x-3)(x+3)>0$ : zéros $-3$ et $\frac32$ ; coefficient dominant positif, degré $2$.}
+\begin{minipage}[t]{0.45\linewidth}\vspace{0pt}
+\textbf{Méthode 1 :} graphique\par
+\grillegraphe{width=5.8cm,height=4.4cm,xmin=-6,xmax=4,ymin=-12,ymax=14,xtick={-4,-3,-2,-1,1,2,3},ytick={-8,-4,4,8,12}}{\addplot[domain=-5:3.5,samples=80]{2*x^2+3*x-9};\addplot[reponse,line width=2.5pt,domain=-6:-3]{0};\addplot[reponse,line width=2.5pt,domain=1.5:4]{0};}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\linewidth}\vspace{0pt}
+\textbf{Méthode 2 :} tableau des signes\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|l|c|c|c|}\hline
+ & $x<-3$ & $-3<x<\frac32$ & $x>\frac32$\\\hline
+Point d'essai & \rouge{$-4$} & \rouge{$0$} & \rouge{$2$}\\\hline
+$x+3$ & \rouge{$-$} & \rouge{$+$} & \rouge{$+$}\\\hline
+$2x-3$ & \rouge{$-$} & \rouge{$-$} & \rouge{$+$}\\\hline
+Signe global & \rouge{$+$} & \rouge{$-$} & \rouge{$+$}\\\hline
+\end{tabular}
+\end{minipage}
+\rep{25pt}{$x<-3$ ou $x>\frac32$ \qquad $]-\infty\,;-3[\ \cup\ ]\frac32\,;+\infty[$}
+\end{exemple}
+
+\begin{exemple}[Une inéquation cubique]
+Résous $-2x^3-6x^2+12x+16\le0$.
+\rep{90pt}{On divise par $-2$ (on inverse) : $x^3+3x^2-6x-8\ge0$\par
+Facteurs de $-8$ : $f(-1)=-1+3+6-8=0$, donc $x+1$ est un facteur.\par
+$(x+1)(x^2+2x-8)\ge0$ \ $\Rightarrow$ \ $(x+1)(x+4)(x-2)\ge0$ ; zéros $-4$, $-1$, $2$}
+\renewcommand{\arraystretch}{1.35}
+\begin{center}\begin{tabular}{|l|c|c|c|c|}\hline
+ & $x<-4$ & $-4<x<-1$ & $-1<x<2$ & $x>2$\\\hline
+Point d'essai & \rouge{$-5$} & \rouge{$-2$} & \rouge{$0$} & \rouge{$3$}\\\hline
+$x+1$ & \rouge{$-$} & \rouge{$-$} & \rouge{$+$} & \rouge{$+$}\\\hline
+$x+4$ & \rouge{$-$} & \rouge{$+$} & \rouge{$+$} & \rouge{$+$}\\\hline
+$x-2$ & \rouge{$-$} & \rouge{$-$} & \rouge{$-$} & \rouge{$+$}\\\hline
+Signe global & \rouge{$-$} & \rouge{$+$} & \rouge{$-$} & \rouge{$+$}\\\hline
+\end{tabular}\end{center}
+\rep{25pt}{$-4\le x\le-1$ ou $x\ge2$ \qquad $[-4\,;-1]\ \cup\ [2\,;+\infty[$}
+\end{exemple}
+
+\begin{exemple}[Un facteur sans zéro réel]
+Résous $x^3+4x^2+6x<-24$.
+\rep{75pt}{$x^3+4x^2+6x+24<0$ ; groupement : $x^2(x+4)+6(x+4)<0$ \ $\Rightarrow$ \ $(x+4)(x^2+6)<0$\par
+$x^2+6$ est toujours positif (pas de zéro réel) : le signe dépend seulement de $x+4$.\par
+$x+4<0$ \ $\Rightarrow$ \ $x<-4$ \qquad $]-\infty\,;-4[$}
+\end{exemple}
+
+\partie{E}{Application}
+
+\begin{exemple}[Le prix d'une action]
+Le prix $p$, en dollars, d'une action $t$ années après 1999 est modélisé par $p(t)=0{,}5t^3-5{,}5t^2+14t$. Quand le prix sera-t-il supérieur à $90$ \$ ?
+\rep{140pt}{$0{,}5t^3-5{,}5t^2+14t>90$ \ $\Rightarrow$ \ $0{,}5t^3-5{,}5t^2+14t-90>0$ \ $\Rightarrow$ \ $t^3-11t^2+28t-180>0$ \ (on multiplie par $2$)\par
+$f(10)=1000-1100+280-180=0$ : $t-10$ est un facteur.\par
+$(t-10)(t^2-t+18)>0$ ; discriminant de $t^2-t+18$ : $1-72=-71<0$, donc $t^2-t+18$ est toujours positif.\par
+$t-10>0$ \ $\Rightarrow$ \ $t>10$ : le prix sera supérieur à $90$ \$ après l'année $2009$.}
+\end{exemple}
+
+\end{document}

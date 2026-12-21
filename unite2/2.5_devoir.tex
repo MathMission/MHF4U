@@ -1,0 +1,66 @@
+\documentclass{mmebernatchez}
+\lecon{2.5}\titrelecon{Les familles de fonctions polynomiales}\typedoc{Devoir}\credit{Kyle Jensen (jensenmath.ca)}
+\newcommand{\g}[5]{\begin{tikzpicture}\begin{axis}[mmeb,scale only axis,width=3cm,height=2.4cm,xmin=#1,xmax=#2,ymin=#3,ymax=#4,restrict y to domain=-60:60,xlabel={},ylabel={},ticklabel style={font=\tiny}]\addplot[domain=#1:#2,samples=150]{#5};\end{axis}\end{tikzpicture}}
+\begin{document}
+
+\begin{question}Les zéros d'une fonction quadratique sont $-7$ et $-3$.\par
+a) Détermine une équation pour la famille de fonctions quadratiques qui ont ces zéros.\par
+b) Écris les équations de deux fonctions de cette famille.\par
+c) Détermine l'équation du membre de la famille qui passe par le point $(2,18)$.
+\rep{90pt}{a) $y=k(x+7)(x+3)$ \qquad b) par exemple $y=2(x+7)(x+3)$ et $y=-(x+7)(x+3)$\par
+c) $18=k(9)(5)=45k$ \ $\Rightarrow$ \ $k=\frac25$ \qquad $y=\frac25(x+7)(x+3)$}
+\end{question}
+
+\begin{question}Laquelle de ces fonctions n'appartient pas à la même famille que les autres ? Explique.\par
+a) $y=1{,}5(x+4)(x-5)(x-2)$ \quad b) $y=-1{,}5(x-2)(x-5)(x+4)$ \quad c) $y=1{,}5(x-2)(x+4)(x-2)$ \quad d) $y=3(x-5)(x-2)(x+4)$
+\rep{40pt}{c) : elle a un zéro double à $x=2$ et n'a pas le zéro $5$. Les autres ont toutes les zéros $-4$, $2$ et $5$.}
+\end{question}
+
+\begin{question}Lesquels de ces graphiques représentent des fonctions de la même famille ?\par\vspace{3pt}
+\begin{tabular}{cccc}
+A)\,\g{-3}{4}{-15}{15}{0.6*(x+2)*(x-1)*(x-3)} & B)\,\g{-3}{4}{-15}{15}{-(x+2)*(x-1)*(x-3)} & C)\,\g{-3}{4}{-15}{15}{(x+2)*(x-1)^2} & D)\,\g{-3}{4}{-15}{15}{1.5*(x+2)*(x-1)*(x-3)}
+\end{tabular}
+\rep{40pt}{A, B et D (zéros $-2$, $1$ et $3$). C n'en fait pas partie : zéro double à $x=1$ et aucun zéro à $x=3$.}
+\end{question}
+
+\begin{question}a) Détermine une équation pour la famille de fonctions cubiques de zéros $-2$, $-1$ et $\frac12$.\par
+b) Écris les équations de deux fonctions de cette famille.\par
+c) Détermine l'équation du membre de la famille dont l'ordonnée à l'origine est $6$.\par
+d) Esquisse le graphique de la fonction de c).
+\rep{70pt}{a) $y=k(x+2)(x+1)(2x-1)$ \quad b) par exemple $y=3(x+2)(x+1)(2x-1)$, \ $y=-5(x+2)(x+1)(2x-1)$\par
+c) $6=k(2)(1)(-1)=-2k$ \ $\Rightarrow$ \ $k=-3$ \qquad $y=-3(x+2)(x+1)(2x-1)$}
+\grillegraphe{width=6.4cm,height=4.4cm,xmin=-3,xmax=1.5,ymin=-10,ymax=10,xtick={-2,-1,1},ytick={-8,-4,4,8}}{\addplot[domain=-2.6:1.1,samples=100]{-3*(x+2)*(x+1)*(2*x-1)};\pointplein{(axis cs:0,6)}}
+\end{question}
+
+\begin{question}a) Détermine une équation pour la famille de fonctions cubiques de zéros $1\pm\sqrt2$ et $-\frac12$.\par
+b) Détermine l'équation du membre de la famille qui passe par le point $(3,35)$.
+\rep{100pt}{a) $x=1\pm\sqrt2$ $\Rightarrow$ $(x-1)^2=2$ $\Rightarrow$ $x^2-2x-1=0$ ; \quad $y=k(x^2-2x-1)(2x+1)$\par\vspace{4pt}
+b) $35=k(9-6-1)(7)=14k$ \ $\Rightarrow$ \ $k=\frac52$ \qquad $y=\frac52(x^2-2x-1)(2x+1)$}
+\end{question}
+
+\begin{question}a) Détermine une équation pour la famille de fonctions quartiques de zéros $3$ (ordre $2$) et $-4\pm\sqrt3$.\par
+b) Détermine l'équation du membre de la famille dont l'ordonnée à l'origine est $-117$.
+\rep{90pt}{a) $(x+4)^2=3$ $\Rightarrow$ $x^2+8x+13=0$ ; \quad $y=k(x-3)^2(x^2+8x+13)$\par\vspace{4pt}
+b) $-117=k(9)(13)=117k$ \ $\Rightarrow$ \ $k=-1$ \qquad $y=-(x-3)^2(x^2+8x+13)$}
+\end{question}
+
+\begin{question}Détermine l'équation de chaque fonction.\par\vspace{3pt}
+\begin{tabular}{cc}
+a)\,\begin{tikzpicture}\begin{axis}[mmeb,scale only axis,width=4.6cm,height=3.6cm,xmin=-3,xmax=4,ymin=-20,ymax=12,xlabel={},ylabel={},ticklabel style={font=\tiny},xtick={-2,-1,1,2,3},ytick={-16,-12,-8,-4,4,8}]\addplot[domain=-3:4,samples=100]{-2*(x+2)*(x-1)*(x-3)};\pointplein{(axis cs:0,-12)}\node[right,font=\scriptsize] at (axis cs:0.1,-13) {$(0,-12)$};\end{axis}\end{tikzpicture} &
+b)\,\begin{tikzpicture}\begin{axis}[mmeb,scale only axis,width=4.6cm,height=3.6cm,xmin=-4,xmax=2.5,ymin=-8,ymax=45,xlabel={},ylabel={},ticklabel style={font=\tiny},xtick={-3,-2,-1,1,2},ytick={10,20,30,40}]\addplot[domain=-4:2.5,samples=120]{(x+3)^2*(x-1)*(2*x-3)};\pointplein{(axis cs:0,27)}\node[right,font=\scriptsize] at (axis cs:0.1,29) {$(0,27)$};\end{axis}\end{tikzpicture}
+\end{tabular}
+\rep{90pt}{a) Zéros $-2$, $1$, $3$ : $y=k(x+2)(x-1)(x-3)$ ; $-12=k(2)(-1)(-3)=6k$, $k=-2$ ; \ $y=-2(x+2)(x-1)(x-3)$\par\vspace{4pt}
+b) Zéros $-3$ (ordre $2$), $1$, $\frac32$ : $y=k(x+3)^2(x-1)(2x-3)$ ; $27=k(9)(-1)(-3)=27k$, $k=1$ ; \ $y=(x+3)^2(x-1)(2x-3)$}
+\end{question}
+
+\begin{reponses}
+\item a) $k(x+7)(x+3)$ c) $\frac25(x+7)(x+3)$
+\item c)
+\item A, B et D
+\item a) $k(x+2)(x+1)(2x-1)$ c) $-3(x+2)(x+1)(2x-1)$
+\item a) $k(x^2-2x-1)(2x+1)$ b) $\frac52(x^2-2x-1)(2x+1)$
+\item a) $k(x-3)^2(x^2+8x+13)$ b) $-(x-3)^2(x^2+8x+13)$
+\item a) $-2(x+2)(x-1)(x-3)$ b) $(x+3)^2(x-1)(2x-3)$
+\end{reponses}
+
+\end{document}

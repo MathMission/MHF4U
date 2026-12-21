@@ -1,0 +1,92 @@
+\documentclass{mmebernatchez}
+\lecon{2.5}\titrelecon{Les familles de fonctions polynomiales}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\begin{document}
+
+\partie{A}{Investigation}
+
+\begin{exemple}[Des fonctions semblables]
+\begin{center}
+\begin{tikzpicture}\begin{axis}[mmeb,width=6.2cm,height=5.4cm,xmin=-4,xmax=3,ymin=-6,ymax=8,xtick={-3,-2,-1,1,2},ytick={-4,-2,2,4,6}]
+\addplot[domain=-4:3,samples=80]{(x-1)*(x+2)};
+\addplot[sarcelle,domain=-4:3,samples=80]{2*(x-1)*(x+2)};
+\addplot[soleil!80!black,domain=-4:3,samples=80]{0.5*(x-1)*(x+2)};
+\node[font=\scriptsize,align=left] at (axis cs:-2.4,6.4) {$y=k(x-1)(x+2)$\\$k=\frac12,\ 1,\ 2$};
+\end{axis}\end{tikzpicture}\qquad
+\begin{tikzpicture}\begin{axis}[mmeb,width=6.2cm,height=5.4cm,xmin=-4,xmax=3,ymin=-8,ymax=6,xtick={-3,-2,-1,1,2},ytick={-6,-4,-2,2,4}]
+\addplot[domain=-4:3,samples=80]{-(x-1)*(x+2)};
+\addplot[sarcelle,domain=-4:3,samples=80]{-2*(x-1)*(x+2)};
+\addplot[soleil!80!black,domain=-4:3,samples=80]{-0.5*(x-1)*(x+2)};
+\node[font=\scriptsize,align=left] at (axis cs:-2.4,-6.4) {$y=k(x-1)(x+2)$\\$k=-\frac12,\ -1,\ -2$};
+\end{axis}\end{tikzpicture}
+\end{center}
+a) En quoi les graphiques sont-ils semblables ? En quoi sont-ils différents ?
+\rep{55pt}{Semblables : mêmes abscisses à l'origine (zéros $1$ et $-2$) ; équations de même degré.\par
+Différents : ordonnées à l'origine, facteurs d'étirement ou de compression, sommets, ouverture vers le haut ou vers le bas.}
+b) Décris la relation entre les graphiques des fonctions de la forme $y=k(x-1)(x+2)$, où $k\in\mathbb R$.
+\rep{25pt}{Elles ont toutes les mêmes abscisses à l'origine, $1$ et $-2$ : elles forment une \textbf{famille}.}
+\end{exemple}
+
+\begin{exemple}[Une famille de cubiques]
+Examine $y=-2(x-1)(x+3)(x-2)$, \ $y=-(x-1)(x+3)(x-2)$, \ $y=(x-1)(x+3)(x-2)$ \ et \ $y=2(x-1)(x+3)(x-2)$.\par
+Prédis en quoi les graphiques seront semblables et différents, puis vérifie.
+\rep{30pt}{Mêmes abscisses à l'origine ($1$, $-3$, $2$) ; la forme et la direction changent selon le signe et la valeur du coefficient dominant.}
+\begin{center}
+\grillegraphe{width=8cm,height=5.4cm,xmin=-4,xmax=3.5,ymin=-30,ymax=30,xtick={-3,-2,-1,1,2,3},ytick={-20,-10,10,20}}{%
+\addplot[domain=-4:3.5,samples=100]{-2*(x-1)*(x+3)*(x-2)};
+\addplot[sarcelle,domain=-4:3.5,samples=100]{-(x-1)*(x+3)*(x-2)};
+\addplot[soleil!80!black,domain=-4:3.5,samples=100]{(x-1)*(x+3)*(x-2)};
+\addplot[encre!60,domain=-4:3.5,samples=100]{2*(x-1)*(x+3)*(x-2)};}
+\end{center}
+\end{exemple}
+
+\begin{aretenir}
+Une \blanc{2cm}{famille} de fonctions est un ensemble de fonctions qui ont les mêmes caractéristiques. Les fonctions polynomiales qui ont les mêmes \blanc{1.6cm}{zéros} appartiennent à la même famille : leurs graphiques ont les mêmes abscisses à l'origine, mais des ordonnées à l'origine différentes (sauf si $0$ est un zéro).\par\vspace{3pt}
+L'équation de la famille de fonctions polynomiales de zéros $a_1,a_2,\dots,a_n$ est
+\[y=k(x-a_1)(x-a_2)(x-a_3)\cdots(x-a_n),\qquad k\in\mathbb R,\ k\ne0\]
+\end{aretenir}
+
+\partie{B}{Représenter une famille de fonctions algébriquement}
+
+\begin{exemple}[Une famille quadratique]
+Les zéros d'une famille de fonctions quadratiques sont $2$ et $-3$.\par
+a) Détermine une équation pour cette famille. \rep{20pt}{$y=k(x-2)(x+3)$}
+b) Écris les équations de deux fonctions de cette famille. \rep{20pt}{Par exemple : $y=8(x-2)(x+3)$ \ et \ $y=-3(x-2)(x+3)$}
+c) Détermine l'équation du membre de la famille qui passe par le point $(1,4)$.
+\rep{45pt}{$4=k(1-2)(1+3)=-4k$ \ $\Rightarrow$ \ $k=-1$ \qquad $y=-(x-2)(x+3)$}
+\end{exemple}
+
+\begin{exemple}[Une famille cubique]
+Les zéros d'une famille de fonctions cubiques sont $-2$, $1$ et $3$.\par
+a) Détermine une équation pour cette famille. \rep{20pt}{$y=k(x+2)(x-1)(x-3)$}
+b) Détermine l'équation du membre de la famille dont l'ordonnée à l'origine est $-15$.
+\rep{40pt}{$-15=k(2)(-1)(-3)=6k$ \ $\Rightarrow$ \ $k=-2{,}5$ \qquad $y=-2{,}5(x+2)(x-1)(x-3)$}
+c) Esquisse le graphique de cette fonction. \emph{(Place l'ordonnée à l'origine, les abscisses à l'origine, puis utilise le degré et le signe du coefficient dominant.)}
+\rep{12pt}{Coefficient dominant négatif, degré impair : du Q2 au Q4.}
+\grillegraphe{width=7cm,height=5cm,xmin=-3,xmax=4,ymin=-20,ymax=20,xtick={-2,-1,1,2,3},ytick={-15,-10,-5,5,10,15}}{\addplot[domain=-2.6:3.6,samples=100]{-2.5*(x+2)*(x-1)*(x-3)};\pointplein{(axis cs:0,-15)}}
+\end{exemple}
+
+\begin{exemple}[Zéros irrationnels]
+Détermine une équation pour la famille de fonctions cubiques de zéros $3\pm\sqrt5$ et $-\frac12$.
+\rep{110pt}{$x=3\pm\sqrt5$ \ $\Rightarrow$ \ $x-3=\pm\sqrt5$ \ $\Rightarrow$ \ $(x-3)^2=5$ \ $\Rightarrow$ \ $x^2-6x+4=0$\par
+$x=-\frac12$ \ $\Rightarrow$ \ $2x+1=0$\par\vspace{4pt}
+$P(x)=k(2x+1)(x^2-6x+4)$}
+\end{exemple}
+
+\partie{C}{Déterminer une équation à partir d'un graphique}
+
+\begin{exemple}[Une quartique]
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}
+\begin{tikzpicture}\begin{axis}[mmeb,width=5.8cm,height=5.4cm,xmin=-3.6,xmax=3,ymin=-20,ymax=8,xtick={-3,-2,-1,1,2},ytick={-16,-12,-8,-4,4}]
+\addplot[domain=-3.4:2.6,samples=120]{0.5*(x+3)*(2*x+1)*(x-1)*(x-2)};\pointplein{(axis cs:-1,-6)}\node[right,font=\scriptsize] at (axis cs:-0.9,-6.6) {$(-1,-6)$};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.56\linewidth}\vspace{4pt}
+Détermine l'équation de la fonction quartique représentée.
+\rep{120pt}{Abscisses à l'origine : $-3$, $-\frac12$, $1$, $2$\par
+$y=k(x+3)(2x+1)(x-1)(x-2)$\par
+Point $(-1,-6)$ : \ $-6=k(2)(-1)(-2)(-3)=-12k$ \ $\Rightarrow$ \ $k=0{,}5$\par
+$y=0{,}5(x+3)(2x+1)(x-1)(x-2)$}
+\end{minipage}
+\end{exemple}
+
+\end{document}
