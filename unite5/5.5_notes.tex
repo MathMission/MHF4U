@@ -1,0 +1,84 @@
+\documentclass{mmebernatchez}
+\lecon{5.5}\titrelecon{Formules des angles composés}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\input{cast}
+\begin{document}
+
+\textbf{Angle composé :} un angle créé en additionnant ou en soustrayant deux angles ou plus.
+
+\partie{A}{Preuve de $\cos(a-b)$}
+
+Les règles algébriques habituelles ne s'appliquent pas : $\cos(a-b)\neq\cos a-\cos b$. Alors, que vaut $\cos(a-b)$ ?\par\vspace{4pt}
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=2]
+\draw[-{Stealth[length=4pt]}] (-1.2,0)--(1.3,0) node[right,font=\scriptsize]{$x$};\draw[-{Stealth[length=4pt]}] (0,-0.4)--(0,1.3) node[above,font=\scriptsize]{$y$};
+\draw[encre!40,dashed] (0,0) circle (1);
+\draw[reponse,thick] (0,0)--(115:1);\draw[sarcelle,thick] (0,0)--(25:1);\draw[bleu,thick] (115:1)--(25:1) node[midway,above right,font=\scriptsize]{$c$};
+\fill[reponse] (115:1) circle (0.9pt) node[above left,font=\tiny]{$(\cos a,\sin a)$};\fill[sarcelle] (25:1) circle (0.9pt) node[right,font=\tiny]{$(\cos b,\sin b)$};
+\draw (0.25,0) arc (0:25:0.25);\node[font=\tiny] at (12:0.4) {$b$};\draw (25:0.18) arc (25:115:0.18);\node[font=\tiny] at (70:0.32) {$a-b$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}
+Par la \textbf{loi des cosinus} (les deux rayons mesurent $1$) :\par
+\rouge{$c^2=1^2+1^2-2(1)(1)\cos(a-b)=2-2\cos(a-b)$} \quad \textbf{(1)}\par\vspace{4pt}
+Par la \textbf{formule de distance} entre $(\cos a,\sin a)$ et $(\cos b,\sin b)$ :\par
+\rouge{$c^2=(\cos a-\cos b)^2+(\sin a-\sin b)^2$}\par
+\rouge{$\ \ \ =\cos^2a-2\cos a\cos b+\cos^2b$}\par\rouge{$\ \ \ \ \ \ \ +\sin^2a-2\sin a\sin b+\sin^2b$}\par
+\rouge{$\ \ \ =2-2\cos a\cos b-2\sin a\sin b$} \quad \textbf{(2)}\par\vspace{4pt}
+On égale (1) et (2) :\par
+\rouge{$2-2\cos(a-b)=2-2\cos a\cos b-2\sin a\sin b$}
+\end{minipage}
+\begin{aretenir}
+\[\cos(a-b)=\blanc{4.2cm}{$\cos a\cos b+\sin a\sin b$}\]
+\end{aretenir}
+
+\partie{B}{Preuves des autres formules}
+
+\begin{exemple}[Prouver $\cos(x+y)=\cos x\cos y-\sin x\sin y$]
+Utilise $\cos(-x)=\cos x$ et $\sin(-x)=-\sin x$.
+\preuve[1.6cm]{$=\cos(x+y)=\cos\big(x-(-y)\big)$\\ $=\cos x\cos(-y)+\sin x\sin(-y)$\\ $=\cos x\cos y-\sin x\sin y$}{$=\cos x\cos y-\sin x\sin y$}
+\end{exemple}
+
+\begin{exemple}[Formules pour le sinus]
+Utilise les identités de cofonction $\cos\left(\frac\pi2-x\right)=\sin x$ et $\sin\left(\frac\pi2-x\right)=\cos x$.\par
+a) Prouve $\sin(x+y)=\sin x\cos y+\cos x\sin y$.
+\preuve[1.6cm]{$=\sin(x+y)=\cos\left[\frac\pi2-(x+y)\right]=\cos\left[\left(\frac\pi2-x\right)-y\right]$\\ $=\cos\left(\frac\pi2-x\right)\cos y+\sin\left(\frac\pi2-x\right)\sin y$\\ $=\sin x\cos y+\cos x\sin y$}{$=\sin x\cos y+\cos x\sin y$}
+b) Prouve $\sin(x-y)=\sin x\cos y-\cos x\sin y$.
+\preuve[1.6cm]{$=\sin(x-y)=\sin\big(x+(-y)\big)$\\ $=\sin x\cos(-y)+\cos x\sin(-y)$\\ $=\sin x\cos y-\cos x\sin y$}{$=\sin x\cos y-\cos x\sin y$}
+\end{exemple}
+
+\begin{aretenir}[Formules des angles composés]
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{@{}ll@{}}
+$\sin(a+b)=$ \blanc{4.2cm}{$\sin a\cos b+\cos a\sin b$} & $\cos(a+b)=$ \blanc{4.2cm}{$\cos a\cos b-\sin a\sin b$}\\
+$\sin(a-b)=$ \blanc{4.2cm}{$\sin a\cos b-\cos a\sin b$} & $\cos(a-b)=$ \blanc{4.2cm}{$\cos a\cos b+\sin a\sin b$}\\
+$\tan(a+b)=$ \blanc{2.8cm}{$\dfrac{\tan a+\tan b}{1-\tan a\tan b}$} & $\tan(a-b)=$ \blanc{2.8cm}{$\dfrac{\tan a-\tan b}{1+\tan a\tan b}$}
+\end{tabular}
+\end{aretenir}
+
+\partie{C}{Valeurs exactes d'autres angles}
+
+En exprimant un angle comme une somme ou une différence d'angles des triangles spéciaux ($\frac\pi6$, $\frac\pi4$, $\frac\pi3$\ldots), on peut déterminer des valeurs exactes.
+
+\begin{exemple}[Valeurs exactes]
+a) $\sin\frac\pi{12}$ \qquad b) $\tan\left(-\frac{5\pi}{12}\right)$
+\rep{150pt}{a) $\sin\frac\pi{12}=\sin\left(\frac\pi3-\frac\pi4\right)=\sin\frac\pi3\cos\frac\pi4-\cos\frac\pi3\sin\frac\pi4=\frac{\sqrt3}2\cdot\frac{\sqrt2}2-\frac12\cdot\frac{\sqrt2}2=\dfrac{\sqrt6-\sqrt2}4$\par\vspace{6pt}
+b) $-\frac{5\pi}{12}=\frac\pi4-\frac{2\pi}3$ : \ $\tan\left(\frac\pi4-\frac{2\pi}3\right)=\dfrac{\tan\frac\pi4-\tan\frac{2\pi}3}{1+\tan\frac\pi4\tan\frac{2\pi}3}=\dfrac{1-(-\sqrt3)}{1+(1)(-\sqrt3)}=\dfrac{1+\sqrt3}{1-\sqrt3}$\par
+$=\dfrac{(1+\sqrt3)(1+\sqrt3)}{(1-\sqrt3)(1+\sqrt3)}=\dfrac{4+2\sqrt3}{-2}=-2-\sqrt3$}
+\end{exemple}
+
+\partie{D}{Simplifier des expressions}
+
+\begin{exemple}[Simplifier]
+Simplifie, puis évalue : \ $\cos\frac{7\pi}{12}\cos\frac{5\pi}{12}+\sin\frac{7\pi}{12}\sin\frac{5\pi}{12}$
+\rep{40pt}{$=\cos\left(\frac{7\pi}{12}-\frac{5\pi}{12}\right)=\cos\frac{2\pi}{12}=\cos\frac\pi6=\dfrac{\sqrt3}2$}
+\end{exemple}
+
+\partie{E}{Application}
+
+\begin{exemple}[Deux angles du deuxième quadrant]
+Évalue $\sin(a+b)$, où $a$ et $b$ sont tous deux des angles du deuxième quadrant, sachant que $\sin a=\frac35$ et $\sin b=\frac5{13}$. Commence par tracer les deux bras terminaux dans le deuxième quadrant et trouve le troisième côté.
+\rep{110pt}{Pour $a$ : $y=3$, $r=5$, donc $x=-4$ (Q2) et $\cos a=-\frac45$. \quad Pour $b$ : $y=5$, $r=13$, donc $x=-12$ et $\cos b=-\frac{12}{13}$.\par\vspace{4pt}
+$\sin(a+b)=\sin a\cos b+\cos a\sin b=\frac35\left(-\frac{12}{13}\right)+\left(-\frac45\right)\frac5{13}=-\frac{36}{65}-\frac{20}{65}=-\dfrac{56}{65}$}
+\end{exemple}
+
+\end{document}

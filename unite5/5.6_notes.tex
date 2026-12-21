@@ -1,0 +1,51 @@
+\documentclass{mmebernatchez}
+\lecon{5.6}\titrelecon{Formules des angles doubles}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\input{cast}
+\begin{document}
+
+\partie{A}{Preuves des formules des angles doubles}
+
+\begin{exemple}[Prouver $\sin(2x)=2\sin x\cos x$]
+\preuve[1.4cm]{$=\sin(2x)=\sin(x+x)$\\ $=\sin x\cos x+\cos x\sin x$\\ $=2\sin x\cos x$}{$=2\sin x\cos x$}
+\end{exemple}
+
+\begin{exemple}[Prouver $\cos(2x)=\cos^2x-\sin^2x$]
+\preuve[1.4cm]{$=\cos(2x)=\cos(x+x)$\\ $=\cos x\cos x-\sin x\sin x$\\ $=\cos^2x-\sin^2x$}{$=\cos^2x-\sin^2x$}
+\textbf{Remarque :} il existe des versions de $\cos(2x)$ où $\cos^2x$ ou $\sin^2x$ est remplacé à l'aide de l'identité de Pythagore.
+\end{exemple}
+
+\begin{aretenir}[Formules des angles doubles]
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{@{}ll@{}}
+$\sin(2x)=$ \blanc{2.6cm}{$2\sin x\cos x$} & $\cos(2x)=$ \blanc{2.6cm}{$\cos^2x-\sin^2x$}\\
+$\cos(2x)=$ \blanc{2.6cm}{$2\cos^2x-1$} & $\cos(2x)=$ \blanc{2.6cm}{$1-2\sin^2x$}\\
+$\tan(2x)=$ \blanc{2.6cm}{$\dfrac{2\tan x}{1-\tan^2x}$} &
+\end{tabular}
+\end{aretenir}
+
+\partie{B}{Simplifier des expressions}
+
+\begin{exemple}[Simplifier, puis évaluer]
+a) $2\sin\frac\pi8\cos\frac\pi8$ \qquad b) $\dfrac{2\tan\frac\pi6}{1-\tan^2\frac\pi6}$
+\rep{60pt}{a) $=\sin\left[2\left(\frac\pi8\right)\right]=\sin\frac\pi4=\frac1{\sqrt2}$ \qquad b) $=\tan\left[2\left(\frac\pi6\right)\right]=\tan\frac\pi3=\sqrt3$}
+\end{exemple}
+
+\partie{C}{Rapports d'un angle double}
+
+Si tu connais l'un des rapports primaires pour un angle donné, tu peux déterminer les deux autres (triangle et CAST), puis les rapports primaires de l'angle doublé.
+
+\begin{exemple}[]
+Si $\cos\theta=-\frac23$ et $\frac\pi2\le\theta\le\pi$, détermine la valeur de $\cos(2\theta)$ et de $\sin(2\theta)$.\par
+\begin{tabular}{@{}m{0.3\linewidth}m{0.65\linewidth}@{}}
+\tri{131.8}{$-2$}{$\sqrt5$}{$3$} & \rp{$\cos(2\theta)=2\cos^2\theta-1=2\left(\frac49\right)-1=-\frac19$ \ (pas besoin du sinus !)\\ Triangle (Q2) : $x=-2$, $r=3$, $y=\sqrt{9-4}=\sqrt5$, donc $\sin\theta=\frac{\sqrt5}3$\\ $\sin(2\theta)=2\sin\theta\cos\theta=2\left(\frac{\sqrt5}3\right)\left(-\frac23\right)=-\frac{4\sqrt5}9$}
+\end{tabular}
+\end{exemple}
+
+\begin{exemple}[]
+Si $\tan\theta=-\frac34$ et $\frac{3\pi}2\le\theta\le2\pi$, détermine la valeur de $\cos(2\theta)$.\par
+\begin{tabular}{@{}m{0.3\linewidth}m{0.65\linewidth}@{}}
+\tri{323.1}{$4$}{$-3$}{$5$} & \rp{Le bras terminal est dans le quadrant 4 : $x=4$, $y=-3$, $r=\sqrt{9+16}=5$\\ $\cos(2\theta)=\cos^2\theta-\sin^2\theta=\left(\frac45\right)^2-\left(-\frac35\right)^2=\frac{16}{25}-\frac9{25}=\frac7{25}$}
+\end{tabular}
+\end{exemple}
+
+\end{document}

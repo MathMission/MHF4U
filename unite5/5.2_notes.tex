@@ -1,0 +1,52 @@
+\documentclass{mmebernatchez}
+\lecon{5.2}\titrelecon{Équations trigonométriques à angle double}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\input{trig}\input{cast}
+\newcommand{\sg}[3]{\begin{tikzpicture}\begin{axis}[mmeb,trigq,width=13cm,height=4.2cm,xmin=-0.1,xmax=6.6,ymin=-1.3,ymax=1.4,ytick={-1,1},title={#1},title style={font=\small}]
+\addplot[#2,thick,domain=0:6.2832,samples=160]{#3};\addplot[encre!60,dashed,domain=0:6.2832]{0.7071};\end{axis}\end{tikzpicture}}
+\begin{document}
+
+\partie{A}{Investigation}
+
+\begin{center}
+\sg{$y=\sin x$}{reponse}{sin(x)}\par
+\sg{$y=\sin(2x)$}{bleu}{sin(2*x)}
+\end{center}
+\textit{La droite pointillée est $y=\frac1{\sqrt2}\approx0{,}71$.}\par\vspace{3pt}
+a) Quelle est la période de chaque fonction ? Combien de cycles y a-t-il entre $0$ et $2\pi$ ?
+\rep{30pt}{$y=\sin x$ : période $2\pi$, 1 cycle \qquad $y=\sin(2x)$ : période $\pi$, 2 cycles}
+b) Combien de solutions l'équation $\sin x=\frac1{\sqrt2}$ a-t-elle entre $0$ et $2\pi$ ? \quad c) Et $\sin(2x)=\frac1{\sqrt2}$ ?
+\rep{30pt}{b) $2$ solutions ($\frac\pi4$, $\frac{3\pi}4$) \qquad c) $4$ solutions ($\frac\pi8$, $\frac{3\pi}8$, $\frac{9\pi}8$, $\frac{11\pi}8$)}
+d) Lorsque la période d'une fonction est réduite de moitié, quel est l'effet sur le nombre de solutions entre $0$ et $2\pi$ ?
+\rep{30pt}{Le nombre de solutions double.}
+
+\begin{aretenir}
+Pour résoudre $\sin(kx)=c$ (ou cos, tan) dans $0\le x\le2\pi$ :\par
+1) Pose $u=kx$. L'intervalle devient $0\le u\le2\pi k$ : il faut chercher les solutions sur \blanc{1.4cm}{$k$ tours}.\par
+2) Trouve toutes les valeurs de $u$ dans ce nouvel intervalle (ajoute $2\pi$, ou $\pi$ pour tan, autant de fois que nécessaire).\par
+3) Divise chaque valeur de $u$ par \blanc{0.6cm}{$k$} pour obtenir $x$.
+\end{aretenir}
+
+\partie{B}{Résoudre des équations à angle double}
+
+\begin{exemple}[]
+Résous $\sin(2\theta)=\frac{\sqrt3}2$ \ où \ $0\le\theta\le2\pi$.\par
+\begin{tabular}{@{}m{0.2\linewidth}m{0.75\linewidth}@{}}
+\cercle{60,120} & \rp{Soit $u=2\theta$, avec $0\le u\le4\pi$. \ $\sin u=\frac{\sqrt3}2$ : $u=\frac\pi3$, $\frac{2\pi}3$\\ On ajoute un tour : $u=\frac{7\pi}3$, $\frac{8\pi}3$\\ $\theta=\frac u2$ : \ $\theta=\frac\pi6$ ; $\frac\pi3$ ; $\frac{7\pi}6$ ; $\frac{4\pi}3$}
+\end{tabular}
+\end{exemple}
+
+\begin{exemple}[]
+Résous $\cos(2\theta)=-\frac12$ \ où \ $0\le\theta\le2\pi$.\par
+\begin{tabular}{@{}m{0.2\linewidth}m{0.75\linewidth}@{}}
+\cercle{120,240} & \rp{$u=2\theta$, $0\le u\le4\pi$. \ $\cos u=-\frac12$ : $u=\frac{2\pi}3$, $\frac{4\pi}3$, $\frac{8\pi}3$, $\frac{10\pi}3$\\ $\theta=\frac\pi3$ ; $\frac{2\pi}3$ ; $\frac{4\pi}3$ ; $\frac{5\pi}3$}
+\end{tabular}
+\end{exemple}
+
+\begin{exemple}[]
+Résous $\tan(2\theta)=1$ \ où \ $0\le\theta\le2\pi$.\par
+\begin{tabular}{@{}m{0.2\linewidth}m{0.75\linewidth}@{}}
+\cercle{45,225} & \rp{$u=2\theta$, $0\le u\le4\pi$. \ $\tan u=1$ : $u=\frac\pi4+\pi k$ : $\frac\pi4$, $\frac{5\pi}4$, $\frac{9\pi}4$, $\frac{13\pi}4$\\ $\theta=\frac\pi8$ ; $\frac{5\pi}8$ ; $\frac{9\pi}8$ ; $\frac{13\pi}8$}
+\end{tabular}
+\end{exemple}
+
+\end{document}

@@ -1,0 +1,46 @@
+\documentclass{mmebernatchez}
+\lecon{5.3}\titrelecon{Équations trigonométriques quadratiques}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\input{cast}
+\begin{document}
+
+Une équation trigonométrique quadratique peut avoir plusieurs solutions dans l'intervalle $0\le x\le2\pi$.
+
+\begin{aretenir}
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item On peut souvent \textbf{factoriser} l'équation quadratique, puis résoudre les \blanc{1.2cm}{deux} équations linéaires qui en résultent. Sinon, on utilise la \textbf{formule quadratique}.
+\item Il peut être nécessaire d'utiliser une \textbf{identité de Pythagore} ($\sin^2x+\cos^2x=1$, \ $1+\tan^2x=\sec^2x$) ou une formule d'angle double ($\cos(2x)=1-2\sin^2x$) pour obtenir une équation qui ne contient qu'\blanc{1.6cm}{une seule} fonction trigonométrique avec le même argument.
+\item Rappel : $-1\le\sin x\le1$ et $-1\le\cos x\le1$. Une équation comme $\sin x=2$ n'a \blanc{1.6cm}{aucune} solution.
+\end{itemize}
+\end{aretenir}
+
+\partie{A}{Factoriser}
+
+\begin{exemple}[]
+Résous chaque équation pour $0\le x\le2\pi$.\par
+a) $(\sin x+1)\left(\sin x-\frac12\right)=0$
+\rep{50pt}{$\sin x=-1$ : $x=\frac{3\pi}2$ \qquad $\sin x=\frac12$ : $x=\frac\pi6$, $\frac{5\pi}6$ \qquad Solutions : $\frac\pi6$ ; $\frac{5\pi}6$ ; $\frac{3\pi}2$}
+b) $\sin^2x-\sin x=2$
+\rep{50pt}{$\sin^2x-\sin x-2=0$ \ $\Rightarrow$ \ $(\sin x-2)(\sin x+1)=0$\par
+$\sin x=2$ : aucune solution \qquad $\sin x=-1$ : $x=\frac{3\pi}2$}
+c) $2\sin^2x-3\sin x+1=0$
+\rep{50pt}{$(2\sin x-1)(\sin x-1)=0$ \qquad $\sin x=\frac12$ : $\frac\pi6$, $\frac{5\pi}6$ \qquad $\sin x=1$ : $\frac\pi2$\par
+Solutions : $\frac\pi6$ ; $\frac\pi2$ ; $\frac{5\pi}6$}
+\end{exemple}
+
+\partie{B}{Utiliser une identité}
+
+\begin{exemple}[]
+Résous chaque équation pour $0\le x\le2\pi$, au centième près lorsque nécessaire.\par
+a) $2\sec^2x-3+\tan x=0$
+\rep{100pt}{$\sec^2x=1+\tan^2x$ : \ $2(1+\tan^2x)-3+\tan x=0$ \ $\Rightarrow$ \ $2\tan^2x+\tan x-1=0$\par
+$(2\tan x-1)(\tan x+1)=0$\par
+$\tan x=\frac12$ : $\alpha\approx0{,}46$ ; $\alpha+\pi\approx3{,}61$ \qquad $\tan x=-1$ : $\frac{3\pi}4$ ; $\frac{7\pi}4$\par
+Solutions : $0{,}46$ ; $\frac{3\pi}4$ ; $3{,}61$ ; $\frac{7\pi}4$}
+b) $3\sin x+3\cos(2x)=2$
+\rep{120pt}{$\cos(2x)=1-2\sin^2x$ : \ $3\sin x+3-6\sin^2x=2$ \ $\Rightarrow$ \ $6\sin^2x-3\sin x-1=0$\par
+Formule quadratique : $\sin x=\dfrac{3\pm\sqrt{9+24}}{12}=\dfrac{3\pm\sqrt{33}}{12}$, \ soit $\sin x\approx0{,}7287$ ou $\sin x\approx-0{,}2287$\par
+$\sin x\approx0{,}7287$ : $0{,}82$ ; $\pi-0{,}82\approx2{,}33$ \qquad $\sin x\approx-0{,}2287$ : $\alpha\approx-0{,}23$ ; $\pi+0{,}23\approx3{,}37$ ; $2\pi-0{,}23\approx6{,}05$\par
+Solutions : $0{,}82$ ; $2{,}33$ ; $3{,}37$ ; $6{,}05$}
+\end{exemple}
+
+\end{document}

@@ -1,0 +1,87 @@
+\documentclass{mmebernatchez}
+\lecon{5.4}\titrelecon{Identités de cofonction et de transformation}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\input{trig}\input{cast}
+\newcommand{\deux}[4]{\begin{tikzpicture}\begin{axis}[mmeb,trigx,width=14cm,height=4.4cm,xmin=-6.5,xmax=6.5,ymin=-1.4,ymax=1.4,ytick={-1,1}]
+\addplot[reponse,thick,domain=-6.2832:6.2832,samples=200]{#1} node[pos=0.62,above,font=\scriptsize]{#3};\addplot[bleu,thick,dashed,domain=-6.2832:6.2832,samples=200]{#2} node[pos=0.88,above,font=\scriptsize]{#4};\end{axis}\end{tikzpicture}}
+\begin{document}
+
+\partie{A}{Rappel : prouver des identités trigonométriques}
+
+\begin{center}\renewcommand{\arraystretch}{1.6}\small
+\begin{tabular}{|c|c|c|}\hline
+\textbf{Identités réciproques} & \textbf{Identités du quotient} & \textbf{Identités de Pythagore}\\\hline
+$\csc\theta=\dfrac1{\sin\theta}$ \ $\sec\theta=\dfrac1{\cos\theta}$ \ $\cot\theta=\dfrac1{\tan\theta}$ & $\tan\theta=\dfrac{\sin\theta}{\cos\theta}$ \quad $\cot\theta=\dfrac{\cos\theta}{\sin\theta}$ & $\sin^2\theta+\cos^2\theta=1$\\\hline
+\end{tabular}\end{center}
+\textbf{Trucs et astuces :} élever au carré ($\csc^2\theta=\frac1{\sin^2\theta}$, \ $\tan^2\theta=\frac{\sin^2\theta}{\cos^2\theta}$) ; réarranger ($\cos^2\theta=1-\sin^2\theta$) ; diviser l'identité de Pythagore par $\sin^2\theta$ ou $\cos^2\theta$ ($1+\cot^2\theta=\csc^2\theta$, \ $\tan^2\theta+1=\sec^2\theta$).
+
+\begin{aretenir}[Trucs généraux pour prouver une identité]
+i) Sépare en MG (membre de gauche) et MD (membre de droite). Les termes ne peuvent \textbf{pas} traverser d'un côté à l'autre.\par
+ii) Essaie de tout ramener à $\sin\theta$ ou $\cos\theta$.\par
+iii) S'il y a deux fractions additionnées ou soustraites, trouve un dénominateur commun et combine les fractions.\par
+iv) Utilise la différence de carrés : $1-\sin^2\theta=(1-\sin\theta)(1+\sin\theta)$.\par
+v) Utilise la règle des puissances : $\sin^4\theta=(\sin^2\theta)^2$.
+\end{aretenir}
+
+\begin{exemple}[Prouver des identités]
+a) $\tan^2x+1=\sec^2x$
+\preuve{$=\tan^2x+1$\\ $=\dfrac{\sin^2x}{\cos^2x}+\dfrac{\cos^2x}{\cos^2x}$\\ $=\dfrac{\sin^2x+\cos^2x}{\cos^2x}=\dfrac1{\cos^2x}$}{$=\sec^2x$\\ $=\dfrac1{\cos^2x}$}
+b) $\cos^2x=(1-\sin x)(1+\sin x)$
+\preuve[1.6cm]{$=\cos^2x$}{$=(1-\sin x)(1+\sin x)$\\ $=1-\sin^2x$\\ $=\cos^2x$}
+c) $\dfrac{\sin^2x}{1-\cos x}=1+\cos x$
+\preuve{$=\dfrac{\sin^2x}{1-\cos x}=\dfrac{1-\cos^2x}{1-\cos x}$\\ $=\dfrac{(1-\cos x)(1+\cos x)}{1-\cos x}$\\ $=1+\cos x$}{$=1+\cos x$}
+\end{exemple}
+
+\partie{B}{Identités de transformation}
+
+En raison de leur nature périodique, plusieurs expressions trigonométriques sont équivalentes. En translatant la fonction cosinus de $\frac\pi2$ vers la \blanc{1.4cm}{droite}, on obtient la fonction sinus ; en translatant la fonction sinus de $\frac\pi2$ vers la \blanc{1.4cm}{gauche}, on obtient la fonction cosinus.\par
+\begin{center}\deux{sin(x)}{cos(x)}{$y=\sin\theta$}{$y=\cos\theta$}\end{center}
+\begin{aretenir}[Identités de transformation]
+\[\cos\left(x-\frac\pi2\right)=\blanc{1.2cm}{$\sin x$}\qquad\qquad\sin\left(x+\frac\pi2\right)=\blanc{1.2cm}{$\cos x$}\]
+\end{aretenir}
+
+\partie{C}{Identités des fonctions paires et impaires}
+
+$\cos x$ est une fonction \blanc{1.4cm}{paire} : son graphique est symétrique par rapport à l'axe des $y$, donc $y=\cos(-\theta)$ et $y=\cos\theta$ ont le même graphique. $\sin x$ et $\tan x$ sont des fonctions \blanc{1.6cm}{impaires} : elles ont une symétrie de rotation par rapport à l'origine.
+\begin{center}\deux{sin(x)}{sin(-x)}{$y=\sin\theta$}{$y=\sin(-\theta)=-\sin\theta$}\end{center}
+\begin{aretenir}[Identités paires et impaires]
+\[\cos(-x)=\blanc{1.2cm}{$\cos x$}\qquad\sin(-x)=\blanc{1.4cm}{$-\sin x$}\qquad\tan(-x)=\blanc{1.4cm}{$-\tan x$}\]
+\end{aretenir}
+
+\partie{D}{Identités de cofonction}
+
+\begin{minipage}[t]{0.66\linewidth}\vspace{0pt}
+Les identités de cofonction relient les rapports trigonométriques d'angles \textbf{complémentaires} dans un triangle rectangle : si un angle aigu mesure $\theta$, l'autre mesure $\frac\pi2-\theta$. Le côté opposé à l'un est adjacent à l'autre.
+\begin{aretenir}[Identités de cofonction]
+\[\cos\left(\frac\pi2-x\right)=\blanc{1.2cm}{$\sin x$}\qquad\sin\left(\frac\pi2-x\right)=\blanc{1.2cm}{$\cos x$}\]
+\end{aretenir}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.9]
+\draw[bleu,thick] (0,0)--(0,3)--(1.6,0)--cycle;\draw (0,0.2)--(0.2,0.2)--(0.2,0);
+\node[font=\scriptsize] at (0.25,2.3) {$\theta$};\node[font=\scriptsize] at (1.05,0.25) {$\frac\pi2-\theta$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{aretenir}[Principes des quadrants (avec l'angle aigu associé)]
+\renewcommand{\arraystretch}{1.4}
+Quadrant II : $\sin(\pi-x)=$ \blanc{1.2cm}{$\sin x$} \qquad Quadrant III : $\sin(\pi+x)=$ \blanc{1.4cm}{$-\sin x$}\par
+Quadrant IV : $\sin(2\pi-x)=$ \blanc{1.4cm}{$-\sin x$}
+\end{aretenir}
+
+\begin{exemple}[Prouver les identités de cofonction]
+Prouve chaque identité à l'aide des identités de transformation et des identités paires et impaires.\par
+a) $\cos\left(\frac\pi2-x\right)=\sin x$
+\preuve{$=\cos\left(\frac\pi2-x\right)=\cos\left(-x+\frac\pi2\right)$\\ $=\cos\left[-\left(x-\frac\pi2\right)\right]$\\ $=\cos\left(x-\frac\pi2\right)$ \ (cos est paire)\\ $=\sin x$}{$=\sin x$}
+b) $\sin\left(\frac\pi2-x\right)=\cos x$
+\preuve{$=\sin\left(\frac\pi2-x\right)$}{$=\cos x=\cos(-x)$\\ $=\sin\left(-x+\frac\pi2\right)$\\ $=\sin\left(\frac\pi2-x\right)$}
+\end{exemple}
+
+\partie{E}{Appliquer les identités}
+
+\begin{exemple}[Évaluer]
+Sachant que $\sin\frac\pi5\approx0{,}5878$, utilise des expressions équivalentes pour évaluer : \quad a) $\cos\frac{3\pi}{10}$ \qquad b) $\cos\frac{7\pi}{10}$
+\rep{80pt}{a) $\cos\frac{3\pi}{10}=\sin\left(\frac\pi2-\frac{3\pi}{10}\right)=\sin\left(\frac{2\pi}{10}\right)=\sin\frac\pi5\approx0{,}5878$\par\vspace{4pt}
+b) $\cos\frac{7\pi}{10}=\sin\left(\frac\pi2-\frac{7\pi}{10}\right)=\sin\left(-\frac{2\pi}{10}\right)=-\sin\frac\pi5\approx-0{,}5878$}
+\end{exemple}
+
+\end{document}

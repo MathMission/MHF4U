@@ -1,0 +1,73 @@
+\documentclass{mmebernatchez}
+\lecon{5.4}\titrelecon{Identités de cofonction et de transformation}\typedoc{Devoir}\credit{Kyle Jensen (jensenmath.ca)}
+\input{trig}\input{cast}
+\begin{document}
+
+\begin{question}Simplifie.\par
+a) $\sin x\left(\frac1{\cos x}\right)$ \quad b) $(\cos x)(\sec x)$ \quad c) $1-\cos^2x$ \quad d) $1-\sin^2x$ \quad e) $\dfrac{\tan x}{\sin x}$\par\vspace{3pt}
+f) $(1-\sin x)(1+\sin x)$ \quad g) $\left(\dfrac1{\tan x}\right)\sin x$ \quad h) $\dfrac{1+\tan^2x}{\tan^2x}$ \quad i) $\dfrac{\sin x\cos x}{1-\sin^2x}$ \quad j) $\dfrac{1-\cos^2x}{\sin x\cos x}$
+\rep{75pt}{a) $\tan x$ \quad b) $1$ \quad c) $\sin^2x$ \quad d) $\cos^2x$ \quad e) $\frac{\sin x}{\cos x}\cdot\frac1{\sin x}=\sec x$\par\vspace{4pt}
+f) $\cos^2x$ \quad g) $\cos x$ \quad h) $\frac{\sec^2x}{\tan^2x}=\frac1{\cos^2x}\cdot\frac{\cos^2x}{\sin^2x}=\csc^2x$ \quad i) $\frac{\sin x\cos x}{\cos^2x}=\tan x$ \quad j) $\frac{\sin^2x}{\sin x\cos x}=\tan x$}
+\end{question}
+
+\begin{question}Prouve chaque identité.\par
+a) $\sin^2x\left(1+\cot^2x\right)=1$
+\preuve[1.6cm]{$=\sin^2x\left(1+\dfrac{\cos^2x}{\sin^2x}\right)$\\ $=\sin^2x+\cos^2x$\\ $=1$}{$=1$}
+b) $1-\cos^2x=\tan x\cos x\sin x$
+\preuve[1.4cm]{$=1-\cos^2x$\\ $=\sin^2x$}{$=\dfrac{\sin x}{\cos x}(\cos x)(\sin x)$\\ $=\sin^2x$}
+c) $\cos x\tan^3x=\sin x\tan^2x$
+\preuve[1.4cm]{$=\cos x\left(\dfrac{\sin^3x}{\cos^3x}\right)=\dfrac{\sin^3x}{\cos^2x}$}{$=\sin x\left(\dfrac{\sin^2x}{\cos^2x}\right)=\dfrac{\sin^3x}{\cos^2x}$}
+d) $1-2\cos^2\theta=\sin^4\theta-\cos^4\theta$
+\preuve[1.6cm]{$=1-2\cos^2\theta$}{$=(\sin^2\theta-\cos^2\theta)(\sin^2\theta+\cos^2\theta)$\\ $=\sin^2\theta-\cos^2\theta$\\ $=(1-\cos^2\theta)-\cos^2\theta=1-2\cos^2\theta$}
+\end{question}
+
+\begin{question}Prouve chaque identité.\par
+a) $\cot x+\dfrac{\sin x}{1+\cos x}=\csc x$
+\preuve{$=\dfrac{\cos x}{\sin x}+\dfrac{\sin x}{1+\cos x}=\dfrac{\cos x(1+\cos x)+\sin^2x}{\sin x(1+\cos x)}$\\ $=\dfrac{\cos x+\cos^2x+\sin^2x}{\sin x(1+\cos x)}=\dfrac{\cos x+1}{\sin x(1+\cos x)}$\\ $=\dfrac1{\sin x}$}{$=\csc x=\dfrac1{\sin x}$}
+b) $\dfrac{\sec x}{\sin x}+\dfrac{\csc x}{\cos x}=\dfrac2{\sin x\cos x}$
+\preuve[1.6cm]{$=\dfrac{1}{\sin x\cos x}+\dfrac1{\sin x\cos x}$\\ $=\dfrac2{\sin x\cos x}$}{$=\dfrac2{\sin x\cos x}$}
+c) $\dfrac{\cos^2x-\sin^2x}{\cos^2x+\sin x\cos x}=1-\tan x$
+\preuve[1.6cm]{$=\dfrac{(\cos x-\sin x)(\cos x+\sin x)}{\cos x(\cos x+\sin x)}$\\ $=\dfrac{\cos x-\sin x}{\cos x}$}{$=1-\dfrac{\sin x}{\cos x}$\\ $=\dfrac{\cos x-\sin x}{\cos x}$}
+d) $\dfrac1{1+\cos x}+\dfrac1{1-\cos x}=2\csc^2x$
+\preuve{$=\dfrac{(1-\cos x)+(1+\cos x)}{(1+\cos x)(1-\cos x)}$\\ $=\dfrac2{1-\cos^2x}=\dfrac2{\sin^2x}$}{$=2\csc^2x=\dfrac2{\sin^2x}$}
+\end{question}
+
+\begin{question}a) Utilise des transformations et la fonction cosinus pour écrire trois équations équivalentes pour le graphique de $y=\cos\theta$.\par
+b) Transforme tes trois équations pour écrire trois fonctions sinus qui représentent le même graphique.
+\begin{center}\begin{tikzpicture}\begin{axis}[mmeb,trigx,width=13cm,height=4cm,xmin=-6.5,xmax=6.5,ymin=-1.4,ymax=1.4,ytick={-1,1}]\addplot[bleu,thick,domain=-6.2832:6.2832,samples=200]{cos(x)};\end{axis}\end{tikzpicture}\end{center}
+\rep{55pt}{a) $y=\cos\theta$ ; \ $y=\cos(\theta-2\pi)$ ; \ $y=\cos(\theta+2\pi)$ \quad (d'autres réponses sont possibles)\par\vspace{4pt}
+b) $y=\sin\left(\theta+\frac\pi2\right)$ ; \ $y=\sin\left(\theta-\frac{3\pi}2\right)$ ; \ $y=\sin\left(\theta+\frac{5\pi}2\right)$}
+\end{question}
+
+\begin{question}Utilise les identités de cofonction pour écrire une expression équivalente. \quad a) $\sin\frac\pi6$ \quad b) $\cos\frac{5\pi}{12}$ \quad c) $\cos\frac{5\pi}{16}$
+\rep{45pt}{a) $\cos\left(\frac\pi2-\frac\pi6\right)=\cos\frac\pi3$ \quad b) $\sin\left(\frac\pi2-\frac{5\pi}{12}\right)=\sin\frac\pi{12}$ \quad c) $\sin\left(\frac\pi2-\frac{5\pi}{16}\right)=\sin\frac{3\pi}{16}$}
+\end{question}
+
+\begin{question}Écris une expression équivalente à l'aide de l'angle aigu associé. \quad a) $\sin\frac{7\pi}8$ \quad b) $\cos\frac{13\pi}{12}$ \quad c) $\cos\frac{11\pi}6$
+\rep{55pt}{a) Q2, sinus positif, angle de référence $\frac\pi8$ : $\sin\frac\pi8$ \quad b) Q3, cosinus négatif : $-\cos\frac\pi{12}$ \quad c) Q4, cosinus positif : $\cos\frac\pi6$}
+\end{question}
+
+\begin{question}a) Sachant que $\sin\frac\pi6=\frac12$, utilise une expression équivalente pour montrer que $\cos\frac\pi3=\frac12$.\par
+b) Sachant que $\sin\frac\pi6=\frac12$, montre que $\cos\frac{2\pi}3=-\frac12$.\par
+c) Sachant que $\csc\frac\pi4=\sqrt2$, montre que $\sec\frac{3\pi}4=-\sqrt2$.
+\rep{100pt}{a) $\cos\frac\pi3=\sin\left(\frac\pi2-\frac\pi3\right)=\sin\frac\pi6=\frac12$\par\vspace{4pt}
+b) $\cos\frac{2\pi}3=\sin\left(\frac\pi2-\frac{2\pi}3\right)=\sin\left(-\frac\pi6\right)=-\sin\frac\pi6=-\frac12$\par\vspace{4pt}
+c) $\sec\frac{3\pi}4=\dfrac1{\cos\frac{3\pi}4}=\dfrac1{\sin\left(\frac\pi2-\frac{3\pi}4\right)}=\dfrac1{\sin\left(-\frac\pi4\right)}=\dfrac1{-\sin\frac\pi4}=-\csc\frac\pi4=-\sqrt2$}
+\end{question}
+
+\begin{question}Sachant que $\cos\frac{3\pi}{11}\approx0{,}6549$, évalue à quatre décimales. \quad a) $\sin\frac{5\pi}{22}$ \qquad b) $\sin\frac{17\pi}{22}$
+\rep{60pt}{a) $\sin\frac{5\pi}{22}=\cos\left(\frac{11\pi}{22}-\frac{5\pi}{22}\right)=\cos\frac{6\pi}{22}=\cos\frac{3\pi}{11}\approx0{,}6549$\par\vspace{4pt}
+b) $\sin\frac{17\pi}{22}=\cos\left(\frac{11\pi}{22}-\frac{17\pi}{22}\right)=\cos\left(-\frac{3\pi}{11}\right)=\cos\frac{3\pi}{11}\approx0{,}6549$}
+\end{question}
+
+\begin{reponses}
+\item a) $\tan x$ b) $1$ c) $\sin^2x$ d) $\cos^2x$ e) $\sec x$ f) $\cos^2x$ g) $\cos x$ h) $\csc^2x$ i) $\tan x$ j) $\tan x$
+\item Preuves : voir le corrigé.
+\item Preuves : voir le corrigé.
+\item a) $\cos\theta$, $\cos(\theta-2\pi)$, $\cos(\theta+2\pi)$ b) $\sin\left(\theta+\frac\pi2\right)$, $\sin\left(\theta-\frac{3\pi}2\right)$, $\sin\left(\theta+\frac{5\pi}2\right)$
+\item a) $\cos\frac\pi3$ b) $\sin\frac\pi{12}$ c) $\sin\frac{3\pi}{16}$
+\item a) $\sin\frac\pi8$ b) $-\cos\frac\pi{12}$ c) $\cos\frac\pi6$
+\item Voir le corrigé.
+\item a) $0{,}6549$ b) $0{,}6549$
+\end{reponses}
+\end{document}

@@ -1,0 +1,93 @@
+\documentclass{mmebernatchez}
+\lecon{5.1}\titrelecon{Résoudre des équations trigonométriques}\typedoc{Notes de cours}
+\input{trig}\input{cast}
+\begin{document}
+
+Jusqu'ici, on travaillait avec des \textbf{identités} : des équations vraies pour \emph{toutes} les valeurs de $x$. Aujourd'hui, on résout des équations qui ne sont \textbf{pas} des identités : on cherche \textbf{toutes} les valeurs de $x$ qui rendent l'équation vraie.
+
+\partie{A}{Théorie}
+
+\textbf{1. Ce qu'on faisait avant : le triangle rectangle.} Si $\cos\theta=\frac12$, la calculatrice donne $\theta=\cos^{-1}\left(\frac12\right)=$ \blanc{1cm}{$\frac\pi3$} $\approx$ \blanc{1.2cm}{$1{,}047$}. On obtient \blanc{1.8cm}{une seule} réponse : dans un triangle rectangle, $\theta$ est toujours entre \blanc{0.8cm}{$0$} et \blanc{0.8cm}{$\frac\pi2$}. \textbf{Mais un angle doit-il vraiment être entre $0$ et $\frac\pi2$ ?}
+
+\textbf{2. Un angle, c'est une rotation.} Sur le cercle trigonométrique, l'angle $x$ fait tourner un point $P$ de coordonnées $P(\blanc{1.1cm}{$\cos x$}\,;\blanc{1.1cm}{$\sin x$})$. Un angle peut faire plus d'un \blanc{1.2cm}{tour} et peut être \blanc{1.6cm}{négatif}. Combien de points du cercle ont une coordonnée $x$ égale à $\frac12$ ? \blanc{0.8cm}{$2$} : \ les angles \blanc{0.8cm}{$\frac\pi3$} et \blanc{0.8cm}{$\frac{5\pi}3$}.
+
+\textbf{3. Le graphique de $y=\cos x$ : une infinité de solutions.} Marque tous les points où la courbe coupe la droite $y=\frac12$.\par
+\grillegraphe{trigx,width=15cm,height=4.4cm,xmin=-6.8,xmax=6.8,ymin=-1.4,ymax=1.4,ytick={-1,1}}{\addplot[bleu,thick,domain=-6.8:6.8,samples=160]{cos(x)};\addplot[orange,dashed,domain=-6.8:6.8]{0.5};\addplot[reponse,only marks,mark size=2pt] coordinates {(-5.236,0.5)(-1.0472,0.5)(1.0472,0.5)(5.236,0.5)};}
+Solutions entre $-2\pi$ et $2\pi$ : \blanc{1cm}{$-\frac{5\pi}3$}, \blanc{1cm}{$-\frac\pi3$}, \blanc{1cm}{$\frac\pi3$}, \blanc{1cm}{$\frac{5\pi}3$}. La courbe se répète à chaque \blanc{0.9cm}{$2\pi$} : il y a une \blanc{1.6cm}{infinité} de solutions, qu'on écrit avec la \textbf{solution générale} :
+\[x=\blanc{0.9cm}{$\frac\pi3$}+\blanc{1.1cm}{$2\pi k$}\quad\text{ou}\quad x=\blanc{0.9cm}{$\frac{5\pi}3$}+\blanc{1.1cm}{$2\pi k$},\qquad k\in\mathbb Z\]
+
+\textbf{4. La calculatrice est une machine à fonctions.} Une touche de calculatrice doit donner \blanc{1.6cm}{une seule} réponse pour chaque entrée : c'est une \blanc{1.6cm}{fonction}. On garde donc un seul morceau de la réciproque :\par\vspace{2pt}
+\begin{center}\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|}\hline
+\textbf{Touche} & \textbf{Domaine} & \textbf{Image} (ce que la calculatrice peut donner)\\\hline
+$\cos^{-1}$ & $[-1\,;1]$ & \rouge{$[0\,;\pi]$}\\\hline
+$\sin^{-1}$ & $[-1\,;1]$ & \rouge{$\left[-\frac\pi2\,;\frac\pi2\right]$}\\\hline
+$\tan^{-1}$ & $\mathbb R$ & \rouge{$\left]-\frac\pi2\,;\frac\pi2\right[$}\\\hline
+\end{tabular}\end{center}
+\textbf{Attention :} $\cos^{-1}x\neq$ \blanc{1.2cm}{$\dfrac1{\cos x}$}. Ça, c'est \blanc{1.2cm}{$\sec x$}.
+
+\begin{aretenir}[La méthode : la calculatrice d'abord, puis on réfléchit]
+\textbf{Étape 1.} \textbf{Isoler} le rapport trigonométrique. Pour csc, sec ou cot, on prend l'inverse : $\sec x=4$ $\Rightarrow$ $\cos x=$ \blanc{0.8cm}{$\frac14$}.\par
+\textbf{Étape 2.} La \textbf{calculatrice} donne une solution $\alpha$. Valeur remarquable ($\frac12$, $\frac{\sqrt2}2$, $\frac{\sqrt3}2$, $1$, $\sqrt3$, $\frac1{\sqrt3}$) $\to$ réponse \blanc{1.4cm}{exacte} en $\pi$. Sinon $\to$ réponse au \blanc{1.6cm}{centième} de radian ; on arrondit seulement \blanc{1.4cm}{à la fin}.\par
+\textbf{Étape 3.} On \textbf{réfléchit} avec le cercle pour trouver la 2\textsuperscript{e} solution :\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|c|}\hline
+Équation & Sur le cercle, c'est\ldots & L'autre point est\ldots & 2\textsuperscript{e} solution\\\hline
+$\cos x=c$ & la coordonnée \blanc{0.6cm}{$x$} & le reflet par rapport à l'axe des \blanc{0.6cm}{$x$} & $x=$ \blanc{1.3cm}{$2\pi-\alpha$}\\\hline
+$\sin x=c$ & la coordonnée \blanc{0.6cm}{$y$} & le reflet par rapport à l'axe des \blanc{0.6cm}{$y$} & $x=$ \blanc{1.3cm}{$\pi-\alpha$}\\\hline
+$\tan x=c$ & la pente du rayon & le point \blanc{1.4cm}{opposé} (demi-tour) & $x=$ \blanc{1.3cm}{$\alpha+\pi$}\\\hline
+\end{tabular}\par\vspace{2pt}
+\textbf{Étape 4.} On ajoute les \textbf{tours complets} : pour sin et cos, $+$ \blanc{1cm}{$2\pi k$}. Pour tan, la période est \blanc{0.6cm}{$\pi$}, donc $x=\alpha+$ \blanc{0.8cm}{$\pi k$} donne déjà toutes les solutions.\par
+\textbf{Étape 5.} On \textbf{garde} les solutions dans l'intervalle demandé ($k=\ldots,-1,0,1,2,\ldots$). Si l'intervalle est $x\in\mathbb R$, la réponse est la \blanc{3cm}{solution générale}.\par
+\textbf{Étape 6.} On \textbf{vérifie} avec la calculatrice.
+\end{aretenir}
+
+\partie{B}{Exemples}
+
+\begin{exemple}[]
+Résous $\cos x=-\frac{\sqrt3}2$. \quad a) Donne la solution générale ($x\in\mathbb R$). \quad b) Donne les solutions dans $0\le x\le2\pi$.\par
+\begin{tabular}{@{}m{0.2\linewidth}m{0.75\linewidth}@{}}
+\cercle{150,210} & \rp{Calculatrice : $\alpha=\cos^{-1}\left(-\frac{\sqrt3}2\right)=\frac{5\pi}6$ (valeur remarquable)\\ On réfléchit (axe des $x$) : $2\pi-\frac{5\pi}6=\frac{7\pi}6$\\ a) $x=\frac{5\pi}6+2\pi k$ \ ou \ $x=\frac{7\pi}6+2\pi k$, $k\in\mathbb Z$\\ b) $k=0$ : $x=\frac{5\pi}6$ ; $\frac{7\pi}6$}
+\end{tabular}
+\end{exemple}
+
+\begin{exemple}[]
+Résous $\tan x=5$ dans $0\le x\le2\pi$, au centième de radian.\par
+\begin{tabular}{@{}m{0.2\linewidth}m{0.75\linewidth}@{}}
+\cercle{78.7,258.7} & \rp{Calculatrice : $\alpha=\tan^{-1}(5)\approx1{,}3734$\\ On réfléchit (point opposé) : $1{,}3734+\pi\approx4{,}5150$\\ Solution générale : $x\approx1{,}3734+\pi k$\\ $x\approx1{,}37$ ; $4{,}51$ \quad Vérif. : $\tan(1{,}37)\approx\tan(4{,}51)\approx5$}
+\end{tabular}
+\end{exemple}
+
+\begin{exemple}[]
+Résous $2\sin x+1=0$ dans $-2\pi\le x\le2\pi$.\par
+\begin{tabular}{@{}m{0.2\linewidth}m{0.75\linewidth}@{}}
+\cercle{-30,210} & \rp{$\sin x=-\frac12$ ; calculatrice : $\alpha=\sin^{-1}\left(-\frac12\right)=-\frac\pi6$\\ On réfléchit (axe des $y$) : $\pi-\left(-\frac\pi6\right)=\frac{7\pi}6$\\ $-\frac\pi6+2\pi k$ : $-\frac\pi6$, $\frac{11\pi}6$ \qquad $\frac{7\pi}6+2\pi k$ : $\frac{7\pi}6$, $-\frac{5\pi}6$\\ $x=-\frac{5\pi}6$ ; $-\frac\pi6$ ; $\frac{7\pi}6$ ; $\frac{11\pi}6$ \ (4 solutions : 2 tours)}
+\end{tabular}
+\end{exemple}
+
+\begin{exemple}[]
+Résous $3(\tan x+1)=2$. \quad a) Donne la solution générale. \quad b) Donne les solutions dans $0\le x\le2\pi$, au centième.\par
+\begin{tabular}{@{}m{0.2\linewidth}m{0.75\linewidth}@{}}
+\cercle{161.6,341.6} & \rp{$\tan x+1=\frac23$ $\Rightarrow$ $\tan x=-\frac13$ ; calculatrice : $\alpha\approx-0{,}3218$\\ a) $x\approx-0{,}32+\pi k$, $k\in\mathbb Z$\\ b) $k=1$ : $2{,}82$ ; \ $k=2$ : $5{,}96$ \quad ($k=0$ donne $-0{,}32$, hors de l'intervalle)}
+\end{tabular}
+\end{exemple}
+
+\begin{exemple}[]
+Résous $2\cos x-\sqrt2=0$ dans $-\pi\le x\le3\pi$.\par
+\begin{tabular}{@{}m{0.2\linewidth}m{0.75\linewidth}@{}}
+\cercle{45,-45} & \rp{$\cos x=\frac{\sqrt2}2$ ; calculatrice : $\alpha=\frac\pi4$ ; on réfléchit : $-\frac\pi4$\\ Solution générale : $x=\frac\pi4+2\pi k$ ou $x=-\frac\pi4+2\pi k$\\ $x=-\frac\pi4$ ; $\frac\pi4$ ; $\frac{7\pi}4$ ; $\frac{9\pi}4$}
+\end{tabular}
+\end{exemple}
+
+\begin{exemple}[]
+Résous $4\sin^2x-3=0$. \quad a) Donne la solution générale. \quad b) Donne les solutions dans $0\le x\le2\pi$.\par
+\begin{tabular}{@{}m{0.2\linewidth}m{0.75\linewidth}@{}}
+\cercle{60,120,240,300} & \rp{$\sin^2x=\frac34$ $\Rightarrow$ $\sin x=\pm\frac{\sqrt3}2$ \ (\textbf{deux équations !})\\ $\sin x=\frac{\sqrt3}2$ : $\frac\pi3$, $\frac{2\pi}3$ \qquad $\sin x=-\frac{\sqrt3}2$ : $-\frac\pi3$, $\frac{4\pi}3$\\ a) $x=\frac\pi3+2\pi k$, $\frac{2\pi}3+2\pi k$, $\frac{4\pi}3+2\pi k$ ou $\frac{5\pi}3+2\pi k$\\ b) $x=\frac\pi3$ ; $\frac{2\pi}3$ ; $\frac{4\pi}3$ ; $\frac{5\pi}3$}
+\end{tabular}
+\end{exemple}
+
+\begin{aretenir}[Pour t'exercer]
+Jeu en ligne : \textbf{mmebernatchez.ca/jeux/equations-trig.html}
+\end{aretenir}
+
+\end{document}

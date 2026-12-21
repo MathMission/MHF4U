@@ -1,0 +1,19 @@
+% \bras{angle en degrés}{étiquette beta} : axes + CAST ; bras terminal seulement dans la version enseignante
+\newcommand{\bras}[2]{\begin{tikzpicture}[scale=0.85,baseline=(current bounding box.center)]
+\draw[-{Stealth[length=4pt]}] (-1.3,0)--(1.3,0);\draw[-{Stealth[length=4pt]}] (0,-1.3)--(0,1.3);
+\node[bleu,font=\scriptsize] at (-0.6,0.6) {S};\node[bleu,font=\scriptsize] at (0.6,0.6) {A};\node[bleu,font=\scriptsize] at (-0.6,-0.6) {T};\node[bleu,font=\scriptsize] at (0.6,-0.6) {C};
+\ifenseignant\draw[reponse,thick,-{Stealth[length=4pt]}] (0,0)--(#1:1.1);\draw[reponse,dashed] (#1:1.1)--({1.1*cos(#1)},0);\draw[reponse] (0.25,0) arc (0:#1:0.25);\node[reponse,font=\tiny,fill=white,inner sep=1pt] at ({1.1*cos(#1)},{0.55*sin(#1)+(sin(#1)>0?0.0:0)}) {#2};\fi
+\end{tikzpicture}}
+\newcommand{\rp}[1]{\rouge{\parbox[c]{\linewidth}{\raggedright\small #1}}}
+% \cercle{angles en degrés séparés par des virgules} : petit cercle ; rayons tracés seulement dans la version enseignante
+\newcommand{\cercle}[1]{\rule[-1.4cm]{0pt}{2.8cm}\begin{tikzpicture}[scale=0.62,baseline=(current bounding box.center)]\draw[-{Stealth[length=3pt]},encre!60] (-1.4,0)--(1.4,0);\draw[-{Stealth[length=3pt]},encre!60] (0,-1.4)--(0,1.4);\draw (0,0) circle (1);
+\ifenseignant\foreach \a in {#1}{\draw[reponse,thick] (0,0)--(\a:1);\fill[reponse] (\a:1) circle (1.6pt);}\fi\end{tikzpicture}}
+% \preuve[hauteur]{MG}{MD} : tableau de preuve (étapes séparées par \\)
+\newcommand{\rpt}[1]{\rouge{\parbox[t]{\linewidth}{\raggedright\small #1}}}
+\newcommand{\preuve}[3][2.6cm]{\par\vspace{2pt}\noindent\renewcommand{\arraystretch}{1.3}\begin{tabular}{|p{0.465\linewidth}|p{0.465\linewidth}|}\hline\multicolumn{1}{|c|}{\textbf{MG}} & \multicolumn{1}{c|}{\textbf{MD}}\\\hline \rpt{#2}\rule[-#1]{0pt}{#1} & \rpt{#3}\\\hline\end{tabular}\par\vspace{2pt}\rouge{\textbf{MG $=$ MD}}\par}
+% \tri{angle deg}{x}{y}{r labels} : bras terminal avec triangle (version enseignante seulement)
+\newcommand{\tri}[4]{\rule[-1.5cm]{0pt}{3cm}\begin{tikzpicture}[scale=0.85,baseline=(current bounding box.center)]
+\draw[-{Stealth[length=4pt]}] (-1.5,0)--(1.5,0);\draw[-{Stealth[length=4pt]}] (0,-1.5)--(0,1.5);
+\node[sarcelle,font=\scriptsize] at (-0.9,1.1) {S};\node[sarcelle,font=\scriptsize] at (0.9,1.1) {A};\node[sarcelle,font=\scriptsize] at (-0.9,-1.1) {T};\node[sarcelle,font=\scriptsize] at (0.9,-1.1) {C};
+\ifenseignant\draw[reponse,thick,-{Stealth[length=4pt]}] (0,0)--(#1:1.3) node[midway,above,font=\tiny,sloped]{#4};\draw[reponse,dashed] (#1:1.3)--({1.3*cos(#1)},0);\node[reponse,font=\tiny] at ({0.65*cos(#1)},{(sin(#1)>0?-0.18:0.18)}) {#2};\node[reponse,font=\tiny,anchor=west] at ({1.3*cos(#1)},{0.65*sin(#1)}) {#3};\fi
+\end{tikzpicture}}

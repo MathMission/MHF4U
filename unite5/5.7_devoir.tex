@@ -1,0 +1,76 @@
+\documentclass{mmebernatchez}
+\lecon{5.7}\titrelecon{Prouver des identités trigonométriques}\typedoc{Devoir}\credit{Kyle Jensen (jensenmath.ca)}
+\begin{document}
+\input{cast}
+
+Prouve chaque identité.
+
+\begin{question}$\sin(x+y)=\sin x\cos y+\cos x\sin y$ \ (utilise la formule de $\sin(x-y)$)
+\preuve{$=\sin\big[x-(-y)\big]=\sin x\cos(-y)-\cos x\sin(-y)$\\ $=\sin x\cos y+\cos x\sin y$}{$=\sin x\cos y+\cos x\sin y$}
+\end{question}
+
+\begin{question}$\tan(x-y)=\dfrac{\tan x-\tan y}{1+\tan x\tan y}$ \ (utilise la formule de $\tan(x+y)$)
+\preuve{$=\tan\big[x+(-y)\big]=\dfrac{\tan x+\tan(-y)}{1-\tan x\tan(-y)}$\\ $=\dfrac{\tan x-\tan y}{1+\tan x\tan y}$}{$=\dfrac{\tan x-\tan y}{1+\tan x\tan y}$}
+\end{question}
+
+\begin{question}$\dfrac{\sin(2\theta)}{1-\cos(2\theta)}=\cot\theta$
+\preuve{$=\dfrac{2\sin\theta\cos\theta}{1-(1-2\sin^2\theta)}=\dfrac{2\sin\theta\cos\theta}{2\sin^2\theta}$\\ $=\dfrac{\cos\theta}{\sin\theta}$}{$=\cot\theta=\dfrac{\cos\theta}{\sin\theta}$}
+\end{question}
+
+\begin{question}$\sin x\sec x=\tan x$
+\preuve[1.4cm]{$=\sin x\left(\dfrac1{\cos x}\right)=\dfrac{\sin x}{\cos x}$}{$=\tan x=\dfrac{\sin x}{\cos x}$}
+\end{question}
+
+\begin{question}$\dfrac{1-\sin x}{\cos x}=\dfrac{\cos x}{1+\sin x}$
+\preuve{$=\dfrac{1-\sin x}{\cos x}$}{$=\dfrac{\cos x}{1+\sin x}\times\dfrac{1-\sin x}{1-\sin x}=\dfrac{\cos x(1-\sin x)}{1-\sin^2x}$\\ $=\dfrac{\cos x(1-\sin x)}{\cos^2x}=\dfrac{1-\sin x}{\cos x}$}
+\end{question}
+
+\begin{question}$\dfrac{\sec\theta-1}{1-\cos\theta}=\sec\theta$
+\preuve{$=\dfrac{\frac1{\cos\theta}-\frac{\cos\theta}{\cos\theta}}{1-\cos\theta}=\dfrac{1-\cos\theta}{\cos\theta}\cdot\dfrac1{1-\cos\theta}$\\ $=\dfrac1{\cos\theta}$}{$=\sec\theta=\dfrac1{\cos\theta}$}
+\end{question}
+
+\begin{question}$\dfrac{\sin x-\cos x}{\cos x}+\dfrac{\sin x+\cos x}{\sin x}=\sec x\csc x$
+\preuve{$=\dfrac{\sin x(\sin x-\cos x)+\cos x(\sin x+\cos x)}{\sin x\cos x}$\\ $=\dfrac{\sin^2x-\sin x\cos x+\cos x\sin x+\cos^2x}{\sin x\cos x}$\\ $=\dfrac1{\sin x\cos x}$}{$=\left(\dfrac1{\cos x}\right)\left(\dfrac1{\sin x}\right)=\dfrac1{\sin x\cos x}$}
+\end{question}
+
+\begin{question}$\dfrac{1-\sin^2x\cos^2x}{\cos^4x}=\tan^4x+\tan^2x+1$
+\preuve[3.2cm]{$=\dfrac{1-\sin^2x\cos^2x}{\cos^4x}$}{$=\dfrac{\sin^4x}{\cos^4x}+\dfrac{\sin^2x}{\cos^2x}+1=\dfrac{\sin^4x+\sin^2x\cos^2x+\cos^4x}{\cos^4x}$\\ $=\dfrac{\sin^2x(1-\cos^2x)+\sin^2x\cos^2x+\cos^2x(1-\sin^2x)}{\cos^4x}$\\ $=\dfrac{\sin^2x+\cos^2x-\sin^2x\cos^2x}{\cos^4x}=\dfrac{1-\sin^2x\cos^2x}{\cos^4x}$}
+\end{question}
+
+\begin{question}$\dfrac{\cos(2x)+1}{\sin(2x)}=\cot x$
+\preuve{$=\dfrac{2\cos^2x-1+1}{2\sin x\cos x}=\dfrac{2\cos^2x}{2\sin x\cos x}$\\ $=\dfrac{\cos x}{\sin x}$}{$=\cot x=\dfrac{\cos x}{\sin x}$}
+\end{question}
+
+\begin{question}$\cot\theta-\tan\theta=2\cot(2\theta)$
+\preuve{$=\dfrac{\cos\theta}{\sin\theta}-\dfrac{\sin\theta}{\cos\theta}$\\ $=\dfrac{\cos^2\theta-\sin^2\theta}{\sin\theta\cos\theta}$}{$=\dfrac{2\cos(2\theta)}{\sin(2\theta)}=\dfrac{2(\cos^2\theta-\sin^2\theta)}{2\sin\theta\cos\theta}$\\ $=\dfrac{\cos^2\theta-\sin^2\theta}{\sin\theta\cos\theta}$}
+\end{question}
+
+\begin{question}$(\sin x+\cos x)^2=1+\sin(2x)$
+\preuve{$=\sin^2x+2\sin x\cos x+\cos^2x$\\ $=1+2\sin x\cos x$}{$=1+2\sin x\cos x$}
+\end{question}
+
+\begin{question}$\dfrac{2\tan x}{1+\tan^2x}=\sin(2x)$
+\preuve{$=\dfrac{2\tan x}{\sec^2x}=2\left(\dfrac{\sin x}{\cos x}\right)\cos^2x$\\ $=2\sin x\cos x$}{$=\sin(2x)=2\sin x\cos x$}
+\end{question}
+
+\begin{question}$\sin\left(\frac\pi4+x\right)+\sin\left(\frac\pi4-x\right)=\sqrt2\cos x$
+\preuve{$=\sin\frac\pi4\cos x+\cos\frac\pi4\sin x+\sin\frac\pi4\cos x-\cos\frac\pi4\sin x$\\ $=2\sin\frac\pi4\cos x=2\left(\frac{\sqrt2}2\right)\cos x=\sqrt2\cos x$}{$=\sqrt2\cos x$}
+\end{question}
+
+\begin{question}$\cos^4x-\sin^4x=\cos(2x)$
+\preuve{$=(\cos^2x-\sin^2x)(\cos^2x+\sin^2x)$\\ $=(\cos^2x-\sin^2x)(1)$}{$=\cos(2x)=\cos^2x-\sin^2x$}
+\end{question}
+
+\begin{question}$\csc(2x)+\cot(2x)=\cot x$
+\preuve{$=\dfrac1{\sin(2x)}+\dfrac{\cos(2x)}{\sin(2x)}=\dfrac{1+2\cos^2x-1}{2\sin x\cos x}$\\ $=\dfrac{2\cos^2x}{2\sin x\cos x}=\dfrac{\cos x}{\sin x}$}{$=\cot x=\dfrac{\cos x}{\sin x}$}
+\end{question}
+
+\begin{question}$\sin\left(\frac{3\pi}2-x\right)=-\cos x$
+\preuve[1.4cm]{$=\sin\frac{3\pi}2\cos x-\cos\frac{3\pi}2\sin x$\\ $=-1\cos x-0\sin x=-\cos x$}{$=-\cos x$}
+\end{question}
+
+\begin{question}$\cot x+\tan x=2\csc(2x)$
+\preuve{$=\dfrac{\cos x}{\sin x}+\dfrac{\sin x}{\cos x}=\dfrac{\cos^2x+\sin^2x}{\sin x\cos x}$\\ $=\dfrac1{\sin x\cos x}$}{$=\dfrac2{\sin(2x)}=\dfrac2{2\sin x\cos x}$\\ $=\dfrac1{\sin x\cos x}$}
+\end{question}
+
+\end{document}
