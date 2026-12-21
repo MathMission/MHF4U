@@ -1,0 +1,76 @@
+\documentclass{mmebernatchez}
+\lecon{Unité 6}\titrelecon{Révision — Taux de variation}\typedoc{Révision}\credit{Kyle Jensen (jensenmath.ca)}
+\begin{document}
+
+\partie{A}{Taux de variation moyen (6.1)}
+
+\begin{question}Voici des données pour un pneu de voiture qui fuit.\par\vspace{3pt}
+{\small\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|c|c|c|c|c|c|c|}\hline
+Minutes depuis le début de la fuite & 0 & 5 & 10 & 15 & 20 & 25 & 30\\\hline
+Pression de l'air (kPa) & 400 & 335 & 295 & 255 & 225 & 195 & 170\\\hline
+\end{tabular}}\par
+a) Calcule le taux de variation moyen sur l'intervalle de 30 minutes. Explique la signification de ce taux, avec les unités.\par
+b) Estime le taux de variation instantané à 5 minutes à l'aide d'un intervalle englobant.
+\rep{70pt}{a) $\dfrac{170-400}{30}\approx-7{,}67$ kPa/min : sur les 30 minutes, le pneu a perdu en moyenne $7{,}67$ kPa d'air par minute.\par\vspace{4pt}
+b) $[0\,;10]$ : $\dfrac{295-400}{10}=-10{,}5$ kPa/min}
+\end{question}
+
+\begin{question}
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
+Le graphique représente la fuite d'un campagnol effrayé par un faucon.\par
+a) Décris le mouvement du campagnol.\par
+b) Quelle est sa vitesse moyenne sur les intervalles \ i) $[0\,;1]$ \ ii) $[1\,;3]$ \ iii) $[3\,;5]$ ?\par
+c) Estime sa vitesse à 2 secondes à l'aide de la moyenne de deux sécantes.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
+\begin{tikzpicture}\begin{axis}[mmeb,width=6.6cm,height=5cm,xmin=-0.1,xmax=6.4,ymin=0,ymax=11,xtick={1,...,6},ytick={2,4,...,10},xlabel={$t$ (s)},ylabel={$d$ (m)}]
+\addplot[bleu,thick,mark=*,mark size=1.3pt] coordinates {(0,0)(0.5,0.25)(1,1)(1.5,2.6)(2,4.6)(2.5,6.6)(3,8)(3.5,8.8)(4,9.3)(4.5,9.6)(5,9.8)(5.5,9.8)(6,9.8)};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\rep{100pt}{a) Le campagnol part au repos, s'élance très rapidement d'environ 1 s à 3 s, ralentit entre 3 s et 5 s, puis s'immobilise (la distance reste constante) à partir de 5 s.\par\vspace{4pt}
+b) i) $\frac{1-0}{1}=1$ m/s \quad ii) $\frac{8-1}{2}=3{,}5$ m/s \quad iii) $\frac{9{,}8-8}{2}=0{,}9$ m/s\par\vspace{4pt}
+c) $[1{,}5\,;2]$ : $\frac{4{,}6-2{,}6}{0{,}5}=4$ m/s ; \ $[2\,;2{,}5]$ : $\frac{6{,}6-4{,}6}{0{,}5}=4$ m/s ; \ vitesse $\approx4$ m/s}
+\end{question}
+
+\partie{B}{Taux de variation instantané (6.2)}
+
+\begin{question}Soit $f(x)=x^2-3x$.\par
+a) Calcule le taux de variation moyen sur \ i) $1\le x\le3$ \ ii) $2\le x\le4$.\par
+b) Estime le taux de variation instantané à $x=3$ en calculant la limite des pentes des sécantes. Remplis le tableau.\par\vspace{3pt}
+\begin{center}\renewcommand{\arraystretch}{1.3}\small
+\begin{tabular}{|c|c|c|c|}\hline
+Intervalle & $\Delta y$ & $\Delta x$ & Pente de la sécante\\\hline
+$3\le x\le3{,}1$ & \rouge{$0{,}31-0=0{,}31$} & \rouge{$0{,}1$} & \rouge{$3{,}1$}\\\hline
+$3\le x\le3{,}01$ & \rouge{$0{,}0301$} & \rouge{$0{,}01$} & \rouge{$3{,}01$}\\\hline
+$3\le x\le3{,}001$ & \rouge{$0{,}003\,001$} & \rouge{$0{,}001$} & \rouge{$3{,}001$}\\\hline
+\end{tabular}\end{center}
+\rep{45pt}{a) i) $\frac{f(3)-f(1)}{2}=\frac{0-(-2)}2=1$ \qquad ii) $\frac{f(4)-f(2)}{2}=\frac{4-(-2)}2=3$ \qquad b) $\dfrac{dy}{dx}\Big|_{x=3}\approx3$}
+\end{question}
+
+\begin{question}Voici la température, en $^\circ$C, d'un four à bois.\par\vspace{3pt}
+{\small\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|}\hline
+Temps (min) & 0 & 5 & 8 & 10 & 13 & 15 & 19 & 21 & 25\\\hline
+Temp. ($^\circ$C) & 25 & 120 & 205 & 250 & 290 & 280 & 290 & 285 & 285\\\hline
+\end{tabular}}\par
+a) Trouve le taux de variation moyen de la température entre 0 et 25 minutes.\par
+b) Estime le taux de variation instantané de la température à 10 minutes, avec deux méthodes.
+\rep{85pt}{a) $\dfrac{285-25}{25}=10{,}4$ $^\circ$C/min\par\vspace{4pt}
+b) Méthode 1 (englobant $[8\,;13]$) : $\dfrac{290-205}{5}=17$ $^\circ$C/min\par
+Méthode 2 (moyenne) : $[8\,;10]$ : $\frac{45}2=22{,}5$ ; \ $[10\,;13]$ : $\frac{40}3\approx13{,}33$ ; \ $\frac{22{,}5+13{,}33}2\approx17{,}9$ $^\circ$C/min}
+\end{question}
+
+\begin{question}La hauteur d'un plongeur, en mètres, $t$ secondes après avoir quitté le tremplin est $h(t)=-4{,}9t^2+3t+10$.\par
+a) Quelle est sa vitesse moyenne pendant la première seconde ?\par
+b) Estime sa vitesse à $t=1$ s à l'aide d'un intervalle englobant très petit.
+\rep{60pt}{a) $\frac{h(1)-h(0)}{1}=\frac{8{,}1-10}{1}=-1{,}9$ m/s\par\vspace{4pt}
+b) $[0{,}99\,;1{,}01]$ : $\frac{h(1{,}01)-h(0{,}99)}{0{,}02}=\frac{8{,}031\,51-8{,}167\,51}{0{,}02}=-6{,}8$ m/s}
+\end{question}
+
+\begin{reponses}
+\item a) $-7{,}67$ kPa/min b) $-10{,}5$ kPa/min
+\item b) $1$ ; $3{,}5$ ; $0{,}9$ m/s c) $\approx4$ m/s
+\item a) $1$ ; $3$ b) $\approx3$
+\item a) $10{,}4$ $^\circ$C/min b) $17$ ; $17{,}9$ $^\circ$C/min
+\item a) $-1{,}9$ m/s b) $-6{,}8$ m/s
+\end{reponses}
+\end{document}

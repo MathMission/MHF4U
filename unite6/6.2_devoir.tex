@@ -1,0 +1,107 @@
+\documentclass{mmebernatchez}
+\lecon{6.2}\titrelecon{Le taux de variation instantané}\typedoc{Devoir}\credit{Kyle Jensen (jensenmath.ca)}
+\newcommand{\tab}[5]{\begin{center}\renewcommand{\arraystretch}{1.3}\small\begin{tabular}{|c|c|c|c|}\hline Intervalle & $\Delta y$ & $\Delta x$ & Pente de la sécante\\\hline #1 #2 #3 #4 #5\end{tabular}\end{center}}
+\newcommand{\ligne}[4]{#1 & \rouge{#2} & \rouge{#3} & \rouge{#4}\\\hline}
+\begin{document}
+
+\begin{question}
+\begin{minipage}[t]{0.52\linewidth}\vspace{0pt}
+Considère le graphique ci-contre et la tangente tracée.\par
+a) Indique les coordonnées du point de tangence.\par
+b) Indique les coordonnées d'un autre point sur la tangente.\par
+c) Utilise ces points pour déterminer la pente de la tangente.\par
+d) Que représente la pente de la tangente ?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
+\begin{tikzpicture}\begin{axis}[mmeb,width=6.4cm,height=5cm,xmin=-8.5,xmax=8.5,ymin=-6,ymax=10,xtick={-8,-6,...,8},ytick={-4,-2,...,8}]
+\addplot[reponse,thick,domain=-8:8,samples=100]{-0.2*x^2+8};
+\addplot[orange,thick,domain=2:7.5]{3-2*(x-5)};
+\addplot[only marks,mark size=1.6pt] coordinates {(5,3)(3,7)};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\rep{50pt}{a) $(5,3)$ \quad b) $(3,7)$ \quad c) $m=\dfrac{3-7}{5-3}=-2$ \quad d) Le taux de variation instantané de la fonction à $x=5$.}
+\end{question}
+
+\begin{question}
+\begin{minipage}[t]{0.52\linewidth}\vspace{0pt}
+Le graphique montre la hauteur d'une balle de tennis.\par
+a) Aux points $A$, $B$ et $C$, le taux de variation instantané est-il positif, négatif ou nul ?\par
+b) Estime le taux de variation instantané aux points $A$ ($t=2$) et $C$ ($t=7$).\par
+c) Interprète les valeurs de la partie b).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
+\begin{tikzpicture}\begin{axis}[mmeb,width=6.4cm,height=5cm,xmin=-0.2,xmax=8.5,ymin=0,ymax=18,xtick={2,4,6,8},ytick={4,8,12,16},xlabel={$t$ (s)},ylabel={$h$ (m)}]
+\addplot[reponse,thick,domain=0:8,samples=100]{-x^2+8*x};
+\addplot[orange,thick,domain=0.8:3.2]{12+4*(x-2)};\addplot[orange,thick,domain=3:5]{16};\addplot[orange,thick,domain=5.8:8.2]{7-6*(x-7)};
+\addplot[only marks,mark size=1.6pt] coordinates {(2,12)(4,16)(7,7)};
+\node[font=\scriptsize,left] at (axis cs:2,12.6) {$A$};\node[font=\scriptsize,above] at (axis cs:4,16) {$B$};\node[font=\scriptsize,right] at (axis cs:7,7.5) {$C$};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\rep{60pt}{a) $A$ : positif ; $B$ : nul ; $C$ : négatif\par
+b) $A$ : $\frac{16-12}{3-2}=4$ m/s \qquad $C$ : $\frac{13-7}{6-7}=-6$ m/s \qquad c) La vitesse de la balle à 2 s (elle monte) et à 7 s (elle descend).}
+\end{question}
+
+\begin{question}Utilise le graphique de chaque fonction pour estimer le taux de variation instantané à $x=2$ en traçant une tangente et en calculant sa pente.\par
+\begin{minipage}[t]{0.49\linewidth}\vspace{0pt}
+a) $y=3x^2-5x+1$\par
+\begin{tikzpicture}\begin{axis}[mmeb,width=6.6cm,height=5.2cm,xmin=-3,xmax=4,ymin=-2,ymax=12,xtick={-2,...,3},ytick={2,4,...,10}]
+\addplot[reponse,thick,domain=-1.4:3.1,samples=100]{3*x^2-5*x+1};\addplot[only marks,mark size=1.6pt] coordinates {(2,3)};
+\ifenseignant\addplot[orange,thick,domain=1.3:3.1]{3+7*(x-2)};\fi
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\vspace{0pt}
+b) $y=\sqrt{x+2}$\par
+\begin{tikzpicture}\begin{axis}[mmeb,width=6.6cm,height=5.2cm,xmin=-4,xmax=12,ymin=-1,ymax=5,xtick={-2,2,4,...,10},ytick={1,...,4}]
+\addplot[reponse,thick,domain=-2:12,samples=150]{sqrt(x+2)};\addplot[only marks,mark size=1.6pt] coordinates {(2,2)};
+\ifenseignant\addplot[orange,thick,domain=-3:11]{2+0.25*(x-2)};\fi
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\rep{40pt}{a) Tangente par $(2,3)$ et $(3,10)$ : $m\approx7$ \qquad b) Tangente par $(-2,1)$ et $(2,2)$ : $m\approx\frac14$}
+\end{question}
+
+\begin{question}Vérifie tes réponses du numéro précédent en calculant la \textbf{limite} des pentes des sécantes lorsqu'on s'approche de $x=2$.\par
+a) $f(x)=3x^2-5x+1$ \ ($f(2)=3$)
+\tab{\ligne{$2\le x\le2{,}5$}{$7{,}25-3=4{,}25$}{$0{,}5$}{$8{,}5$}}{\ligne{$2\le x\le2{,}1$}{$3{,}73-3=0{,}73$}{$0{,}1$}{$7{,}3$}}{\ligne{$2\le x\le2{,}01$}{$0{,}0703$}{$0{,}01$}{$7{,}03$}}{\ligne{$2\le x\le2{,}001$}{$0{,}007\,003$}{$0{,}001$}{$7{,}003$}}{}
+\rouge{$\dfrac{dy}{dx}\Big|_{x=2}\approx7$}\par
+b) $f(x)=\sqrt{x+2}$ \ ($f(2)=2$)
+\tab{\ligne{$2\le x\le2{,}5$}{$0{,}121\,320$}{$0{,}5$}{$0{,}2426$}}{\ligne{$2\le x\le2{,}1$}{$0{,}024\,846$}{$0{,}1$}{$0{,}2485$}}{\ligne{$2\le x\le2{,}01$}{$0{,}002\,498$}{$0{,}01$}{$0{,}2498$}}{\ligne{$2\le x\le2{,}001$}{$0{,}000\,250$}{$0{,}001$}{$0{,}2500$}}{}
+\rouge{$\dfrac{dy}{dx}\Big|_{x=2}\approx0{,}25$}
+\end{question}
+
+\begin{question}Utilise le tableau pour estimer la pente de la tangente à la courbe $y=\sqrt{2-x}$ à $x=1$ (quatre décimales).
+\tab{\ligne{$0\le x\le1$}{$1-1{,}414\,214=-0{,}414\,214$}{$1$}{$-0{,}4142$}}{\ligne{$0{,}5\le x\le1$}{$-0{,}224\,745$}{$0{,}5$}{$-0{,}4495$}}{\ligne{$0{,}9\le x\le1$}{$-0{,}048\,809$}{$0{,}1$}{$-0{,}4881$}}{\ligne{$0{,}99\le x\le1$}{$-0{,}004\,988$}{$0{,}01$}{$-0{,}4988$}}{\ligne{$0{,}999\le x\le1$}{$-0{,}000\,500$}{$0{,}001$}{$-0{,}4999$}}
+\rouge{$\dfrac{dy}{dx}\Big|_{x=1}\approx-0{,}5$}
+\end{question}
+
+\begin{question}Les données montrent le pourcentage de ménages qui jouent à des jeux sur Internet.\par\vspace{3pt}
+{\small\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|c|c|c|c|c|}\hline
+Année & 1999 & 2000 & 2001 & 2002 & 2003\\\hline
+\% des ménages & 12,3 & 18,2 & 24,4 & 25,7 & 27,9\\\hline
+\end{tabular}}\par
+a) Détermine le taux de variation moyen de 1999 à 2003.\par
+b) Estime le taux de variation instantané en 2000 avec la méthode de la moyenne ET la méthode de l'intervalle englobant.
+\rep{75pt}{a) $\frac{27{,}9-12{,}3}{4}=3{,}9$ \%/an\par
+b) Moyenne : $[1999\,;2000]$ : $5{,}9$ ; $[2000\,;2001]$ : $6{,}2$ ; \ $\frac{5{,}9+6{,}2}2=6{,}05$ \%/an \qquad Englobant $[1999\,;2001]$ : $\frac{24{,}4-12{,}3}2=6{,}05$ \%/an}
+\end{question}
+
+\begin{question}Voici la taille de Robert Wadlow (1918--1940), l'humain le plus grand de l'histoire moderne.\par\vspace{3pt}
+{\small\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|}\hline
+Âge (années) & 4 & 8 & 10 & 13 & 16 & 18 & 19 & 21 & 22\\\hline
+Taille (cm) & 160 & 190 & 200 & 220 & 240 & 250 & 260 & 268 & 272\\\hline
+\end{tabular}}\par
+a) Trouve le taux de variation moyen de sa taille entre 4 et 22 ans.\par
+b) Estime le taux de variation instantané de sa taille à 16 ans, avec deux méthodes.
+\rep{75pt}{a) $\frac{272-160}{18}\approx6{,}2$ cm/an\par
+b) Moyenne : $[13\,;16]$ : $\frac{20}3\approx6{,}67$ ; $[16\,;18]$ : $5$ ; \ $\approx5{,}83$ cm/an \qquad Englobant $[13\,;18]$ : $\frac{30}5=6$ cm/an}
+\end{question}
+
+\begin{reponses}
+\item a) $(5,3)$ b) $(3,7)$ c) $-2$ d) taux de variation instantané à $x=5$
+\item a) positif, nul, négatif b) $4$ m/s ; $-6$ m/s
+\item a) $\approx7$ b) $\approx\frac14$
+\item a) $7$ b) $0{,}25$
+\item $-0{,}5$
+\item a) $3{,}9$ \%/an b) $6{,}05$ \%/an (les deux méthodes)
+\item a) $6{,}2$ cm/an b) $5{,}83$ et $6$ cm/an
+\end{reponses}
+\end{document}

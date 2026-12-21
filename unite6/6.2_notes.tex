@@ -1,0 +1,74 @@
+\documentclass{mmebernatchez}
+\lecon{6.2}\titrelecon{Le taux de variation instantané}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\newcommand{\balle}[1]{\begin{tikzpicture}\begin{axis}[mmeb,width=7.2cm,height=5cm,xmin=-0.1,xmax=3.6,ymin=-2,ymax=12.5,xtick={0.5,1,...,3.5},xticklabels={$0{,}5$,$1$,$1{,}5$,$2$,$2{,}5$,$3$,$3{,}5$},ytick={2,4,...,12},xlabel={$t$ (s)},ylabel={$h$ (m)}]
+\addplot[reponse,thick,domain=0:3.1,samples=100]{-4.9*x^2+14*x+1};#1\end{axis}\end{tikzpicture}}
+\begin{document}
+
+\partie{A}{Révision : le taux de variation moyen}
+
+\begin{aretenir}
+Un taux de variation \textbf{moyen} correspond à la pente d'une \blanc{1.6cm}{sécante} entre deux points sur une courbe.\par
+Un taux de variation \textbf{instantané} correspond à la pente d'une \blanc{1.6cm}{tangente} en un point précis d'une courbe.
+\end{aretenir}
+
+\begin{exemple}[La balle]
+La hauteur $h$, en mètres, d'une balle après $t$ secondes est modélisée par $h(t)=-4{,}9t^2+14t+1$. Détermine le taux de variation moyen de la hauteur pour chaque intervalle. \quad a) $[0\,;0{,}5]$ \qquad b) $[1\,;2{,}5]$\par
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
+\rep{110pt}{a) $h(0)=1$ ; $h(0{,}5)=6{,}775$\par $m=\dfrac{6{,}775-1}{0{,}5}=11{,}55$ m/s\par\vspace{6pt}
+b) $h(1)=10{,}1$ ; $h(2{,}5)=5{,}375$\par $m=\dfrac{5{,}375-10{,}1}{1{,}5}=-3{,}15$ m/s}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
+\balle{\ifenseignant\addplot[bleu,thick,mark=*,mark size=1.4pt] coordinates {(0,1)(0.5,6.775)};\addplot[sarcelle,thick,mark=*,mark size=1.4pt] coordinates {(1,10.1)(2.5,5.375)};\fi}
+\end{minipage}
+\end{exemple}
+
+\partie{B}{À partir d'un graphique ou d'un tableau}
+
+\textbf{Taux de variation instantané :} le taux de variation exact d'une fonction en une valeur précise de la variable indépendante. On peut l'\textbf{estimer} à l'aide de taux de variation moyens sur de petits intervalles : la meilleure estimation est obtenue lorsque l'intervalle est aussi petit que possible.
+
+\begin{exemple}[Trois méthodes]
+Estime le taux de variation instantané de la hauteur de la balle à $t=2$ s, où $h(t)=-4{,}9t^2+14t+1$.\par\vspace{3pt}
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
+\textbf{Méthode 1 : tracer la tangente.} La pente d'une tangente en un point équivaut au taux de variation instantané en ce point.
+\rep{50pt}{Tangente passant par $(3\,;4)$ et $(3{,}5\,;1)$ :\par $\dfrac{dh}{dt}\Big|_{t=2}\approx\dfrac{1-4}{3{,}5-3}=-6$ m/s}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
+\balle{\addplot[bleu,only marks,mark size=1.6pt] coordinates {(2,9.4)};\ifenseignant\addplot[bleu,thick,domain=1.3:3.5]{9.4-5.6*(x-2)};\fi}
+\end{minipage}\par\vspace{4pt}
+\textbf{Méthode 2 : choisir un intervalle englobant} qui a pour point milieu l'endroit du taux de variation instantané.
+\rep{45pt}{Intervalle $[1{,}5\,;2{,}5]$ : \ $\dfrac{dh}{dt}\Big|_{t=2}\approx\dfrac{h(2{,}5)-h(1{,}5)}{2{,}5-1{,}5}=\dfrac{5{,}375-10{,}975}{1}=-5{,}6$ m/s}
+\textbf{Méthode 3 : faire la moyenne} des taux d'un intervalle précédent et d'un intervalle suivant.
+\rep{60pt}{$[1{,}5\,;2]$ : $\dfrac{9{,}4-10{,}975}{0{,}5}=-3{,}15$ m/s \qquad $[2\,;2{,}5]$ : $\dfrac{5{,}375-9{,}4}{0{,}5}=-8{,}05$ m/s\par
+$\dfrac{dh}{dt}\Big|_{t=2}\approx\dfrac{-3{,}15+(-8{,}05)}2=-5{,}6$ m/s}
+\end{exemple}
+
+\begin{exemple}[Le dollar canadien]
+Estime le taux de variation instantané de la valeur du dollar canadien le 7 novembre 2007.\par\vspace{3pt}
+{\small\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|c|c|c|c|c|c|c|}\hline
+Jour (novembre) & 1 & 2 & 5 & 7 & 8 & 13 & 14\\\hline
+Valeur (cents américains) & 94,99 & 93,59 & 93,39 & 91,70 & 93,06 & 96,43 & 96,07\\\hline
+\end{tabular}}
+\rep{90pt}{Méthode 2 (englobant) : $[5\,;8]$ : \ $\dfrac{93{,}06-93{,}39}{8-5}=-0{,}11$ cent/jour\par\vspace{4pt}
+Méthode 3 (moyenne, plus précis) : $[5\,;7]$ : $\dfrac{91{,}70-93{,}39}2=-0{,}845$ \quad $[7\,;8]$ : $\dfrac{93{,}06-91{,}70}1=1{,}36$\par
+$\dfrac{dV}{dt}\Big|_{t=7}\approx\dfrac{-0{,}845+1{,}36}2\approx0{,}258$ cent/jour}
+\end{exemple}
+
+\partie{C}{À partir d'une équation}
+
+On peut \textbf{resserrer} un intervalle précédent ou suivant : en calculant des taux de variation moyens sur des intervalles de plus en plus petits, on obtient des estimations de plus en plus précises de la valeur vers laquelle le taux \textbf{s'approche}.
+
+\begin{exemple}[Une limite]
+Remplis le tableau pour estimer la pente de la tangente à la courbe $f(x)=2x^3-x$ à $x=2$.\par\vspace{3pt}
+\begin{center}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|c|}\hline
+Intervalle & $\Delta y$ & $\Delta x$ & Pente de la sécante $\frac{\Delta y}{\Delta x}$\\\hline
+$2\le x\le3$ & \rouge{$51-14=37$} & \rouge{$1$} & \rouge{$37$}\\\hline
+$2\le x\le2{,}5$ & \rouge{$28{,}75-14=14{,}75$} & \rouge{$0{,}5$} & \rouge{$29{,}5$}\\\hline
+$2\le x\le2{,}1$ & \rouge{$16{,}422-14=2{,}422$} & \rouge{$0{,}1$} & \rouge{$24{,}22$}\\\hline
+$2\le x\le2{,}01$ & \rouge{$0{,}231\,202$} & \rouge{$0{,}01$} & \rouge{$23{,}120\,2$}\\\hline
+$2\le x\le2{,}001$ & \rouge{$0{,}023\,012$} & \rouge{$0{,}001$} & \rouge{$23{,}012$}\\\hline
+\end{tabular}\end{center}
+En observant la \textbf{limite} des pentes des sécantes lorsqu'on s'approche de $x=2$ : \ $\dfrac{dy}{dx}\Big|_{x=2}\approx$ \blanc{1cm}{$23$}
+\end{exemple}
+
+\end{document}

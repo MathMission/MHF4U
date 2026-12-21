@@ -1,0 +1,66 @@
+\documentclass{mmebernatchez}
+\lecon{6.1}\titrelecon{Le taux de variation moyen}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\begin{document}
+
+\partie{A}{Terminologie}
+
+\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+\textbf{Taux de variation :} une mesure du changement d'une quantité (la variable dépendante) par rapport au changement d'une autre quantité (la variable indépendante).\par\vspace{3pt}
+\textbf{Sécante :} une droite qui passe par \blanc{1.6cm}{deux points} sur le graphique d'une relation.\par\vspace{3pt}
+\textbf{Tangente :} une droite qui touche le graphique d'une relation en \blanc{1.8cm}{un seul point} à l'intérieur d'un petit intervalle.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}\begin{axis}[mmeb,width=6.2cm,height=4.4cm,xmin=-0.2,xmax=4.3,ymin=-0.3,ymax=4,xtick=\empty,ytick=\empty]
+\addplot[sarcelle,thick,domain=0:4,samples=100]{0.6*(x-2)^2+0.6};
+\addplot[reponse,thick,domain=1.2:2.8]{0.6} node[pos=0.5,below,font=\tiny]{tangente};
+\addplot[bleu,thick,domain=2.2:3.9]{0.75+1.2*(x-2.5)} node[pos=0.9,left,font=\tiny]{sécante};
+\addplot[only marks,mark size=1.2pt] coordinates {(2,0.6)(2.5,0.75)(3.5,1.95)};
+\end{axis}\end{tikzpicture}
+\end{minipage}\par\vspace{4pt}
+Un \textbf{taux de variation moyen} est un changement qui se produit sur un \blanc{1.6cm}{intervalle}, tandis qu'un \textbf{taux de variation instantané} est un changement qui se produit en un \blanc{1.4cm}{instant}.
+
+\begin{aretenir}
+Le taux de variation moyen correspond à la pente de la \blanc{1.6cm}{sécante} entre deux points sur une courbe :
+\[\text{taux de variation moyen}=\frac{\Delta y}{\Delta x}=\frac{y_2-y_1}{x_2-x_1}=\frac{f(x_2)-f(x_1)}{x_2-x_1}\]
+Les relations \textbf{linéaires} ont un taux de variation \blanc{1.6cm}{constant}. Les relations \textbf{non linéaires} ont des taux de variation moyens \blanc{1.6cm}{différents} sur différents intervalles.\par
+Un taux \textbf{négatif} indique que la variable dépendante diminue ; un taux \textbf{positif}, qu'elle augmente. N'oublie pas les \textbf{unités} (ex. L/min).
+\end{aretenir}
+
+\partie{B}{À partir d'un tableau ou d'un graphique}
+
+\begin{exemple}[Le spa]
+Andrew vide l'eau d'un spa qui contient 1600 L. Il faut 2 heures pour que le spa se vide complètement. Le volume $V$, en litres, d'eau restant à différents moments $t$, en minutes, est présenté ci-dessous.\par\vspace{3pt}
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering\small\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{|c|c||c|c|}\hline
+$t$ (min) & $V$ (L) & $t$ (min) & $V$ (L)\\\hline
+0 & 1600 & 70 & 278\\
+10 & 1344 & 80 & 178\\
+20 & 1111 & 90 & 100\\
+30 & 900 & 100 & 44\\
+40 & 711 & 110 & 10\\
+50 & 544 & 120 & 0\\
+60 & 400 & & \\\hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}
+\begin{tikzpicture}\begin{axis}[mmeb,width=7.4cm,height=5cm,xmin=-3,xmax=125,ymin=-50,ymax=1700,xtick={20,40,...,120},ytick={300,600,...,1500},xlabel={$t$ (min)},ylabel={$V$ (L)}]
+\addplot[bleu,only marks,mark size=1.6pt] coordinates {(0,1600)(10,1344)(20,1111)(30,900)(40,711)(50,544)(60,400)(70,278)(80,178)(90,100)(100,44)(110,10)(120,0)};
+\ifenseignant\addplot[reponse,thick] coordinates {(30,900)(90,100)};\fi
+\end{axis}\end{tikzpicture}
+\end{minipage}\par\vspace{3pt}
+a) Calcule le taux de variation moyen du volume durant chaque intervalle : \ i) $30\le t\le90$ \quad ii) $60\le t\le90$ \quad iii) $90\le t\le110$ \quad iv) $110\le t\le120$
+\rep{90pt}{i) $\dfrac{V(90)-V(30)}{90-30}=\dfrac{100-900}{60}\approx-13{,}3$ L/min \qquad ii) $\dfrac{100-400}{30}=-10$ L/min\par\vspace{4pt}
+iii) $\dfrac{10-100}{20}=-4{,}5$ L/min \qquad iv) $\dfrac{0-10}{10}=-1$ L/min \qquad Le volume diminue de plus en plus lentement.}
+b) Le spa se vide-t-il à un rythme constant ?
+\rep{35pt}{Non. La relation n'est pas linéaire : le rythme ralentit à mesure que l'eau se vide (la pression diminue).}
+\end{exemple}
+
+\partie{C}{À partir d'une équation}
+
+\begin{exemple}[La roche]
+Une roche est lancée vers le haut depuis une falaise située à 120 m au-dessus de l'eau. Sa hauteur est modélisée par $h(t)=-5t^2+10t+120$, où $h$ est en mètres et $t$ en secondes. Calcule le taux de variation moyen de la hauteur durant chaque intervalle.\par
+a) $0\le t\le1$ \qquad b) $1\le t\le2$ \qquad c) $2\le t\le3$
+\rep{70pt}{a) $\dfrac{h(1)-h(0)}{1-0}=\dfrac{125-120}1=5$ m/s \qquad b) $\dfrac{120-125}1=-5$ m/s \qquad c) $\dfrac{105-120}1=-15$ m/s}
+\end{exemple}
+
+\end{document}
