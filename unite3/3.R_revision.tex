@@ -1,0 +1,200 @@
+\documentclass{mmebernatchez}
+\lecon{Unité 3}\titrelecon{Révision — Fonctions exponentielles et logarithmiques}\typedoc{Révision}\credit{Kyle Jensen (jensenmath.ca)}
+\begin{document}
+
+\partie{A}{Introduction aux logarithmes (3.1)}
+
+\begin{question}Esquisse le graphique de $g(x)=\left(\frac14\right)^x$ et celui de sa réciproque. Indique l'équation de chaque graphique et complète le tableau.\par
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
+\grillegraphe{width=6.4cm,height=6.4cm,xmin=-6,xmax=6,ymin=-6,ymax=6,xtick={-4,-2,2,4},ytick={-4,-2,2,4}}{\addplot[bleu,domain=-1.3:6,samples=80]{0.25^x};\addplot[reponse,domain=0.004:6,samples=150]{ln(x)/ln(0.25)};\addplot[dashed,encre!50,domain=-6:6]{x};\node[bleu,font=\scriptsize] at (axis cs:-2.3,5) {$y=\left(\frac14\right)^x$};\node[reponse,font=\scriptsize] at (axis cs:4,-2) {$y=\log_{\frac14}x$};}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\vspace{6pt}
+\renewcommand{\arraystretch}{1.4}\small
+\begin{tabular}{|l|l|l|}\hline
+ & $g(x)$ & $g^{-1}(x)$\\\hline
+Abscisse à l'origine & aucune & \rouge{$(1,0)$}\\\hline
+Ordonnée à l'origine & \rouge{$(0,1)$} & aucune\\\hline
+Domaine & \rouge{$\{x\in\mathbb R\}$} & \rouge{$\{x\in\mathbb R\mid x>0\}$}\\\hline
+Image & \rouge{$\{y\in\mathbb R\mid y>0\}$} & \rouge{$\{y\in\mathbb R\}$}\\\hline
+Asymptote & \rouge{$y=0$} & \rouge{$x=0$}\\\hline
+\end{tabular}
+\end{minipage}
+\end{question}
+
+\begin{question}Réécris chaque équation sous forme logarithmique.\par
+a) $4^3=64$ \qquad b) $28=3^x$ \qquad c) $6^3=y$ \qquad d) $512=2^9$
+\rep{30pt}{a) $3=\log_464$ \qquad b) $x=\log_328$ \qquad c) $3=\log_6y$ \qquad d) $9=\log_2512$}
+\end{question}
+
+\begin{question}Réécris chaque équation sous forme exponentielle.\par
+a) $7=\log_2128$ \qquad b) $x=\log_bn$ \qquad c) $5=\log_3243$ \qquad d) $19=\log_b4$
+\rep{30pt}{a) $2^7=128$ \qquad b) $b^x=n$ \qquad c) $3^5=243$ \qquad d) $b^{19}=4$}
+\end{question}
+
+\begin{question}Évalue sans calculatrice. Montre ton travail.\par
+a) $\log_216$ \qquad b) $\log_381$ \qquad c) $\log_4\left(\frac1{16}\right)$ \qquad d) $\log0{,}000\,001$
+\rep{40pt}{a) $\log_2(2^4)=4$ \qquad b) $\log_3(3^4)=4$ \qquad c) $\log_4(4^{-2})=-2$ \qquad d) $\log(10^{-6})=-6$}
+\end{question}
+
+\partie{B}{Loi de la puissance et changement de base (3.2)}
+
+\begin{question}Évalue sans calculatrice à l'aide de la loi de la puissance.\par
+a) $\log_232^3$ \qquad b) $\log1000^{-2}$ \qquad c) $\log0{,}001^{-1}$ \qquad d) $\log_{\frac14}\left(\frac1{16}\right)^4$
+\rep{50pt}{a) $3\log_2(2^5)=15$ \qquad b) $-2\log(10^3)=-6$ \qquad c) $-\log(10^{-3})=3$ \qquad d) $4\log_{\frac14}\left(\frac14\right)^2=8$}
+\end{question}
+
+\begin{question}Résous pour $x$, arrondi à trois décimales.\par
+a) $x=\log_317$ \qquad b) $\log_20{,}35=x$ \qquad c) $4^x=10$ \qquad d) $80=100\left(\frac12\right)^x$
+\rep{60pt}{a) $\dfrac{\log17}{\log3}\approx2{,}579$ \qquad b) $\dfrac{\log0{,}35}{\log2}\approx-1{,}515$ \qquad c) $\dfrac{\log10}{\log4}\approx1{,}661$ \qquad d) $0{,}8=0{,}5^x$ \ $\Rightarrow$ \ $x=\dfrac{\log0{,}8}{\log0{,}5}\approx0{,}322$}
+\end{question}
+
+\begin{question}Utilise la formule de changement de base pour évaluer, arrondi à une décimale. \quad a) $\log_912$ \qquad b) $\log_{0{,}25}52$
+\rep{40pt}{a) $\dfrac{\log12}{\log9}\approx1{,}1$ \qquad b) $\dfrac{\log52}{\log0{,}25}\approx-2{,}9$}
+\end{question}
+
+\begin{question}Écris comme un seul logarithme, puis évalue sans calculatrice. \quad a) $\dfrac{\log16}{\log4}$ \qquad b) $\dfrac{\log\frac8{27}}{\log\frac23}$
+\rep{40pt}{a) $\log_416=2$ \qquad b) $\log_{\frac23}\left(\frac23\right)^3=3$}
+\end{question}
+
+\begin{question}Résous, arrondi à deux décimales. \quad a) $\log4^x=7$ \qquad b) $12=\log_34^m$
+\rep{50pt}{a) $x\log4=7$ \ $\Rightarrow$ \ $x=\dfrac7{\log4}\approx11{,}63$ \qquad b) $3^{12}=4^m$ \ $\Rightarrow$ \ $m=\dfrac{12\log3}{\log4}\approx9{,}51$}
+\end{question}
+
+\begin{question}Un placement rapporte $12$~\% d'intérêt, composé annuellement : $A=1500(1{,}12)^t$. Détermine a) la valeur du placement après 4 ans ; b) le temps nécessaire pour que sa valeur double.
+\rep{45pt}{a) $1500(1{,}12)^4\approx2360{,}28$ \$ \qquad b) $2=1{,}12^t$ \ $\Rightarrow$ \ $t=\dfrac{\log2}{\log1{,}12}\approx6{,}12$ ans}
+\end{question}
+
+\partie{C}{Lois du produit et du quotient (3.3)}
+
+\begin{question}Écris comme un seul logarithme.\par
+a) $\log_78+\log_74-\log_716$ \qquad b) $2\log a+\log(3b)-\frac12\log c$
+\rep{45pt}{a) $\log_7\left(\dfrac{8\times4}{16}\right)=\log_72$ \qquad b) $\log\left(\dfrac{3a^2b}{\sqrt c}\right)$}
+\end{question}
+
+\begin{question}Écris comme une somme ou une différence de logarithmes. \quad a) $\log(a^2bc)$ \qquad b) $\log\left(\dfrac{k}{\sqrt m}\right)$
+\rep{35pt}{a) $2\log a+\log b+\log c$ \qquad b) $\log k-\frac12\log m$}
+\end{question}
+
+\begin{question}Évalue à l'aide des lois des logarithmes.\par
+a) $\log_68+\log_627$ \qquad b) $\log_4128-\log_48$ \qquad c) $2\log2+2\log5$ \qquad d) $2\log3+\log\left(\frac{25}2\right)$
+\rep{50pt}{a) $\log_6216=3$ \qquad b) $\log_416=2$ \qquad c) $\log100=2$ \qquad d) $\log\left(\frac{225}2\right)\approx2{,}05$}
+\end{question}
+
+\begin{question}Simplifie. \quad a) $\log(2m+6)-\log(m^2-9)$ \qquad b) $\log(x^2+2x-15)-\log(x^2-7x+12)$
+\rep{55pt}{a) $\log\left(\dfrac{2(m+3)}{(m-3)(m+3)}\right)=\log\left(\dfrac2{m-3}\right)$ \qquad b) $\log\left(\dfrac{(x+5)(x-3)}{(x-4)(x-3)}\right)=\log\left(\dfrac{x+5}{x-4}\right)$}
+\end{question}
+
+\partie{D}{Équations exponentielles (3.4)}
+
+\begin{question}Écris chaque expression comme une puissance de $4$ : \ a) $64$ \quad b) $\frac1{16}$ \quad c) $\left(\sqrt[3]8\right)^5$. \quad d) Écris $20$ comme une puissance de $5$.
+\rep{40pt}{a) $4^3$ \qquad b) $4^{-2}$ \qquad c) $2^5=4^{\frac52}$ \qquad d) $20=5^{\frac{\log20}{\log5}}$}
+\end{question}
+
+\begin{question}Résous chaque équation. \quad a) $3^{5x}=27^{x-1}$ \qquad b) $8^{2x+1}=32^{x-1}$
+\rep{45pt}{a) $3^{5x}=3^{3x-3}$ \ $\Rightarrow$ \ $x=-\frac32$ \qquad b) $2^{6x+3}=2^{5x-5}$ \ $\Rightarrow$ \ $x=-8$}
+\end{question}
+
+\begin{question}Résous. Arrondis à trois décimales.\par
+a) $3^{x-2}=5^x$ \qquad b) $2^{k-2}=3^{k+1}$ \qquad c) $10=2\cdot4^{x+2}$ \qquad d) $3^x=4^{1-x}$
+\rep{100pt}{a) $x\log3-2\log3=x\log5$ \ $\Rightarrow$ \ $x=\dfrac{2\log3}{\log3-\log5}\approx-4{,}301$\par\vspace{3pt}
+b) $k\log2-2\log2=k\log3+\log3$ \ $\Rightarrow$ \ $k=\dfrac{\log3+\log4}{\log2-\log3}\approx-6{,}129$\par\vspace{3pt}
+c) $5=4^{x+2}$ \ $\Rightarrow$ \ $x=\dfrac{\log5}{\log4}-2\approx-0{,}839$ \qquad d) $x\log3=\log4-x\log4$ \ $\Rightarrow$ \ $x=\dfrac{\log4}{\log12}\approx0{,}558$}
+\end{question}
+
+\begin{question}Résous. Vérifie s'il y a des racines étrangères. \quad a) $4^{2x}-4^x-20=0$ \qquad b) $2^x+12(2)^{-x}=7$
+\rep{75pt}{a) $k=4^x$ : $k^2-k-20=(k-5)(k+4)=0$ ; $4^x=5$ \ $\Rightarrow$ \ $x\approx1{,}161$ ; $4^x=-4$ est étrangère.\par\vspace{3pt}
+b) On multiplie par $2^x$ : $(2^x)^2-7(2^x)+12=0$ \ $\Rightarrow$ \ $(k-4)(k-3)=0$ ; $x=2$ ou $x=\dfrac{\log3}{\log2}\approx1{,}585$ (les deux sont valables).}
+\end{question}
+
+\partie{E}{Équations logarithmiques (3.5)}
+
+\begin{question}Résous. \quad a) $\log_4x=1{,}8$ \quad b) $\log_5x-\log_5(x-2)=1$ \quad c) $\log(2x+10)=2$ \quad d) $1-\log(2x)=0$
+\rep{60pt}{a) $x=4^{1{,}8}\approx12{,}13$ \qquad b) $\dfrac x{x-2}=5$ \ $\Rightarrow$ \ $x=\frac52$ \qquad c) $2x+10=100$ \ $\Rightarrow$ \ $x=45$ \qquad d) $2x=10$ \ $\Rightarrow$ \ $x=5$}
+\end{question}
+
+\begin{question}Résous. Vérifie s'il y a des racines étrangères.\par
+a) $\log_2x+\log_2(x+2)=3$ \qquad b) $\log_3(3x+7)=2$ \qquad c) $\log_5(2x+1)=1-\log_5(x+2)$ \qquad d) $5^{2x}=2(5)^x+1$
+\rep{110pt}{a) $x(x+2)=8$ \ $\Rightarrow$ \ $(x+4)(x-2)=0$ ; on rejette $-4$ : \ $x=2$ \qquad b) $3x+7=9$ \ $\Rightarrow$ \ $x=\frac23$\par\vspace{3pt}
+c) $(2x+1)(x+2)=5$ \ $\Rightarrow$ \ $2x^2+5x-3=(2x-1)(x+3)=0$ ; on rejette $-3$ : \ $x=\frac12$\par\vspace{3pt}
+d) $k=5^x$ : $k^2-2k-1=0$ \ $\Rightarrow$ \ $k=1\pm\sqrt2$ ; $5^x=1+\sqrt2$ \ $\Rightarrow$ \ $x\approx0{,}548$ ; $1-\sqrt2<0$ est étrangère.}
+\end{question}
+
+\partie{F}{Applications (3.6)}
+
+\begin{question}Après avoir bu un café, le pourcentage $P$ de caféine restant dans le sang est lié au temps $t$ (en heures) par $t=5\left(\dfrac{\log P}{\log0{,}5}\right)$.\par
+a) Combien de temps faut-il pour qu'il reste $20$~\% de la caféine ? \quad b) Tu bois un café à 9 h. Quel pourcentage restera-t-il à midi ?
+\rep{55pt}{a) $t=5\left(\dfrac{\log0{,}2}{\log0{,}5}\right)\approx11{,}61$ h \qquad b) $3=5\left(\dfrac{\log P}{\log0{,}5}\right)$ \ $\Rightarrow$ \ $P=10^{\frac{3\log0{,}5}{5}}\approx0{,}66$ : environ $66$~\%}
+\end{question}
+
+\begin{question}Un échantillon de 50 mg de cobalt-60 diminue à 40 mg en 1,6 minute.\par
+a) Détermine la demi-vie du cobalt-60. \quad b) Combien de temps faudra-t-il pour qu'il reste $5$~\% de la quantité initiale ?
+\rep{60pt}{a) $0{,}8=0{,}5^{\frac{1{,}6}h}$ \ $\Rightarrow$ \ $h=\dfrac{1{,}6\log0{,}5}{\log0{,}8}\approx4{,}97$ min (environ 5 min)\par\vspace{3pt}
+b) $0{,}05=0{,}5^{\frac th}$ \ $\Rightarrow$ \ $t=\dfrac{4{,}97\log0{,}05}{\log0{,}5}\approx21{,}5$ min}
+\end{question}
+
+\begin{question}a) Détermine le pH, à une décimale près, de solutions de concentration $0{,}000\,316$ mol/L et $7{,}9\times10^{-9}$ mol/L.\par
+b) Détermine la concentration d'ions hydronium de solutions de pH $2{,}2$ et $11{,}6$.
+\rep{50pt}{a) $-\log0{,}000\,316\approx3{,}5$ \ ; \ $-\log(7{,}9\times10^{-9})\approx8{,}1$\par\vspace{3pt}
+b) $10^{-2{,}2}\approx6{,}31\times10^{-3}$ mol/L \ ; \ $10^{-11{,}6}\approx2{,}51\times10^{-12}$ mol/L}
+\end{question}
+
+\begin{question}Utilise les niveaux sonores des notes (conversation : 60 dB ; chuchotement : 30 dB ; circulation : 85 dB ; cri : 80 dB).\par
+a) Combien de fois plus intense est une conversation qu'un chuchotement ? \quad b) la circulation urbaine qu'un cri ?\par
+c) Le son dans une bibliothèque est un millième de celui d'une conversation. Quel est son niveau en décibels ?
+\rep{60pt}{a) $10^{\frac{30}{10}}=1000$ fois \qquad b) $10^{\frac5{10}}\approx3{,}16$ fois \qquad c) $\beta-60=10\log\left(\frac1{1000}\right)=-30$ \ $\Rightarrow$ \ $\beta=30$ dB}
+\end{question}
+
+\begin{question}a) Combien de fois plus intense est un séisme de magnitude 7,2 qu'un séisme de magnitude 5,6 ?\par
+b) Un séisme est 390 fois plus intense qu'un séisme de magnitude 4,2. Quelle est sa magnitude ?\par
+c) Les magnitudes absolues de deux étoiles A et B sont $-4{,}5$ et $0{,}2$. Avec $m_2-m_1=\log\left(\frac{b_1}{b_2}\right)$, combien de fois plus brillante est A ?
+\rep{55pt}{a) $10^{1{,}6}\approx39{,}8$ fois \qquad b) $M=4{,}2+\log390\approx6{,}79$ \qquad c) $0{,}2-(-4{,}5)=\log\frac{b_A}{b_B}$ \ $\Rightarrow$ \ $10^{4{,}7}\approx50\,119$ fois}
+\end{question}
+
+\begin{question}Un altimètre calcule la hauteur $h$ (en mètres) d'un avion selon $h=18\,400\log\left(\dfrac{P_0}{P}\right)$, où $P$ est la pression atmosphérique à cette hauteur et $P_0$, la pression au sol (en kPa).\par
+a) Si $P_0=102$ kPa et $P=32{,}5$ kPa, quelle est la hauteur de l'avion, au mètre près ?\par
+b) Quelle est la pression extérieure pour un avion à $11\,000$ m, si $P_0=102{,}5$ kPa ? \quad c) À quelle hauteur la pression est-elle la moitié de celle au sol ?
+\rep{80pt}{a) $h=18\,400\log\left(\frac{102}{32{,}5}\right)\approx9140$ m\par\vspace{3pt}
+b) $\dfrac{11\,000}{18\,400}=\log\left(\dfrac{102{,}5}{P}\right)$ \ $\Rightarrow$ \ $P=\dfrac{102{,}5}{10^{\frac{11\,000}{18\,400}}}\approx25{,}9$ kPa \qquad c) $h=18\,400\log2\approx5539$ m}
+\end{question}
+
+\partie{G}{Transformations et logarithme naturel (3.7, 3.8)}
+
+\begin{question}Esquisse $f(x)=2\log_3(x+1)-4$ à l'aide de transformations. Indique l'asymptote et trois points clés.
+\rep{45pt}{$(x,y)\to(x-1,\ 2y-4)$ : $\left(\frac13,-1\right)\to(-0{,}67\,;-6)$, $(1,0)\to(0\,;-4)$, $(3,1)\to(2\,;-2)$ ; AV : $x=-1$}
+\end{question}
+
+\begin{question}Résous. Arrondis à quatre décimales. \quad a) $4e^{2x}=36$ \qquad b) $\ln(x+2)=3$ \qquad c) $\ln x+\ln(x-1)=\ln12$
+\rep{50pt}{a) $e^{2x}=9$ \ $\Rightarrow$ \ $x=\frac{\ln9}2\approx1{,}0986$ \qquad b) $x=e^3-2\approx18{,}0855$ \qquad c) $x(x-1)=12$ \ $\Rightarrow$ \ $x=4$ ($x=-3$ rejetée)}
+\end{question}
+
+\begin{reponses}
+\item Voir le graphique ; $g^{-1}(x)=\log_{\frac14}x$
+\item a) $3=\log_464$ b) $x=\log_328$ c) $3=\log_6y$ d) $9=\log_2512$
+\item a) $2^7=128$ b) $b^x=n$ c) $3^5=243$ d) $b^{19}=4$
+\item a) $4$ b) $4$ c) $-2$ d) $-6$
+\item a) $15$ b) $-6$ c) $3$ d) $8$
+\item a) $2{,}579$ b) $-1{,}515$ c) $1{,}661$ d) $0{,}322$
+\item a) $1{,}1$ b) $-2{,}9$
+\item a) $2$ b) $3$
+\item a) $11{,}63$ b) $9{,}51$
+\item a) $2360{,}28$ \$ b) $6{,}12$ ans
+\item a) $\log_72$ b) $\log\frac{3a^2b}{\sqrt c}$
+\item a) $2\log a+\log b+\log c$ b) $\log k-\frac12\log m$
+\item a) $3$ b) $2$ c) $2$ d) $\approx2{,}05$
+\item a) $\log\frac2{m-3}$ b) $\log\frac{x+5}{x-4}$
+\item a) $4^3$ b) $4^{-2}$ c) $4^{\frac52}$ d) $5^{\frac{\log20}{\log5}}$
+\item a) $-\frac32$ b) $-8$
+\item a) $-4{,}301$ b) $-6{,}129$ c) $-0{,}839$ d) $0{,}558$
+\item a) $1{,}161$ b) $2$ ; $1{,}585$
+\item a) $12{,}13$ b) $\frac52$ c) $45$ d) $5$
+\item a) $2$ b) $\frac23$ c) $\frac12$ d) $0{,}548$
+\item a) $11{,}61$ h b) $66$~\%
+\item a) $\approx5$ min b) $\approx21{,}5$ min
+\item a) $3{,}5$ ; $8{,}1$ b) $6{,}31\times10^{-3}$ ; $2{,}51\times10^{-12}$
+\item a) $1000$ b) $3{,}16$ c) $30$ dB
+\item a) $39{,}8$ b) $6{,}79$ c) $50\,119$
+\item a) $9140$ m b) $25{,}9$ kPa c) $5539$ m
+\item AV $x=-1$ ; $(-0{,}67\,;-6)$, $(0\,;-4)$, $(2\,;-2)$
+\item a) $1{,}0986$ b) $18{,}0855$ c) $4$
+\end{reponses}
+\end{document}

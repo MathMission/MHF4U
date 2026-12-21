@@ -1,0 +1,82 @@
+\documentclass{mmebernatchez}
+\lecon{3.4}\titrelecon{La résolution d'équations exponentielles}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\begin{document}
+
+\partie{A}{Changer la base des puissances}
+
+Une expression exponentielle peut s'écrire de plusieurs façons. Il est souvent utile de l'exprimer avec une base différente de celle donnée.
+
+\begin{exemple}[Puissances de base 2]
+Exprime chaque expression comme une puissance de base $2$.\par
+a) $8$ \qquad b) $4^3$ \qquad c) $\sqrt{16}\times\left(\sqrt[5]{32}\right)^3$ \qquad d) $12$
+\rep{100pt}{a) $2^3$ \qquad b) $(2^2)^3=2^6$ \qquad c) $(2^4)^{\frac12}\times\left((2^5)^{\frac15}\right)^3=2^2\times2^3=2^5$\par\vspace{4pt}
+d) $2^x=12$ \ $\Rightarrow$ \ $x=\log_212=\dfrac{\log12}{\log2}\approx3{,}585$, \ donc $12=2^{\frac{\log12}{\log2}}\approx2^{3{,}585}$}
+\end{exemple}
+
+\begin{aretenir}
+$b^{\log_bx}=x$ : tout nombre positif peut s'écrire comme une puissance de n'importe quelle autre base positive.\par
+Si $x^a=x^b$, alors $a=b$.
+\end{aretenir}
+
+\begin{exemple}[Une base commune]
+Résous chaque équation en trouvant une base commune.\par
+a) $4^{x+5}=64^x$ \qquad b) $4^{2x}=8^{x-3}$
+\rep{80pt}{a) $4^{x+5}=(4^3)^x=4^{3x}$ \ $\Rightarrow$ \ $x+5=3x$ \ $\Rightarrow$ \ $x=\frac52$\par\vspace{4pt}
+b) $(2^2)^{2x}=(2^3)^{x-3}$ \ $\Rightarrow$ \ $2^{4x}=2^{3x-9}$ \ $\Rightarrow$ \ $4x=3x-9$ \ $\Rightarrow$ \ $x=-9$}
+\end{exemple}
+
+\partie{B}{Résoudre des équations exponentielles}
+
+\begin{aretenir}
+Lorsque les bases sont différentes et difficiles à écrire avec une base commune, on prend le \blanc{2.6cm}{logarithme} des deux côtés et on applique la \blanc{3.9cm}{loi de la puissance} des logarithmes pour retirer la variable de l'\blanc{2cm}{exposant}.
+\end{aretenir}
+
+\begin{exemple}[Bases différentes]
+Résous chaque équation.\par
+a) $4^{2x-1}=3^{x+2}$
+\rep{140pt}{$\log4^{2x-1}=\log3^{x+2}$ \hfill (logarithme des deux côtés)\par
+$(2x-1)\log4=(x+2)\log3$ \hfill (loi de la puissance)\par
+$2x\log4-\log4=x\log3+2\log3$ \hfill (distributivité)\par
+$2x\log4-x\log3=2\log3+\log4$ \hfill (variable d'un même côté)\par
+$x(2\log4-\log3)=2\log3+\log4$ \hfill (mise en évidence)\par
+$x=\dfrac{\log9+\log4}{\log16-\log3}=\dfrac{\log36}{\log\frac{16}{3}}\approx2{,}141$ \hfill (un seul logarithme)}
+b) $2^{x+1}=3^{x-1}$
+\rep{90pt}{$(x+1)\log2=(x-1)\log3$ \ $\Rightarrow$ \ $x\log2+\log2=x\log3-\log3$\par
+$x(\log2-\log3)=-\log3-\log2$ \ $\Rightarrow$ \ $x=\dfrac{\log3+\log2}{\log3-\log2}=\dfrac{\log6}{\log1{,}5}\approx4{,}419$}
+\end{exemple}
+
+\partie{C}{Une quadratique cachée}
+
+\begin{aretenir}
+S'il y a deux puissances de même base avec un exposant de $x$, il pourrait y avoir une \blanc{2.6cm}{quadratique} cachée. On pose $k=b^x$, on résout, puis on remplace $k$ par $b^x$. Attention : $b^x>0$ ; une valeur négative donne une \textbf{racine étrangère}.
+\end{aretenir}
+
+\begin{exemple}[Une quadratique cachée]
+Résous $2^x-2^{-x}=4$.
+\rep{190pt}{On multiplie les deux côtés par $2^x$ : \ $2^{2x}-1=4(2^x)$ \ $\Rightarrow$ \ $2^{2x}-4(2^x)-1=0$\par
+Soit $k=2^x$ : \ $k^2-4k-1=0$\par
+$k=\dfrac{4\pm\sqrt{16+4}}{2}=\dfrac{4\pm2\sqrt5}{2}=2\pm\sqrt5$\par\vspace{4pt}
+Cas 1 : $2^x=2+\sqrt5$ \ $\Rightarrow$ \ $x=\dfrac{\log(2+\sqrt5)}{\log2}\approx2{,}083$\par
+Cas 2 : $2^x=2-\sqrt5<0$ : impossible, c'est une racine étrangère.\par
+Solution : $x\approx2{,}083$}
+\end{exemple}
+
+\partie{D}{Applications}
+
+\begin{aretenir}
+$y=a(b)^x$, \ $x=\dfrac{\text{temps total}}{\text{durée d'une période}}$. \quad Pour une \textbf{demi-vie} $h$ : \ $A=A_0\left(\frac12\right)^{\frac th}$.
+\end{aretenir}
+
+\begin{exemple}[Bactéries]
+Une culture de bactéries double toutes les 15 minutes. Combien de temps faudra-t-il pour qu'une culture de 20 bactéries atteigne 163\,840 bactéries ?
+\rep{75pt}{$163\,840=20(2)^{\frac t{15}}$ \ $\Rightarrow$ \ $8192=2^{\frac t{15}}$ \ $\Rightarrow$ \ $2^{13}=2^{\frac t{15}}$\par
+$\frac t{15}=13$ \ $\Rightarrow$ \ $t=195$ minutes (3 h 15 min)}
+\end{exemple}
+
+\begin{exemple}[Polonium-218]
+Une minute après avoir placé un échantillon de 100 mg de polonium-218 dans une chambre nucléaire, il n'en reste que 80 mg. Quelle est la demi-vie du polonium-218 ?
+\rep{85pt}{$80=100\left(\frac12\right)^{\frac1h}$ \ $\Rightarrow$ \ $0{,}8=0{,}5^{\frac1h}$ \ $\Rightarrow$ \ $\log0{,}8=\frac1h\log0{,}5$\par
+$h=\dfrac{\log0{,}5}{\log0{,}8}\approx3{,}1$ minutes}
+\end{exemple}
+
+\end{document}

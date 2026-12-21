@@ -1,0 +1,65 @@
+\documentclass{mmebernatchez}
+\lecon{3.2}\titrelecon{La loi de la puissance des logarithmes}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\begin{document}
+
+\partie{A}{Résoudre pour un exposant inconnu}
+
+\begin{exemple}[Un placement qui double]
+Tu investis $100$ \$ dans un compte qui rapporte $5$~\% d'intérêt, composé annuellement. Le montant $A$, en dollars, après $t$ années est donné par $A=100(1{,}05)^t$. Combien de temps faudra-t-il pour que le montant double ?
+\rep{95pt}{$200=100(1{,}05)^t$ \ $\Rightarrow$ \ $2=1{,}05^t$\par
+$\log2=\log1{,}05^t$ \ $\Rightarrow$ \ $\log2=t\log1{,}05$ \ $\Rightarrow$ \ $t=\dfrac{\log2}{\log1{,}05}\approx14{,}2$ ans\par\vspace{3pt}
+On a utilisé la loi de la puissance des logarithmes pour « faire descendre » l'exposant inconnu.}
+\end{exemple}
+
+\begin{aretenir}[Loi de la puissance des logarithmes]
+\[\log_bx^n=\blanc{2.2cm}{$n\log_bx$}\qquad b>0,\ b\neq1,\ x>0\]
+\end{aretenir}
+
+\begin{exemple}[Preuve de la loi de la puissance]
+Soit $w=\log_bx$. Complète la preuve.\par\vspace{4pt}
+\begin{center}\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{3.4cm}|p{7.2cm}|}\hline
+$w=\log_bx$ & Point de départ\\\hline
+\rouge{$x=b^w$} & Écris sous forme exponentielle\\\hline
+\rouge{$x^n=(b^w)^n$} & Élève les deux côtés à l'exposant $n$\\\hline
+\rouge{$x^n=b^{wn}$} & Applique la loi de la puissance des exposants\\\hline
+\rouge{$\log_bx^n=wn$} & Écris sous forme logarithmique\\\hline
+\rouge{$\log_bx^n=n\log_bx$} & Remplace $w$ par $\log_bx$\\\hline
+\end{tabular}\end{center}
+\end{exemple}
+
+\partie{B}{Utiliser la loi de la puissance}
+
+\begin{exemple}[Deux méthodes]
+Évalue chaque expression.\par
+a) $\log_39^4$ \quad (méthode 1 : règle $\log_b(b^a)=a$ ; \ méthode 2 : loi de la puissance)
+\rep{70pt}{Méthode 1 : $\log_39^4=\log_3(3^2)^4=\log_33^8=8$\par
+Méthode 2 : $\log_39^4=4\log_39=4\log_33^2=4(2)=8$}
+b) $\log_28^5$ \qquad c) $\log_5\sqrt{125}$
+\rep{60pt}{b) $5\log_2(2^3)=5(3)=15$\par\vspace{4pt}
+c) $\log_5125^{\frac12}=\frac12\log_5(5^3)=\frac12(3)=\frac32$}
+\end{exemple}
+
+\partie{C}{La formule de changement de base}
+
+\begin{aretenir}[Changement de base]
+Dans l'exemple 1, on aurait pu écrire $2=1{,}05^t$ sous la forme $t=\log_{1{,}05}2$, mais la plupart des calculatrices n'évaluent que les logarithmes en base $10$. Pour évaluer un logarithme de n'importe quelle base :
+\[\log_bm=\blanc{1.6cm}{$\dfrac{\log m}{\log b}$}\qquad m>0,\ b>0,\ b\neq1\]
+Ainsi, $\log_{1{,}05}2=\dfrac{\log2}{\log1{,}05}$ : exactement ce qu'on a obtenu avec la loi de la puissance.
+\end{aretenir}
+
+\partie{D}{Évaluer des logarithmes de bases variées}
+
+\begin{exemple}[Avec la calculatrice]
+Évalue, arrondi à trois décimales.\par
+a) $\log_517$ \qquad b) $\log_{\frac12}10$
+\rep{55pt}{a) $\dfrac{\log17}{\log5}\approx1{,}760$ \qquad b) $\dfrac{\log10}{\log\left(\frac12\right)}\approx-3{,}322$}
+\end{exemple}
+
+\begin{exemple}[Résoudre une équation exponentielle]
+Résous pour $y$ : $100=2^y$.
+\rep{70pt}{Méthode 1 : $y=\log_2100=\dfrac{\log100}{\log2}\approx6{,}644$\par\vspace{4pt}
+Méthode 2 : $\log100=\log2^y=y\log2$ \ $\Rightarrow$ \ $y=\dfrac{\log100}{\log2}\approx6{,}644$}
+\end{exemple}
+
+\end{document}

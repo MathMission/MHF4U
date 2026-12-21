@@ -1,0 +1,65 @@
+\documentclass{mmebernatchez}
+\lecon{3.8}\titrelecon{Le logarithme naturel}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\input{tabt}
+\begin{document}
+
+\partie{A}{Qu'est-ce que « $e$ » ?}
+
+\begin{exemple}[Capitaliser de plus en plus souvent]
+Tu investis $1$ \$ à un taux d'intérêt de $100$~\% pendant 1 an, à différentes fréquences de capitalisation. Quel est le montant le plus élevé que tu peux obtenir après 1 an ?\par
+La formule de l'intérêt composé de $1$ \$ à $100$~\%, capitalisé $n$ fois dans l'année, est $A=1\left(1+\frac1n\right)^n$.\par\vspace{4pt}
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|}\hline
+\textbf{Fréquence de capitalisation, $n$} & \textbf{Montant, $A$ (\$)}\\\hline
+Annuellement (1 fois) & \rouge{$2$}\\\hline
+Semestriellement (2 fois) & \rouge{$2{,}25$}\\\hline
+Trimestriellement (4 fois) & \rouge{$2{,}441\,406$}\\\hline
+Mensuellement (12 fois) & \rouge{$2{,}613\,035$}\\\hline
+Quotidiennement (365 fois) & \rouge{$2{,}714\,567$}\\\hline
+À la seconde ($31\,536\,000$ fois) & \rouge{$2{,}718\,282$}\\\hline
+En continu ($1\,000\,000\,000$ fois) & \rouge{$2{,}718\,282$}\\\hline
+\end{tabular}\end{center}
+\end{exemple}
+
+\begin{aretenir}[Propriétés de $e$]
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item $e=\displaystyle\lim_{n\to\infty}\left(1+\frac1n\right)^n\approx$ \blanc{2.4cm}{$2{,}718\,28$}
+\item $e$ est un nombre \blanc{2.4cm}{irrationnel}, comme $\pi$ : son développement décimal est infini et non périodique.
+\item $\log_ex$ s'appelle le \blanc{3.6cm}{logarithme naturel} et s'écrit \blanc{1.4cm}{$\ln x$}.
+\item De nombreux phénomènes naturels sont modélisés par des fonctions exponentielles et logarithmiques de base $e$.
+\item $\log_ee=\ln e=$ \blanc{1cm}{$1$}
+\end{itemize}
+Toutes les règles des logarithmes (puissance, produit, quotient, changement de base) s'appliquent aussi à $\ln$.
+\end{aretenir}
+
+\partie{B}{Résoudre des problèmes avec $e$}
+
+\begin{exemple}[Évaluer]
+Évalue chaque expression. \quad a) $e^3$ \qquad b) $\ln10$ \qquad c) $\ln e$
+\rep{30pt}{a) $\approx20{,}086$ \qquad b) $\approx2{,}303$ \qquad c) $1$}
+\end{exemple}
+
+\begin{exemple}[Résoudre]
+Résous chaque équation (arrondis à quatre décimales).\par
+a) $20=3e^x$ \qquad b) $e^{1-2x}=55$ \qquad c) $2\ln(x-3)-7=3$ \qquad d) $\ln(4e^x)=2$
+\rep{130pt}{a) $e^x=\frac{20}3$ \ $\Rightarrow$ \ $x=\ln\left(\frac{20}3\right)\approx1{,}8971$\par\vspace{4pt}
+b) $1-2x=\ln55$ \ $\Rightarrow$ \ $x=\dfrac{1-\ln55}{2}\approx-1{,}5037$\par\vspace{4pt}
+c) $\ln(x-3)=5$ \ $\Rightarrow$ \ $x-3=e^5$ \ $\Rightarrow$ \ $x=3+e^5\approx151{,}4132$\par\vspace{4pt}
+d) $\ln4+\ln e^x=2$ \ $\Rightarrow$ \ $\ln4+x=2$ \ $\Rightarrow$ \ $x=2-\ln4\approx0{,}6137$}
+\end{exemple}
+
+\clearpage
+\partie{C}{Représenter graphiquement des fonctions avec $e$}
+
+\begin{exemple}[$y=e^x$ et $y=\ln x$]
+Trace le graphique de $y=e^x$ et de $y=\ln x$. Rappel : $y=\ln x$ est la réciproque de $y=e^x$.\par\vspace{4pt}
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+\tabt{$y=e^x$}{$x$}{$y$}{\pr{-1}{0{,}37}}{\pr{0}{1}}{\pr{1}{2{,}72}}{AH}{\rouge{$y=0$}}\par\vspace{6pt}
+\tabt{$y=\ln x$}{$x$}{$y$}{\pr{0{,}37}{-1}}{\pr{1}{0}}{\pr{2{,}72}{1}}{AV}{\rouge{$x=0$}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+\grillegraphe{width=6.8cm,height=6.8cm,xmin=-6,xmax=6,ymin=-6,ymax=6,xtick={-4,-2,2,4},ytick={-4,-2,2,4}}{\addplot[bleu,domain=-6:1.75,samples=80]{exp(x)};\addplot[reponse,domain=0.003:6,samples=120]{ln(x)};\addplot[dashed,encre!50,domain=-6:6]{x};\node[bleu,font=\scriptsize] at (axis cs:2.4,5) {$y=e^x$};\node[reponse,font=\scriptsize] at (axis cs:4.5,0.9) {$y=\ln x$};}
+\end{minipage}
+\end{exemple}
+
+\end{document}

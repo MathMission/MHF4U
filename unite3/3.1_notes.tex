@@ -1,0 +1,123 @@
+\documentclass{mmebernatchez}
+\lecon{3.1}\titrelecon{Introduction aux logarithmes et révision des exposants}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\begin{document}
+
+\partie{A}{Révision des fonctions exponentielles}
+
+\begin{aretenir}
+$y=a(b)^x$ \quad où \quad $a$ : quantité initiale ; \ $b$ : facteur de croissance ($b>1$) ou de décroissance ($0<b<1$) ;\par
+$y$ : quantité future ; \ $x$ : nombre de fois que $a$ a augmenté ou diminué :\par\vspace{-4pt}\[x=\dfrac{\text{temps total}}{\text{durée d'une période de croissance ou de décroissance}}\]
+\end{aretenir}
+
+\begin{exemple}[Une colonie d'insectes]
+Une colonie compte actuellement 50 insectes. Sa population double tous les 3 jours.\par
+a) Quelle est la population après 12 jours ?
+\rep{45pt}{$y=50(2)^{\frac{12}{3}}=50(2)^4=800$ insectes}
+b) Combien de temps faudra-t-il pour que la population atteigne 25\,600 ?
+\rep{90pt}{$25\,600=50(2)^{\frac t3}$ \ $\Rightarrow$ \ $512=2^{\frac t3}$ \ $\Rightarrow$ \ $\log512=\frac t3\log2$ \ $\Rightarrow$ \ $\frac t3=\dfrac{\log512}{\log2}=9$ \ $\Rightarrow$ \ $t=27$ jours\par
+(ou : $512=2^9$, donc $\frac t3=9$)}
+\end{exemple}
+
+\partie{B}{Révision des fonctions réciproques}
+
+\begin{aretenir}
+La réciproque d'une fonction $f$ se note $f^{-1}$. Si $f(a)=b$, alors $f^{-1}(b)=a$ : par exemple, si $f(5)=13$, alors $f^{-1}(13)=5$.\par
+La réciproque a les mêmes points que la fonction, mais avec les coordonnées $x$ et $y$ \blanc{2.2cm}{échangées}. Son graphique est le reflet de celui de $f$ par rapport à la droite \blanc{1.4cm}{$y=x$}.\par
+\textbf{Méthode algébrique :} remplace $f(x)$ par $y$ ; échange $x$ et $y$ ; isole $y$ ; remplace $y$ par $f^{-1}(x)$.
+\end{aretenir}
+
+\begin{exemple}[La réciproque d'une fonction quadratique]
+Détermine l'équation de la réciproque de $f(x)=3(x-5)^2+1$.
+\rep{95pt}{$y=3(x-5)^2+1$ \ $\Rightarrow$ \ $x=3(y-5)^2+1$ \ $\Rightarrow$ \ $\dfrac{x-1}{3}=(y-5)^2$ \ $\Rightarrow$ \ $\pm\sqrt{\dfrac{x-1}{3}}=y-5$\par\vspace{4pt}
+$f^{-1}(x)=5\pm\sqrt{\dfrac{x-1}{3}}$ \quad (ce n'est pas une fonction, à moins de restreindre le domaine de $f$)}
+\end{exemple}
+
+\partie{C}{Révision des lois des exposants}
+
+\begin{center}\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|l|c|}\hline
+\textbf{Loi} & \textbf{Règle}\\\hline
+Loi du produit & \blanc{3cm}{$x^a\cdot x^b=x^{a+b}$}\\\hline
+Loi du quotient & \blanc{3cm}{$\dfrac{x^a}{x^b}=x^{a-b}$}\\\hline
+Puissance d'une puissance & \blanc{3cm}{$(x^a)^b=x^{ab}$}\\\hline
+Exposant négatif & \blanc{3cm}{$x^{-a}=\dfrac1{x^a}$}\\\hline
+Exposant zéro & \blanc{3cm}{$x^0=1$}\\\hline
+\end{tabular}\end{center}
+
+\partie{D}{La réciproque d'une fonction exponentielle}
+
+\begin{exemple}[La réciproque de $f(x)=2^x$]
+a) Détermine l'équation de la réciproque de $f(x)=2^x$.
+\rep{70pt}{$y=2^x$ \ $\Rightarrow$ \ $x=2^y$ \ $\Rightarrow$ \ $\log x=y\log2$ \ $\Rightarrow$ \ $y=\dfrac{\log x}{\log2}=\log_2x$\par
+$f^{-1}(x)=\log_2x$ \quad (on utilise la formule de changement de base $\log_bm=\dfrac{\log m}{\log b}$, vue plus tard dans l'unité)}
+b) Complète les tables de valeurs, puis trace $f(x)$, $f^{-1}(x)$ et la droite $y=x$.\par\vspace{4pt}
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}
+\renewcommand{\arraystretch}{1.3}\centering
+\begin{tabular}{|c|c||c|c|}\hline
+\multicolumn{2}{|c||}{$f(x)=2^x$} & \multicolumn{2}{c|}{$f^{-1}(x)=\log_2x$}\\\hline
+$x$ & $y$ & $x$ & $y$\\\hline
+$-2$ & \rouge{$0{,}25$} & \rouge{$0{,}25$} & \rouge{$-2$}\\\hline
+$-1$ & \rouge{$0{,}5$} & \rouge{$0{,}5$} & \rouge{$-1$}\\\hline
+$0$ & \rouge{$1$} & \rouge{$1$} & \rouge{$0$}\\\hline
+$1$ & \rouge{$2$} & \rouge{$2$} & \rouge{$1$}\\\hline
+$2$ & \rouge{$4$} & \rouge{$4$} & \rouge{$2$}\\\hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}
+\grillegraphe{width=7.2cm,height=7.2cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,...,4},ytick={-4,...,4}}{\addplot[bleu,domain=-5:2.3,samples=80]{2^x};\addplot[reponse,domain=0.04:5,samples=120]{ln(x)/ln(2)};\addplot[dashed,encre!50,domain=-5:5]{x};}
+\end{minipage}\par\vspace{6pt}
+c) Complète le tableau des propriétés.\par\vspace{3pt}
+\begin{center}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|l|l|l|}\hline
+ & $y=2^x$ & $y=\log_2x$\\\hline
+Abscisse à l'origine & \rouge{aucune} & \rouge{$(1,0)$}\\\hline
+Ordonnée à l'origine & \rouge{$(0,1)$} & \rouge{aucune}\\\hline
+Domaine & \rouge{$\{x\in\mathbb R\}$} & \rouge{$\{x\in\mathbb R\mid x>0\}$}\\\hline
+Image & \rouge{$\{y\in\mathbb R\mid y>0\}$} & \rouge{$\{y\in\mathbb R\}$}\\\hline
+Asymptote & \rouge{horizontale : $y=0$} & \rouge{verticale : $x=0$}\\\hline
+\end{tabular}\end{center}
+\end{exemple}
+
+\partie{E}{Qu'est-ce qu'une fonction logarithmique ?}
+
+\begin{aretenir}
+La fonction logarithmique est la \blanc{2.2cm}{réciproque} de la fonction exponentielle de même base.\par
+$y=\log_bx$ se lit « $y$ est le logarithme de $x$ en base $b$ ». Elle est définie seulement pour \blanc{2.8cm}{$b>0$ et $b\neq1$}.\par
+$y$ est l'\blanc{2cm}{exposant} auquel il faut élever la base $b$ pour obtenir $x$ : un logarithme donne toujours un exposant.\par
+Les \blanc{4.2cm}{logarithmes communs} sont en base $10$ : on écrit $\log x$ au lieu de $\log_{10}x$.
+\end{aretenir}
+
+\partie{F}{Formes exponentielle et logarithmique}
+
+\begin{aretenir}
+\[y=b^x \quad\Longleftrightarrow\quad x=\log_by\]
+\end{aretenir}
+
+\begin{exemple}[Vers la forme logarithmique]
+Réécris chaque équation sous forme logarithmique.\par
+a) $16=2^4$ \qquad b) $m=n^3$ \qquad c) $3^{-2}=\frac19$
+\rep{40pt}{a) $\log_216=4$ \qquad b) $\log_nm=3$ \qquad c) $\log_3\!\left(\frac19\right)=-2$}
+\end{exemple}
+
+\begin{exemple}[Vers la forme exponentielle]
+Réécris chaque équation sous forme exponentielle.\par
+a) $\log_464=3$ \qquad b) $y=\log x$
+\rep{40pt}{a) $4^3=64$ \qquad b) $10^y=x$ \ (aucune base écrite : c'est le logarithme commun)}
+\end{exemple}
+
+\partie{G}{Évaluer un logarithme}
+
+\begin{aretenir}
+Si $x^a=x^b$, alors $a=b$. \qquad Aussi : $\log_b\left(b^a\right)=a$.
+\end{aretenir}
+
+\begin{exemple}[Sans calculatrice]
+Évalue chaque logarithme.\par
+a) $\log_381$ \qquad b) $\log\left(\frac1{100}\right)$ \qquad c) $\log_2\left(\frac18\right)$ \qquad d) $\log_464$
+\rep{90pt}{a) $3^y=81=3^4$, donc $y=4$\par
+b) $10^y=\frac1{100}=10^{-2}$, donc $y=-2$\par
+c) $\log_2\left(2^{-3}\right)=-3$\par
+d) $\log_4\left(4^3\right)=3$}
+\end{exemple}
+
+\end{document}

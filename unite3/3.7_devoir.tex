@@ -1,0 +1,88 @@
+\documentclass{mmebernatchez}
+\lecon{3.7}\titrelecon{Transformations : exponentielles et logarithmes}\typedoc{Devoir}\credit{Kyle Jensen (jensenmath.ca)}
+\input{tabt}
+\newcommand{\mini}[2]{\begin{tikzpicture}\begin{axis}[mmeb,scale only axis,width=2.8cm,height=2.2cm,clip=true,xmin=-6,xmax=8,ymin=-5,ymax=5,xtick={-4,4},ytick={-4,4},xlabel={},ylabel={},#1]#2\end{axis}\end{tikzpicture}}
+\begin{document}
+
+\begin{question}Écris la lettre de l'équation sous le graphique correspondant.\par
+A) $y=\log(x-3)$ \qquad B) $y=\log x-3$ \qquad C) $y=\log(x+3)$ \qquad D) $y=\log x+3$\par\vspace{4pt}
+\begin{tabular}{cccc}
+\mini{}{\addplot[bleu,domain=-2.99:8,samples=100]{log10(x+3)};\draw[dashed] (axis cs:-3,-5)--(axis cs:-3,5);} &
+\mini{}{\addplot[bleu,domain=0.001:8,samples=100]{log10(x)-3};} &
+\mini{}{\addplot[bleu,domain=0.001:8,samples=100]{log10(x)+3};} &
+\mini{}{\addplot[bleu,domain=3.001:8,samples=100]{log10(x-3)};\draw[dashed] (axis cs:3,-5)--(axis cs:3,5);}\\
+\blanc{1cm}{C} & \blanc{1cm}{B} & \blanc{1cm}{D} & \blanc{1cm}{A}
+\end{tabular}
+\end{question}
+
+\begin{question}Esquisse chaque fonction à l'aide de transformations. Indique les points clés, l'asymptote et l'abscisse ou l'ordonnée à l'origine.\par\vspace{4pt}
+$f(x)=-2\log_2x-1$\par
+\begin{minipage}[t]{0.4\linewidth}\vspace{0pt}\centering
+\tabt{$y=\log_2x$}{$x$}{$y$}{$0{,}5$ & $-1$}{$1$ & $0$}{$2$ & $1$}{AV}{$x=0$}\par\vspace{6pt}
+\tabt{$f(x)=-2\log_2x-1$}{$x$}{$-2y-1$}{\pr{0{,}5}{1}}{\pr{1}{-1}}{\pr{2}{-3}}{AV}{\rouge{$x=0$}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.58\linewidth}\vspace{0pt}
+\grand{\addplot[reponse,domain=0.001:10,samples=150]{-2*ln(x)/ln(2)-1};}
+\end{minipage}
+\end{question}
+
+\begin{question}$g(x)=\log_4(x-1)+4$\par
+\begin{minipage}[t]{0.4\linewidth}\vspace{0pt}\centering
+\tabt{$y=\log_4x$}{$x$}{$y$}{$0{,}25$ & $-1$}{$1$ & $0$}{$4$ & $1$}{AV}{$x=0$}\par\vspace{6pt}
+\tabt{$g(x)=\log_4(x-1)+4$}{$x+1$}{$y+4$}{\pr{1{,}25}{3}}{\pr{2}{4}}{\pr{5}{5}}{AV}{\rouge{$x=1$}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.58\linewidth}\vspace{0pt}
+\grand{\addplot[reponse,domain=1.0001:10,samples=150]{ln(x-1)/ln(4)+4};\draw[reponse,dashed] (axis cs:1,-10)--(axis cs:1,10);}
+\end{minipage}
+\end{question}
+
+\begin{question}$h(x)=4\log_3\left[\frac12(x+2)\right]-3$\par
+\begin{minipage}[t]{0.4\linewidth}\vspace{0pt}\centering
+\tabt{$y=\log_3x$}{$x$}{$y$}{$\frac13$ & $-1$}{$1$ & $0$}{$3$ & $1$}{AV}{$x=0$}\par\vspace{6pt}
+\tabt{$h(x)=4\log_3\left[\frac12(x+2)\right]-3$}{$2x-2$}{$4y-3$}{\pr{-1{,}33}{-7}}{\pr{0}{-3}}{\pr{4}{1}}{AV}{\rouge{$x=-2$}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.58\linewidth}\vspace{0pt}
+\grand{\addplot[reponse,domain=-1.99:10,samples=200]{4*ln((x+2)/2)/ln(3)-3};\draw[reponse,dashed] (axis cs:-2,-10)--(axis cs:-2,10);}
+\end{minipage}
+\end{question}
+
+\begin{question}$f(x)=-3(2)^x+1$\par
+\begin{minipage}[t]{0.4\linewidth}\vspace{0pt}\centering
+\tabt{$y=2^x$}{$x$}{$y$}{$-1$ & $0{,}5$}{$0$ & $1$}{$1$ & $2$}{AH}{$y=0$}\par\vspace{6pt}
+\tabt{$f(x)=-3(2)^x+1$}{$x$}{$-3y+1$}{\pr{-1}{-0{,}5}}{\pr{0}{-2}}{\pr{1}{-5}}{AH}{\rouge{$y=1$}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.58\linewidth}\vspace{0pt}
+\grand{\addplot[reponse,domain=-10:1.9,samples=100]{-3*2^x+1};\draw[reponse,dashed] (axis cs:-10,1)--(axis cs:10,1);}
+\end{minipage}
+\end{question}
+
+\begin{question}$g(x)=3^{x-3}-4$\par
+\begin{minipage}[t]{0.4\linewidth}\vspace{0pt}\centering
+\tabt{$y=3^x$}{$x$}{$y$}{$-1$ & $\frac13$}{$0$ & $1$}{$1$ & $3$}{AH}{$y=0$}\par\vspace{6pt}
+\tabt{$g(x)=3^{x-3}-4$}{$x+3$}{$y-4$}{\pr{2}{-3{,}67}}{\pr{3}{-3}}{\pr{4}{-1}}{AH}{\rouge{$y=-4$}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.58\linewidth}\vspace{0pt}
+\grand{\addplot[reponse,domain=-10:5.5,samples=100]{3^(x-3)-4};\draw[reponse,dashed] (axis cs:-10,-4)--(axis cs:10,-4);}
+\end{minipage}
+\end{question}
+
+\begin{question}$h(x)=2(4)^{\frac12(x+1)}-3$\par
+\begin{minipage}[t]{0.4\linewidth}\vspace{0pt}\centering
+\tabt{$y=4^x$}{$x$}{$y$}{$-1$ & $0{,}25$}{$0$ & $1$}{$1$ & $4$}{AH}{$y=0$}\par\vspace{6pt}
+\tabt{$h(x)=2(4)^{\frac12(x+1)}-3$}{$2x-1$}{$2y-3$}{\pr{-3}{-2{,}5}}{\pr{-1}{-1}}{\pr{1}{5}}{AH}{\rouge{$y=-3$}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.58\linewidth}\vspace{0pt}
+\grand{\addplot[reponse,domain=-10:1.8,samples=100]{2*4^((x+1)/2)-3};\draw[reponse,dashed] (axis cs:-10,-3)--(axis cs:10,-3);}
+\end{minipage}
+\end{question}
+
+\begin{reponses}
+\item C, B, D, A
+\item AV $x=0$ ; $(0{,}5\,;1)$, $(1\,;-1)$, $(2\,;-3)$
+\item AV $x=1$ ; $(1{,}25\,;3)$, $(2\,;4)$, $(5\,;5)$
+\item AV $x=-2$ ; $(-1{,}33\,;-7)$, $(0\,;-3)$, $(4\,;1)$
+\item AH $y=1$ ; $(-1\,;-0{,}5)$, $(0\,;-2)$, $(1\,;-5)$
+\item AH $y=-4$ ; $(2\,;-3{,}67)$, $(3\,;-3)$, $(4\,;-1)$
+\item AH $y=-3$ ; $(-3\,;-2{,}5)$, $(-1\,;-1)$, $(1\,;5)$
+\end{reponses}
+\end{document}

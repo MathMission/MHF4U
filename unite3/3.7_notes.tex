@@ -1,0 +1,90 @@
+\documentclass{mmebernatchez}
+\lecon{3.7}\titrelecon{Transformations : exponentielles et logarithmes}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\input{tabt}
+\begin{document}
+
+\partie{A}{Propriétés des fonctions exponentielles}
+
+\begin{aretenir}
+Équation générale : \ $y=a(b)^{k(x-d)}+c$, \ où la fonction de base est $y=b^x$.\par
+Pour tracer $y=b^x$ : l'\textbf{asymptote horizontale} ($y=0$, déplacée par \blanc{0.8cm}{$c$}) ; l'\textbf{ordonnée à l'origine} (pose $x=0$) ; au moins un autre point (souvent $x=1$).
+\end{aretenir}
+
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
+Quatre formes possibles :\par
+1) $a>0$ et $b>1$ \ (ex. $y=2^x$)\par
+2) $a>0$ et $0<b<1$ \ (ex. $y=\left(\frac12\right)^x$)\par
+3) $a<0$ et $b>1$ \ (ex. $y=-1(2)^x$)\par
+4) $a<0$ et $0<b<1$ \ (ex. $y=-1\left(\frac12\right)^x$)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
+\begin{tikzpicture}\begin{axis}[mmeb,width=6cm,height=5cm,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4}]
+\addplot[bleu,domain=-5:2.3,samples=60]{2^x} node[pos=0.97,left,font=\scriptsize]{1};
+\addplot[sarcelle,domain=-2.3:5,samples=60]{0.5^x} node[pos=0.03,right,font=\scriptsize]{2};
+\addplot[reponse,domain=-5:2.3,samples=60]{-2^x} node[pos=0.97,left,font=\scriptsize]{3};
+\addplot[orange,domain=-2.3:5,samples=60]{-0.5^x} node[pos=0.03,right,font=\scriptsize]{4};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+
+\clearpage
+\partie{B}{Transformations des fonctions exponentielles}
+
+\begin{aretenir}
+On applique les transformations aux points clés : \ $(x,y)\ \to\ \left(\dfrac1kx+d,\ ay+c\right)$.
+\end{aretenir}
+
+\begin{exemple}[Fonctions exponentielles transformées]
+Esquisse $f(x)=2(3)^{x+4}-5$ et $g(x)=-3^{\frac12x}+4$ à l'aide de transformations.\par\vspace{4pt}
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+\tabt{$y=3^x$}{$x$}{$y$}{$-1$ & $\frac13$}{$0$ & $1$}{$1$ & $3$}{AH}{$y=0$}\par\vspace{6pt}
+\tabt{$f(x)=2(3)^{x+4}-5$}{$x-4$}{$2y-5$}{\pr{-5}{-4{,}33}}{\pr{-4}{-3}}{\pr{-3}{1}}{AH}{\rouge{$y=-5$}}\par\vspace{6pt}
+\tabt{$g(x)=-3^{\frac12x}+4$}{$2x$}{$-y+4$}{\pr{-2}{3{,}67}}{\pr{0}{3}}{\pr{2}{1}}{AH}{\rouge{$y=4$}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+\grand{\addplot[reponse,domain=-10:-2.6,samples=80]{2*3^(x+4)-5};\draw[reponse,dashed] (axis cs:-10,-5)--(axis cs:10,-5);
+\addplot[bleu,domain=-10:8.5,samples=80]{-3^(x/2)+4};\draw[bleu,dashed] (axis cs:-10,4)--(axis cs:10,4);
+\node[reponse,font=\scriptsize] at (axis cs:-5.5,4) {$f$};\node[bleu,font=\scriptsize] at (axis cs:6,-6) {$g$};}
+\end{minipage}
+\end{exemple}
+
+\clearpage
+\partie{C}{Propriétés des fonctions logarithmiques}
+
+\begin{aretenir}
+Équation générale : \ $y=a\log_b[k(x-d)]+c$, \ où la fonction de base est $y=\log_bx$, la réciproque de $y=b^x$.\par
+Pour tracer $y=\log_bx$ : l'\textbf{asymptote verticale} ($x=0$, déplacée par \blanc{0.8cm}{$d$}) ; l'\textbf{abscisse à l'origine} (pose $y=0$) ; au moins un autre point (souvent $y=1$).
+\end{aretenir}
+
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
+Quatre formes possibles :\par
+1) $k>0$ et $b>1$ \ (ex. $y=\log_2x$)\par
+2) $k>0$ et $0<b<1$ \ (ex. $y=\log_{0{,}5}x$)\par
+3) $k<0$ et $b>1$ \ (ex. $y=\log_2(-x)$)\par
+4) $k<0$ et $0<b<1$ \ (ex. $y=\log_{0{,}5}(-x)$)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
+\begin{tikzpicture}\begin{axis}[mmeb,width=6cm,height=5cm,xmin=-5,xmax=5,ymin=-4,ymax=4,xtick={-4,-2,2,4},ytick={-2,2}]
+\addplot[bleu,domain=0.07:5,samples=80]{ln(x)/ln(2)} node[pos=0.95,above,font=\scriptsize]{1};
+\addplot[sarcelle,domain=0.07:5,samples=80]{-ln(x)/ln(2)} node[pos=0.95,below,font=\scriptsize]{2};
+\addplot[reponse,domain=-5:-0.07,samples=80]{ln(-x)/ln(2)} node[pos=0.05,above,font=\scriptsize]{3};
+\addplot[orange,domain=-5:-0.07,samples=80]{-ln(-x)/ln(2)} node[pos=0.05,below,font=\scriptsize]{4};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+
+\partie{D}{Transformations des fonctions logarithmiques}
+
+\begin{exemple}[Fonctions logarithmiques transformées]
+Esquisse $f(x)=-4\log_3x+2$ et $g(x)=\log_3[-(x+2)]-4$ à l'aide de transformations.\par\vspace{4pt}
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+\tabt{$y=\log_3x$}{$x$}{$y$}{$\frac13$ & $-1$}{$1$ & $0$}{$3$ & $1$}{AV}{$x=0$}\par\vspace{6pt}
+\tabt{$f(x)=-4\log_3x+2$}{$x$}{$-4y+2$}{\pr{\frac13}{6}}{\pr{1}{2}}{\pr{3}{-2}}{AV}{\rouge{$x=0$}}\par\vspace{6pt}
+\tabt{$g(x)=\log_3[-(x+2)]-4$}{$-x-2$}{$y-4$}{\pr{-2{,}33}{-5}}{\pr{-3}{-4}}{\pr{-5}{-3}}{AV}{\rouge{$x=-2$}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+\grand{\addplot[reponse,domain=0.01:10,samples=150]{-4*ln(x)/ln(3)+2};
+\addplot[bleu,domain=-10:-2.0001,samples=150]{ln(-(x+2))/ln(3)-4};\draw[bleu,dashed] (axis cs:-2,-10)--(axis cs:-2,10);
+\node[reponse,font=\scriptsize] at (axis cs:7,-4) {$f$};\node[bleu,font=\scriptsize] at (axis cs:-8,-1) {$g$};}
+\end{minipage}
+\end{exemple}
+
+\end{document}

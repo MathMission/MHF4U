@@ -1,0 +1,109 @@
+\documentclass{mmebernatchez}
+\lecon{3.6}\titrelecon{Les logarithmes dans les sciences physiques}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\begin{document}
+
+\partie{A}{Révision : résoudre une équation logarithmique}
+
+\begin{exemple}[Révision]
+Résous pour $x$ : \ $\log_2(x-6)=4-\log_2x$.
+\rep{80pt}{$\log_2(x-6)+\log_2x=4$ \ $\Rightarrow$ \ $x(x-6)=2^4=16$ \ $\Rightarrow$ \ $x^2-6x-16=0$ \ $\Rightarrow$ \ $(x-8)(x+2)=0$\par
+$x=-2$ est rejetée ($\log_2(-2)$ n'est pas défini) ; solution : $x=8$}
+\end{exemple}
+
+\partie{B}{L'échelle de pH}
+
+\begin{aretenir}[L'échelle de pH]
+L'échelle de pH mesure l'acidité ou l'alcalinité d'une solution : \quad $\text{pH}=-\log[H^+]$\par
+où $[H^+]$ est la concentration d'ions hydronium, en moles par litre (mol/L).\par\vspace{3pt}
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}
+\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{|c|c|c|}\hline
+pH & $[H^+]$ (mol/L) & Classification\\\hline
+$1$ & $10^{-1}$ & acide\\\hline
+$7$ & $10^{-7}$ & neutre\\\hline
+$14$ & $10^{-14}$ & alcalin\\\hline
+\end{tabular}\par\vspace{4pt}
+Un pH inférieur à $7$ est \textbf{acide} ; un pH supérieur à $7$ est \textbf{alcalin}. Chaque unité de pH correspond à un facteur de $10$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}
+\renewcommand{\arraystretch}{1.1}\footnotesize
+\begin{tabular}{|c|l|}\hline
+pH & Exemple de substance\\\hline
+0 & acide de batterie\\\hline
+1 & acide de l'estomac\\\hline
+2 & jus de citron, vinaigre\\\hline
+3 & pamplemousse, jus d'orange, boisson gazeuse\\\hline
+4 & jus de tomate, pluie acide\\\hline
+5 & café noir\\\hline
+6 & urine, salive\\\hline
+7 & eau pure\\\hline
+8 & eau de mer\\\hline
+9 & bicarbonate de soude\\\hline
+10 & lait de magnésie\\\hline
+11 & solution d'ammoniaque\\\hline
+12 & eau savonneuse\\\hline
+13 & eau de Javel, nettoyant pour four\\\hline
+14 & déboucheur liquide\\\hline
+\end{tabular}
+\end{minipage}
+\end{aretenir}
+
+\begin{exemple}[pH]
+a) Le jus de tomate a une concentration d'ions hydronium d'environ $0{,}0001$ mol/L. Quel est son pH ?
+\rep{30pt}{$\text{pH}=-\log(10^{-4})=4$}
+b) Le sang a une concentration d'ions hydronium d'environ $4\times10^{-7}$ mol/L. Le sang est-il acide ou alcalin ?
+\rep{30pt}{$\text{pH}=-\log(4\times10^{-7})\approx6{,}4<7$ : le sang est (légèrement) acide.}
+c) Le jus d'orange a un pH d'environ $3$. Quelle est sa concentration d'ions hydronium ?
+\rep{30pt}{$3=-\log[H^+]$ \ $\Rightarrow$ \ $[H^+]=10^{-3}=0{,}001$ mol/L}
+\end{exemple}
+
+\partie{C}{L'échelle des décibels}
+
+\begin{aretenir}[L'échelle des décibels]
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
+La différence de niveau sonore, en décibels (dB), est
+\[\beta_2-\beta_1=10\log\left(\frac{I_2}{I_1}\right)\]
+où $\dfrac{I_2}{I_1}$ est le rapport des intensités sonores ($I$ en W/m$^2$).\par\vspace{3pt}
+Une augmentation de $10$ dB correspond à un son $10$ fois plus intense.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
+\renewcommand{\arraystretch}{1.1}\footnotesize
+\begin{tabular}{|l|c|}\hline
+Son & Niveau (dB)\\\hline
+Fusée & 200\\\hline
+Moteur à réaction & 160\\\hline
+Haut-parleur de concert rock & 150\\\hline
+Symphonie (pointe) & 120\\\hline
+Chaîne stéréo (maximum) & 100\\\hline
+Chutes du Niagara & 90\\\hline
+Circulation urbaine & 85\\\hline
+Cri & 80\\\hline
+Conversation normale & 60\\\hline
+Chuchotement & 30\\\hline
+Bruissement de feuilles & 10\\\hline
+\end{tabular}
+\end{minipage}
+\end{aretenir}
+
+\begin{exemple}[Décibels]
+a) Combien de fois plus intense qu'un chuchotement est une conversation normale ?
+\rep{55pt}{$60-30=10\log\left(\dfrac{I_2}{I_1}\right)$ \ $\Rightarrow$ \ $3=\log\left(\dfrac{I_2}{I_1}\right)$ \ $\Rightarrow$ \ $\dfrac{I_2}{I_1}=10^3$ : $1000$ fois plus intense}
+b) La circulation urbaine a un niveau sonore d'environ $85$ dB. En motoneige, le son est environ $32$ fois plus intense. Quel est le niveau sonore en motoneige ?
+\rep{45pt}{$\beta_2-85=10\log32\approx15{,}1$ \ $\Rightarrow$ \ $\beta_2\approx100$ dB}
+\end{exemple}
+
+\partie{D}{L'échelle de Richter}
+
+\begin{aretenir}[L'échelle de Richter]
+La magnitude $M$ d'un tremblement de terre : \quad $M=\log\left(\dfrac{I}{I_0}\right)$\par
+où $I$ est l'intensité du tremblement de terre mesuré et $I_0$, celle d'un tremblement de terre standard de faible niveau.
+\end{aretenir}
+
+\begin{exemple}[Richter]
+a) Combien de fois plus intense qu'un tremblement de terre standard est un tremblement de terre de magnitude $2{,}4$ ?
+\rep{35pt}{$2{,}4=\log\left(\dfrac I{I_0}\right)$ \ $\Rightarrow$ \ $\dfrac I{I_0}=10^{2{,}4}\approx251$ fois}
+b) Quelle est la magnitude d'un tremblement de terre $1000$ fois plus intense qu'un tremblement de terre standard ?
+\rep{30pt}{$M=\log1000=3$}
+\end{exemple}
+
+\end{document}

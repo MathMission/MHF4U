@@ -1,0 +1,4 @@
+% table de transformation : #1 titre, #2 en-tête x, #3 en-tête y, #4-#9 points, #10 AH/AV, #11 asymptote
+\newcommand{\tabt}[8]{{\renewcommand{\arraystretch}{1.25}\small\begin{tabular}{|c|c|}\multicolumn{2}{c}{#1}\\\hline #2 & #3\\\hline #4\\\hline #5\\\hline #6\\\hline #7 & #8\\\hline\end{tabular}}}
+\newcommand{\pr}[2]{\rouge{$#1$} & \rouge{$#2$}}
+\newcommand{\grand}[1]{\grillegraphe{width=7.2cm,height=7.2cm,xmin=-10,xmax=10,ymin=-10,ymax=10,xtick={-8,-6,...,8},ytick={-8,-6,...,8},restrict y to domain=-30:30}{#1}}

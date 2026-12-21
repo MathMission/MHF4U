@@ -1,0 +1,58 @@
+\documentclass{mmebernatchez}
+\lecon{3.5}\titrelecon{La résolution d'équations logarithmiques}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\begin{document}
+
+\partie{A}{Essaie de résoudre une équation logarithmique}
+
+\begin{exemple}[Un premier essai]
+Résous $\log(x+5)=2\log(x-1)$.\par
+\textit{Indice : applique la loi de la puissance au côté droit.}
+\rep{110pt}{$\log(x+5)=\log(x-1)^2$ \ $\Rightarrow$ \ $x+5=(x-1)^2$\par
+$x+5=x^2-2x+1$ \ $\Rightarrow$ \ $x^2-3x-4=0$ \ $\Rightarrow$ \ $(x-4)(x+1)=0$\par
+$x=4$ ou $x=-1$. \ Vérification : $x=-1$ donne $\log(-2)$, qui n'est pas défini : racine étrangère.\par
+Solution : $x=4$}
+\end{exemple}
+
+\begin{aretenir}
+Si $\log_ma=\log_mb$, alors \blanc{1.4cm}{$a=b$}.\par
+On ne peut prendre le logarithme que d'un nombre \blanc{1.8cm}{positif} : il faut toujours vérifier les solutions et rejeter les \textbf{racines étrangères}.
+\end{aretenir}
+
+\partie{B}{Résoudre des équations logarithmiques simples}
+
+\begin{aretenir}
+Rappel : \ $y=\log_bx$ \ $\Longleftrightarrow$ \ $x=b^y$
+\end{aretenir}
+
+\begin{exemple}[Deux méthodes]
+Résous chaque équation.\par
+a) $\log(x+4)=1$
+\rep{60pt}{Méthode 1 (forme exponentielle) : $10^1=x+4$ \ $\Rightarrow$ \ $x=6$\par\vspace{3pt}
+Méthode 2 (même base des deux côtés) : $\log(x+4)=\log10$ \ $\Rightarrow$ \ $x+4=10$ \ $\Rightarrow$ \ $x=6$}
+b) $\log_5(2x-3)=2$
+\rep{35pt}{$5^2=2x-3$ \ $\Rightarrow$ \ $2x=28$ \ $\Rightarrow$ \ $x=14$}
+\end{exemple}
+
+\partie{C}{Utiliser la factorisation}
+
+\begin{exemple}[Rejeter les racines étrangères]
+Résous chaque équation et rejette toute racine étrangère.\par
+a) $\log(x-1)-1=-\log(x+2)$
+\rep{80pt}{$\log(x-1)+\log(x+2)=1$ \ $\Rightarrow$ \ $\log\big[(x-1)(x+2)\big]=1$ \ $\Rightarrow$ \ $(x-1)(x+2)=10$\par
+$x^2+x-12=0$ \ $\Rightarrow$ \ $(x+4)(x-3)=0$\par
+$x=-4$ est rejetée ($\log(-5)$ n'est pas défini) ; solution : $x=3$}
+b) $\log\sqrt[3]{x^2+48x}=\frac23$
+\rep{80pt}{$\frac13\log(x^2+48x)=\frac23$ \ $\Rightarrow$ \ $\log(x^2+48x)=2$ \ $\Rightarrow$ \ $x^2+48x=100$\par
+$x^2+48x-100=0$ \ $\Rightarrow$ \ $(x+50)(x-2)=0$\par
+$x=2$ ou $x=-50$ : les deux sont valables, car $x^2+48x=100>0$ dans les deux cas.}
+c) $\log_3x-\log_3(x-4)=2$
+\rep{60pt}{$\log_3\left(\dfrac{x}{x-4}\right)=2$ \ $\Rightarrow$ \ $\dfrac{x}{x-4}=9$ \ $\Rightarrow$ \ $x=9x-36$ \ $\Rightarrow$ \ $x=\frac92$ \ (valable : $\frac92-4>0$)}
+\end{exemple}
+
+\begin{exemple}[Utiliser les règles des logarithmes]
+Si $\log_ab=3$, utilise les règles des logarithmes pour trouver la valeur de :\par
+a) $\log_a(ab^2)$ \qquad b) $\log_ba$ \quad \textit{(indice : $\log_bm=\dfrac{\log_am}{\log_ab}$)}
+\rep{55pt}{a) $\log_aa+2\log_ab=1+2(3)=7$ \qquad b) $\log_ba=\dfrac{\log_aa}{\log_ab}=\dfrac13$}
+\end{exemple}
+
+\end{document}
