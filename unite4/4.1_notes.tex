@@ -1,0 +1,109 @@
+\documentclass{mmebernatchez}
+\lecon{4.1}\titrelecon{La mesure en radians}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\newcommand{\roue}[2]{\begin{tikzpicture}[scale=1.15]\draw (0,0) circle (1);\foreach \a/\t in {#2}{\draw[encre!40] (0,0)--(\a:1);\node[font=\scriptsize] at (\a:1.35) {\t};}\node[font=\small\bfseries] at (0,1.75) {#1};\end{tikzpicture}}
+\begin{document}
+
+\partie{A}{Qu'est-ce qu'un radian ?}
+
+Les angles sont habituellement mesurés en \blanc{1.8cm}{degrés}. Cependant, en mathématiques et en physique, il est souvent plus pratique d'exprimer un angle comme un nombre pur, sans unité.\par\vspace{4pt}
+\begin{minipage}[t]{0.6\linewidth}\vspace{0pt}
+Lorsqu'on mesure en \blanc{1.8cm}{radians}, la taille d'un angle est exprimée en fonction de la longueur de l'arc $a$ qui sous-tend l'angle :
+\[\theta=\frac ar\]
+\textbf{1 radian} est la taille d'un angle sous-tendu par un arc dont la longueur est \blanc{3.6cm}{égale au rayon} du cercle. Ainsi, lorsque $a=r$, \ $\theta=\frac rr=$ \blanc{0.9cm}{$1$}.\par\vspace{4pt}
+Combien de radians y a-t-il dans un cercle complet ? La circonférence est $C=2\pi r$, donc
+\[\theta=\frac ar=\frac{2\pi r}{r}=\blanc{1.2cm}{$2\pi$}\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=1.5]
+\draw[sarcelle] (0,0) circle (1);
+\draw[bleu,thick] (0,0)--(1,0) node[midway,below,font=\small]{$r$};
+\draw[bleu,thick] (0,0)--(57.3:1);
+\draw[reponse,very thick] (1,0) arc (0:57.3:1) node[midway,right,font=\small]{$a=r$};
+\draw (0.3,0) arc (0:57.3:0.3);\node[font=\scriptsize] at (28:0.55) {$1$ rad};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{aretenir}
+\[360^\circ=2\pi\ \text{radians}\qquad\qquad180^\circ=\pi\ \text{radians}\]
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|p{7.2cm}|p{7.2cm}|}\hline
+$1^\circ=$ \blanc{1.2cm}{$\dfrac{\pi}{180}$} radian & $1$ radian $=$ \blanc{1.2cm}{$\dfrac{180}{\pi}$} degrés\\
+Degrés $\to$ radians : multiplie par \blanc{1.2cm}{$\dfrac{\pi}{180}$} & Radians $\to$ degrés : multiplie par \blanc{1.2cm}{$\dfrac{180}{\pi}$}\\\hline
+\end{tabular}
+\end{aretenir}
+
+\partie{B}{Convertir entre degrés et radians}
+
+\begin{exemple}[Angles courants]
+Convertis chaque mesure en radians.\par
+a) $180^\circ$ \quad b) $90^\circ$ \quad c) $60^\circ$ \quad d) $45^\circ$ \quad e) $30^\circ$ \quad f) $1^\circ$
+\rep{45pt}{a) $\pi$ \quad b) $\frac\pi2$ \quad c) $60\times\frac\pi{180}=\frac\pi3$ \quad d) $\frac\pi4$ \quad e) $\frac\pi6$ \quad f) $\frac\pi{180}\approx0{,}017$}
+\end{exemple}
+
+\begin{center}
+\roue{Degrés}{0/{$0$ ou $360$},30/$30$,60/$60$,90/$90$,120/$120$,150/$150$,180/$180$,210/$210$,240/$240$,270/$270$,300/$300$,330/$330$,45/,135/,225/,315/}\hspace{1.4cm}
+\roue{Radians}{0/{$0$ ou $2\pi$},30/\rouge{$\frac\pi6$},60/\rouge{$\frac\pi3$},90/\rouge{$\frac\pi2$},120/\rouge{$\frac{2\pi}3$},150/\rouge{$\frac{5\pi}6$},180/\rouge{$\pi$},210/\rouge{$\frac{7\pi}6$},240/\rouge{$\frac{4\pi}3$},270/\rouge{$\frac{3\pi}2$},300/\rouge{$\frac{5\pi}3$},330/\rouge{$\frac{11\pi}6$}}
+\end{center}
+\begin{center}
+\roue{Degrés}{0/{$0$ ou $360$},45/$45$,90/$90$,135/$135$,180/$180$,225/$225$,270/$270$,315/$315$}\hspace{1.4cm}
+\roue{Radians}{0/{$0$ ou $2\pi$},45/\rouge{$\frac\pi4$},90/\rouge{$\frac\pi2$},135/\rouge{$\frac{3\pi}4$},180/\rouge{$\pi$},225/\rouge{$\frac{5\pi}4$},270/\rouge{$\frac{3\pi}2$},315/\rouge{$\frac{7\pi}4$}}
+\end{center}
+
+\begin{exemple}[Degrés en radians]
+Convertis en radians. \quad a) $225^\circ$ \qquad b) $80^\circ$ \qquad c) $450^\circ$
+\rep{45pt}{a) $225\times\frac\pi{180}=\frac{5\pi}4$ \qquad b) $80\times\frac\pi{180}=\frac{4\pi}9$ \qquad c) $450\times\frac\pi{180}=\frac{5\pi}2$}
+\end{exemple}
+
+\begin{exemple}[Radians en degrés]
+Convertis en degrés. \quad a) $\frac{2\pi}3$ \qquad b) $\frac{9\pi}4$ \qquad c) $1$ radian
+\rep{45pt}{a) $\frac{2\pi}3\times\frac{180}\pi=120^\circ$ \qquad b) $\frac{9\pi}4\times\frac{180}\pi=405^\circ$ \qquad c) $1\times\frac{180}\pi\approx57{,}3^\circ$}
+\end{exemple}
+
+\partie{C}{Application : la longueur d'un arc}
+
+\begin{aretenir}
+Si $\theta$ est en radians : \quad $a=r\theta$
+\end{aretenir}
+
+\begin{exemple}[Le carrousel]
+Suzette choisit un chameau sur un carrousel. Le chameau est situé à 9 m du centre. Si le carrousel tourne d'un angle de $\frac{5\pi}6$, détermine la longueur de l'arc parcouru par le chameau, au dixième de mètre près.
+\rep{40pt}{$a=r\theta=9\left(\frac{5\pi}6\right)=\frac{15\pi}2\approx23{,}6$ m}
+\end{exemple}
+
+\partie{D}{Triangles spéciaux et cercle trigonométrique}
+
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=1.25]
+\draw[thick] (0,0)--(2,0)--(2,2)--cycle;\draw (1.8,0)--(1.8,0.2)--(2,0.2);
+\node[below,font=\small] at (1,0) {$1$};\node[right,font=\small] at (2,1) {$1$};\node[above left,font=\small] at (1,1) {\rouge{$\sqrt2$}};
+\node[font=\scriptsize] at (0.55,0.18) {$\frac\pi4$};\node[font=\scriptsize] at (1.78,1.5) {$\frac\pi4$};
+\end{tikzpicture}\hspace{0.6cm}
+\begin{tikzpicture}[scale=1.25]
+\draw[thick] (0,0)--(1.732,0)--(1.732,1)--cycle;\draw (1.53,0)--(1.53,0.2)--(1.732,0.2);
+\node[below,font=\small] at (0.87,0) {\rouge{$\sqrt3$}};\node[right,font=\small] at (1.732,0.5) {$1$};\node[above left,font=\small] at (0.87,0.5) {$2$};
+\node[font=\scriptsize] at (0.55,0.13) {$\frac\pi6$};\node[font=\scriptsize] at (1.55,0.7) {$\frac\pi3$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
+Le \textbf{cercle trigonométrique} a un rayon de $1$. Pour un point $(x,y)$ sur le cercle, à un angle $\theta$ :\par\vspace{3pt}
+$\sin\theta=\dfrac y1=$ \blanc{0.8cm}{$y$} \qquad $\cos\theta=\dfrac x1=$ \blanc{0.8cm}{$x$}\par\vspace{3pt}
+$\tan\theta=$ \blanc{1.2cm}{$\dfrac yx$}\par\vspace{3pt}
+La valeur de $\sin\theta$ est la coordonnée \blanc{0.9cm}{$y$} et celle de $\cos\theta$ est la coordonnée \blanc{0.9cm}{$x$} de chaque point.
+\end{minipage}
+
+\begin{exemple}[Tableau des rapports]
+Remplis le tableau à l'aide des triangles spéciaux et du cercle trigonométrique.\par\vspace{4pt}
+\begin{center}\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+ & $0,\ 2\pi$ & $\frac\pi6$ & $\frac\pi4$ & $\frac\pi3$ & $\frac\pi2$ & $\pi$ & $\frac{3\pi}2$\\\hline
+$\sin x$ & \rouge{$0$} & \rouge{$\frac12$} & \rouge{$\frac1{\sqrt2}$} & \rouge{$\frac{\sqrt3}2$} & \rouge{$1$} & \rouge{$0$} & \rouge{$-1$}\\\hline
+$\cos x$ & \rouge{$1$} & \rouge{$\frac{\sqrt3}2$} & \rouge{$\frac1{\sqrt2}$} & \rouge{$\frac12$} & \rouge{$0$} & \rouge{$-1$} & \rouge{$0$}\\\hline
+$\tan x$ & \rouge{$0$} & \rouge{$\frac1{\sqrt3}$} & \rouge{$1$} & \rouge{$\sqrt3$} & \rouge{non définie} & \rouge{$0$} & \rouge{non définie}\\\hline
+\end{tabular}\end{center}
+\end{exemple}
+
+\begin{aretenir}[Pour t'exercer]
+Jeux en ligne : \textbf{mmebernatchez.ca/jeux/radiansfr.html} (conversions) et \textbf{mmebernatchez.ca/jeux/arc-lengthfre.html} (longueur d'arc).
+\end{aretenir}
+
+\end{document}

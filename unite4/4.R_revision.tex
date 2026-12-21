@@ -1,0 +1,131 @@
+\documentclass{mmebernatchez}
+\lecon{Unité 4}\titrelecon{Révision — Trigonométrie}\typedoc{Révision}\credit{Kyle Jensen (jensenmath.ca)}
+\input{trig}
+\newcommand{\gr}[3]{\par\grillegraphe{width=14cm,height=5cm,#1}{\addplot[reponse,thick,samples=160,domain=#2]{#3};}}
+\begin{document}
+
+\partie{A}{La mesure en radians (4.1)}
+
+\begin{question}Convertis en radians (valeur exacte). \quad a) $135^\circ$ \quad b) $210^\circ$ \quad c) $300^\circ$ \quad d) $-240^\circ$ \quad e) $72^\circ$ \quad f) $480^\circ$
+\rep{30pt}{a) $\frac{3\pi}4$ \quad b) $\frac{7\pi}6$ \quad c) $\frac{5\pi}3$ \quad d) $-\frac{4\pi}3$ \quad e) $72\times\frac\pi{180}=\frac{2\pi}5$ \quad f) $\frac{8\pi}3$}
+\end{question}
+
+\begin{question}Convertis en degrés. \quad a) $\frac\pi3$ \quad b) $\frac{5\pi}6$ \quad c) $\frac{7\pi}4$ \quad d) $\frac{3\pi}2$ \quad e) $-\frac{2\pi}3$ \quad f) $\frac{11\pi}6$
+\rep{30pt}{a) $60^\circ$ \quad b) $150^\circ$ \quad c) $315^\circ$ \quad d) $270^\circ$ \quad e) $-120^\circ$ \quad f) $330^\circ$}
+\end{question}
+
+\begin{question}a) Trouve la longueur de l'arc d'un cercle de rayon 12 cm sous-tendu par un angle de $\frac\pi3$.\par
+b) Trouve la longueur de l'arc d'un cercle de rayon 9 cm sous-tendu par un angle de $150^\circ$.\par
+c) Un arc de $10\pi$ cm se trouve sur un cercle de rayon 15 cm. Trouve l'angle au centre en radians et en degrés.
+\rep{55pt}{a) $a=12\left(\frac\pi3\right)=4\pi$ cm \qquad b) $150^\circ=\frac{5\pi}6$ ; $a=9\left(\frac{5\pi}6\right)=\frac{15\pi}2$ cm \qquad c) $\theta=\frac{10\pi}{15}=\frac{2\pi}3$ rad $=120^\circ$}
+\end{question}
+
+\begin{question}Une pizza de rayon 20 cm est coupée en 8 pointes égales. Quelle est la longueur exacte de la croûte d'une pointe ?
+\rep{35pt}{$\theta=\frac{2\pi}8=\frac\pi4$ ; \ $a=20\left(\frac\pi4\right)=5\pi$ cm}
+\end{question}
+
+\partie{B}{Valeurs exactes (4.2)}
+
+\begin{question}Détermine la valeur exacte. Utilise le cercle trigonométrique et la règle CAST.\par
+a) $\sin\frac\pi3$ \quad b) $\cos\frac{3\pi}4$ \quad c) $\tan\frac{7\pi}6$ \quad d) $\csc\frac{5\pi}3$ \quad e) $\sec\frac{2\pi}3$ \quad f) $\cot\frac{7\pi}4$\par
+g) $\sin\frac{3\pi}2$ \quad h) $\sec\pi$ \quad i) $\cot\frac\pi2$ \quad j) $\cos\left(-\frac\pi6\right)$ \quad k) $\csc\frac{3\pi}4$ \quad l) $\tan\frac{5\pi}3$
+\rep{70pt}{a) $\frac{\sqrt3}2$ \quad b) $-\frac{\sqrt2}2$ \quad c) $\frac1{\sqrt3}=\frac{\sqrt3}3$ \quad d) $-\frac2{\sqrt3}=-\frac{2\sqrt3}3$ \quad e) $-2$ \quad f) $-1$\par\vspace{4pt}
+g) $-1$ \quad h) $-1$ \quad i) $0$ \quad j) $\frac{\sqrt3}2$ \quad k) $\sqrt2$ \quad l) $-\sqrt3$}
+\end{question}
+
+\partie{C}{Les graphiques (4.3)}
+
+\begin{question}Réponds sans tracer de graphique.\par
+a) Quelles sont les asymptotes de $y=\csc x$ pour $0\le x\le2\pi$ ? \quad b) Quelle est l'image de $y=\sec x$ ?\par
+c) Quelle est la période de $y=\cot x$ ? \quad d) Quel est le domaine de $y=\tan x$ ?
+\rep{55pt}{a) $x=0$, $x=\pi$, $x=2\pi$ \quad b) $\{y\in\mathbb R\mid y\le-1$ ou $y\ge1\}$ \quad c) $\pi$ \quad d) $\{x\in\mathbb R\mid x\neq\frac\pi2+n\pi,\ n\in\mathbb Z\}$}
+\end{question}
+
+\partie{D}{Transformations (4.4)}
+
+\begin{question}Pour chaque fonction, indique l'amplitude, la période, le déphasage, l'axe d'équilibre, le max et le min, puis trace un cycle.\par
+a) $y=3\sin(2x)+1$
+\rep{20pt}{Amplitude $3$ ; période $\pi$ ; aucun déphasage ; $y=1$ ; max $4$ ; min $-2$}
+\gr{trigq,xmin=-0.1,xmax=3.4,ymin=-3,ymax=5,ytick={-2,...,4}}{0:3.1416}{3*sin(2*x)+1}
+\end{question}
+
+\begin{question}$y=-2\cos\left(x-\frac\pi3\right)-1$
+\rep{20pt}{Amplitude $2$ (réflexion) ; période $2\pi$ ; $\frac\pi3$ vers la droite ; $y=-1$ ; max $1$ ; min $-3$}
+\gr{trigq,xmin=-0.1,xmax=7.6,ymin=-4,ymax=2,ytick={-3,...,1},xtick={1.0472,2.618,4.1888,5.7596,7.3304},xticklabels={$\frac\pi3$,$\frac{5\pi}6$,$\frac{4\pi}3$,$\frac{11\pi}6$,$\frac{7\pi}3$}}{1.0472:7.3304}{-2*cos(x-pi/3)-1}
+\end{question}
+
+\begin{question}$y=4\sin\left[\frac12\left(x+\frac\pi2\right)\right]$
+\rep{20pt}{Amplitude $4$ ; période $4\pi$ ; $\frac\pi2$ vers la gauche ; $y=0$ ; max $4$ ; min $-4$}
+\gr{xmin=-1.8,xmax=11.4,ymin=-5,ymax=5,ytick={-4,-2,2,4},xtick={-1.5708,1.5708,4.7124,7.854,10.9956},xticklabels={$-\frac\pi2$,$\frac\pi2$,$\frac{3\pi}2$,$\frac{5\pi}2$,$\frac{7\pi}2$}}{-1.5708:10.9956}{4*sin(deg((x+pi/2)/2))}
+\end{question}
+
+\begin{question}$y=\cos\left[3\left(x-\frac\pi6\right)\right]+2$
+\rep{20pt}{Amplitude $1$ ; période $\frac{2\pi}3$ ; $\frac\pi6$ vers la droite ; $y=2$ ; max $3$ ; min $1$}
+\gr{xmin=-0.1,xmax=2.8,ymin=0,ymax=4,ytick={1,2,3},xtick={0.5236,1.0472,1.5708,2.0944,2.618},xticklabels={$\frac\pi6$,$\frac\pi3$,$\frac\pi2$,$\frac{2\pi}3$,$\frac{5\pi}6$}}{0.5236:2.618}{cos(deg(3*(x-pi/6)))+2}
+\end{question}
+
+\begin{question}Écris une équation avec cosinus et une équation avec sinus pour chaque graphique.\par
+a)\par
+\begin{tikzpicture}\begin{axis}[mmeb,trigq,width=14cm,height=4.6cm,xmin=-0.1,xmax=6.5,ymin=-3,ymax=5,ytick={-2,1,4}]
+\addplot[bleu,thick,domain=0:6.2832,samples=160]{3*cos(2*x)+1};
+\node[font=\tiny,above] at (axis cs:3.1416,4) {$(\pi,4)$};\node[font=\tiny,below] at (axis cs:1.5708,-2) {$\left(\frac\pi2,-2\right)$};
+\end{axis}\end{tikzpicture}
+\rep{25pt}{$y=3\cos(2x)+1$ \qquad $y=3\sin\left[2\left(x+\frac\pi4\right)\right]+1$}
+b)\par
+\begin{tikzpicture}\begin{axis}[mmeb,width=14cm,height=4.6cm,xmin=-0.1,xmax=7.6,ymin=-2,ymax=4,ytick={-1,1,3},xtick={1.0472,2.618,4.1888,5.7596,7.3304},xticklabels={$\frac\pi3$,$\frac{5\pi}6$,$\frac{4\pi}3$,$\frac{11\pi}6$,$\frac{7\pi}3$}]
+\addplot[bleu,thick,domain=0:7.5,samples=160]{2*cos(deg(x-5*pi/6))+1};
+\node[font=\tiny,above] at (axis cs:2.618,3) {$\left(\frac{5\pi}6,3\right)$};\node[font=\tiny,below] at (axis cs:5.7596,-1) {$\left(\frac{11\pi}6,-1\right)$};
+\end{axis}\end{tikzpicture}
+\rep{25pt}{$y=2\cos\left(x-\frac{5\pi}6\right)+1$ \qquad $y=2\sin\left(x-\frac\pi3\right)+1$}
+c)\par
+\begin{tikzpicture}\begin{axis}[mmeb,width=14cm,height=4.6cm,xmin=-0.2,xmax=12.8,ymin=-5,ymax=3,ytick={-4,-1,2},xtick={3.1416,6.2832,9.4248,12.5664},xticklabels={$\pi$,$2\pi$,$3\pi$,$4\pi$}]
+\addplot[bleu,thick,domain=0:12.5664,samples=160]{-3*cos(deg(x/2))-1};
+\node[font=\tiny,above] at (axis cs:6.2832,2) {$(2\pi,2)$};\node[font=\tiny,right] at (axis cs:0,-4) {$(0,-4)$};
+\end{axis}\end{tikzpicture}
+\rep{25pt}{$y=-3\cos\left(\frac12x\right)-1$ \qquad $y=3\sin\left[\frac12(x-\pi)\right]-1$}
+\end{question}
+
+\partie{E}{Applications (4.5)}
+
+\begin{question}Une grande roue a un diamètre de 40 m, son centre est à 22 m du sol et elle fait un tour en 60 s. Un passager monte au point le plus bas à $t=0$.\par
+a) Écris l'équation de la hauteur du passager. \quad b) Trouve sa hauteur exacte après 10 s et après 45 s.
+\rep{60pt}{a) $k=\frac{2\pi}{60}=\frac\pi{30}$ ; départ au plus bas : $h(t)=-20\cos\left(\frac\pi{30}t\right)+22$\par
+b) $h(10)=-20\cos\left(\frac\pi3\right)+22=12$ m \qquad $h(45)=-20\cos\left(\frac{3\pi}2\right)+22=22$ m}
+\end{question}
+
+\begin{question}Dans un port, la profondeur de l'eau varie entre 3 m et 9 m. La marée haute se produit à 2 h, puis à 14 h.\par
+a) Écris une équation avec cosinus de la profondeur $p$ (m), $t$ heures après minuit. \quad b) Trouve la profondeur à 4 h.
+\rep{55pt}{a) amplitude $3$ ; axe $6$ ; période $12$ h ; $k=\frac\pi6$ ; max à $t=2$ : \ $p(t)=3\cos\left[\frac\pi6(t-2)\right]+6$\par
+b) $p(4)=3\cos\left(\frac\pi3\right)+6=7{,}5$ m}
+\end{question}
+
+\begin{question}La température moyenne d'une ville varie entre $-10\,^\circ$C (en janvier) et $26\,^\circ$C (en juillet).\par
+a) Écris une équation de la température $T$, $t$ mois après janvier. \quad b) Trouve la température moyenne en septembre ($t=8$) et en novembre ($t=10$).
+\rep{60pt}{a) amplitude $18$ ; axe $8$ ; $k=\frac\pi6$ ; min à $t=0$ : \ $T(t)=-18\cos\left(\frac\pi6t\right)+8$\par
+b) $T(8)=-18\cos\left(\frac{4\pi}3\right)+8=17\,^\circ$C \qquad $T(10)=-18\cos\left(\frac{5\pi}3\right)+8=-1\,^\circ$C}
+\end{question}
+
+\begin{question}La pédale d'un vélo tourne sur un cercle de rayon 18 cm dont le centre est à 30 cm du sol. Elle fait un tour en 2 s et commence à sa hauteur maximale.\par
+a) Écris l'équation de la hauteur de la pédale. \quad b) Trouve la hauteur exacte à $t=\frac13$ s et à $t=\frac74$ s. \quad c) Quelles sont les hauteurs max et min ?
+\rep{60pt}{a) $k=\frac{2\pi}2=\pi$ : \ $h(t)=18\cos(\pi t)+30$\par
+b) $h\left(\frac13\right)=18\cos\left(\frac\pi3\right)+30=39$ cm \qquad $h\left(\frac74\right)=18\cos\left(\frac{7\pi}4\right)+30=30+9\sqrt2$ cm \qquad c) max $48$ cm ; min $12$ cm}
+\end{question}
+
+\begin{reponses}
+\item a) $\frac{3\pi}4$ b) $\frac{7\pi}6$ c) $\frac{5\pi}3$ d) $-\frac{4\pi}3$ e) $\frac{2\pi}5$ f) $\frac{8\pi}3$
+\item a) $60^\circ$ b) $150^\circ$ c) $315^\circ$ d) $270^\circ$ e) $-120^\circ$ f) $330^\circ$
+\item a) $4\pi$ cm b) $\frac{15\pi}2$ cm c) $\frac{2\pi}3$ ; $120^\circ$
+\item $5\pi$ cm
+\item a) $\frac{\sqrt3}2$ b) $-\frac{\sqrt2}2$ c) $\frac{\sqrt3}3$ d) $-\frac{2\sqrt3}3$ e) $-2$ f) $-1$ g) $-1$ h) $-1$ i) $0$ j) $\frac{\sqrt3}2$ k) $\sqrt2$ l) $-\sqrt3$
+\item a) $x=0,\pi,2\pi$ b) $y\le-1$ ou $y\ge1$ c) $\pi$ d) $x\neq\frac\pi2+n\pi$
+\item $3$ ; $\pi$ ; aucun ; $y=1$ ; $4$ ; $-2$
+\item $2$ ; $2\pi$ ; $\frac\pi3$ droite ; $y=-1$ ; $1$ ; $-3$
+\item $4$ ; $4\pi$ ; $\frac\pi2$ gauche ; $y=0$ ; $4$ ; $-4$
+\item $1$ ; $\frac{2\pi}3$ ; $\frac\pi6$ droite ; $y=2$ ; $3$ ; $1$
+\item a) $3\cos(2x)+1$ b) $2\cos\left(x-\frac{5\pi}6\right)+1$ c) $-3\cos\left(\frac x2\right)-1$
+\item a) $h=-20\cos\left(\frac\pi{30}t\right)+22$ b) $12$ m ; $22$ m
+\item a) $p=3\cos\left[\frac\pi6(t-2)\right]+6$ b) $7{,}5$ m
+\item a) $T=-18\cos\left(\frac\pi6t\right)+8$ b) $17\,^\circ$C ; $-1\,^\circ$C
+\item a) $h=18\cos(\pi t)+30$ b) $39$ cm ; $30+9\sqrt2$ cm c) $48$ ; $12$ cm
+\end{reponses}
+\end{document}

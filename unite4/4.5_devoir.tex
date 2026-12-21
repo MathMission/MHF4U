@@ -1,0 +1,117 @@
+\documentclass{mmebernatchez}
+\lecon{4.5}\titrelecon{Problèmes d'application des fonctions sinusoïdales}\typedoc{Devoir}
+\newcommand{\gr}[3]{\par\grillegraphe{width=13cm,height=5cm,#1}{\addplot[reponse,thick,samples=150,domain=#2]{#3};}}
+\begin{document}
+
+Pour chaque problème, définis les variables avant d'écrire l'équation. Sans calculatrice : donne les valeurs exactes (angles remarquables).
+
+\begin{question}\textbf{La grande roue — on monte au milieu.} Une grande roue a un diamètre de 30 m et son centre est à 18 m du sol. Elle fait un tour en 60 s. On monte dans une nacelle à la hauteur du centre, en montant, à $t=0$.\par
+a) Définis les variables et écris l'équation qui modélise la hauteur.
+\rep{30pt}{$t$ : temps (s) ; $h$ : hauteur (m) \quad $h(t)=15\sin\left(\frac\pi{30}t\right)+18$}
+b) Trace le graphique pour deux tours.
+\gr{xmin=-2,xmax=126,ymin=0,ymax=36,xtick={15,30,...,120},ytick={3,18,33},xlabel={$t$ (s)},ylabel={$h$ (m)}}{0:120}{15*sin(deg(pi/30*x))+18}
+c) Quelle est la hauteur après 65 s ? \quad d) À quel moment atteint-on le sommet pour la première fois ?
+\rep{45pt}{c) $h(65)=15\sin\left(\frac{13\pi}6\right)+18=15\sin\left(\frac\pi6\right)+18=15\left(\frac12\right)+18=25{,}5$ m\par
+d) Après un quart de tour : $t=15$ s}
+\end{question}
+
+\begin{question}\textbf{La roue de vélo.} La valve d'une roue de vélo décrit un cercle de rayon 30 cm dont le centre est à 35 cm du sol. La roue fait 2 tours par seconde. À $t=0$, la valve est au point le plus haut.\par
+a) Trouve la période et écris l'équation de la hauteur de la valve. \quad b) Quelle est la hauteur de la valve à $t=\frac7{12}$ s ?\par
+c) À quel moment la valve est-elle au plus bas pour la première fois ? Quelle est sa hauteur ? \quad d) Combien de fois la valve passe-t-elle au point le plus bas en une minute ?
+\rep{90pt}{a) période $=\frac12$ s ; $k=\frac{2\pi}{0{,}5}=4\pi$ ; \ $h(t)=30\cos(4\pi t)+35$\par
+b) $h\left(\frac7{12}\right)=30\cos\left(\frac{7\pi}3\right)+35=30\cos\left(\frac\pi3\right)+35=30\left(\frac12\right)+35=50$ cm\par
+c) Après une demi-période : $t=0{,}25$ s, à $5$ cm du sol \qquad d) $2\times60=120$ fois}
+\end{question}
+
+\begin{question}\textbf{La température.} Dans une ville, la température moyenne varie entre $-7\,^\circ$C (à la mi-janvier) et $27\,^\circ$C (à la mi-juillet). Le cycle dure 12 mois. On pose $t=0$ à la mi-janvier.\par
+a) Écris une équation qui modélise la température.
+\rep{30pt}{$t$ : temps (mois) ; $T$ : température ($^\circ$C) \quad $T(t)=-17\cos\left(\frac\pi6t\right)+10$}
+b) Trace le graphique pour un an.
+\gr{xmin=-0.3,xmax=12.5,ymin=-10,ymax=30,xtick={1,...,12},ytick={-7,0,10,20,27},xlabel={$t$ (mois)},ylabel={$T$}}{0:12}{-17*cos(deg(pi/6*x))+10}
+c) Quelle est la température prévue à la mi-mai de l'année suivante ($t=16$) ?
+\rep{35pt}{$T(16)=-17\cos\left(\frac{8\pi}3\right)+10=-17\cos\left(\frac{2\pi}3\right)+10=-17\left(-\frac12\right)+10=18{,}5\,^\circ$C}
+\end{question}
+
+\begin{question}\textbf{À partir du graphique.} Le graphique montre la hauteur d'une nacelle de grande roue en fonction du temps.\par
+\begin{tikzpicture}\begin{axis}[mmeb,width=13cm,height=4.6cm,xmin=-1,xmax=82,ymin=0,ymax=30,xtick={10,20,...,80},ytick={2,8,14,20,26},xlabel={$t$ (s)},ylabel={$h$ (m)}]
+\addplot[bleu,thick,domain=0:80,samples=150]{-12*cos(deg(pi/20*x))+14};
+\addplot[bleu,only marks,mark size=1.5pt] coordinates {(0,2)(10,14)(20,26)(30,14)(40,2)};
+\node[font=\tiny,above] at (axis cs:20,26) {$(20\,;26)$};\node[font=\tiny,right] at (axis cs:0,2) {$(0\,;2)$};\node[font=\tiny,left] at (axis cs:10,14) {$(10\,;14)$};
+\end{axis}\end{tikzpicture}\par
+a) Quels sont la hauteur minimale, la hauteur maximale et le diamètre de la roue ? \quad b) Quelle est la hauteur du centre ? la période ?\par
+c) Combien de tours la roue fait-elle en 10 minutes ? \quad d) Écris une équation avec cosinus et une équation avec sinus.
+\rep{75pt}{a) min $2$ m ; max $26$ m ; diamètre $24$ m \qquad b) centre $14$ m ; période $40$ s \qquad c) $600\div40=15$ tours\par
+d) $h(t)=-12\cos\left(\frac\pi{20}t\right)+14$ \qquad $h(t)=12\sin\left[\frac\pi{20}(t-10)\right]+14$}
+\end{question}
+
+\begin{question}\textbf{L'élément chauffant.} L'équation $T=40\cos\left[\frac\pi{10}(x-10)\right]+160$ décrit comment un élément d'une fournaise chauffe et refroidit de façon cyclique, où $x$ : temps (min) et $T$ : température ($^\circ$C).\par
+a) Quelle est la période ? Que représente-t-elle ?\par
+b) À quel moment du cycle l'élément atteint-il sa température maximale ? Quelles sont les températures maximale et minimale ?\par
+c) Calcule la valeur exacte de la température après 7,5 minutes et après 42,5 minutes.
+\rep{100pt}{a) période $=2\pi\div\frac\pi{10}=20$ min : un cycle complet de chauffage et de refroidissement.\par
+b) Le déphasage du cosinus est $10$ : max après $10$ min (puis toutes les $20$ min). Max : $200\,^\circ$C ; min : $120\,^\circ$C\par
+c) $T(7{,}5)=40\cos\left(-\frac\pi4\right)+160=160+20\sqrt2\,^\circ$C \qquad $T(42{,}5)=40\cos\left(\frac{13\pi}4\right)+160=40\cos\left(\frac{5\pi}4\right)+160=160-20\sqrt2\,^\circ$C}
+d) Trace le graphique pour deux cycles.
+\gr{xmin=-0.5,xmax=41,ymin=110,ymax=210,xtick={5,10,...,40},ytick={120,140,160,180,200},xlabel={$x$ (min)},ylabel={$T$}}{0:40}{40*cos(deg(pi/10*(x-10)))+160}
+\end{question}
+
+\begin{question}\textbf{Les marées de la baie de Fundy.} À un endroit de la baie de Fundy, pendant un cycle de 12 heures, l'eau monte jusqu'à 6 m au-dessus du niveau moyen de la mer et descend jusqu'à 6 m en dessous. À marée basse, la profondeur de l'eau est de 2 m.\par
+a) Quelle est la profondeur au niveau moyen de la mer ? \quad b) à marée haute ?\par
+c) À minuit, l'eau est au niveau moyen et la marée monte. À quelles heures se produisent les marées hautes et basses pendant la journée ?\par
+d) Écris une équation avec sinus, où $y$ : profondeur (m) et $x$ : temps (h) après minuit. \quad e) Trouve la valeur exacte de la profondeur à 14 h.
+\rep{100pt}{a) $c=2+6=8$ m \qquad b) $8+6=14$ m\par
+c) Premier max après un quart de période ($3$ h). Marées hautes : 3 h et 15 h ; marées basses : 9 h et 21 h\par
+d) $k=\frac{2\pi}{12}=\frac\pi6$ : \ $y=6\sin\left(\frac\pi6x\right)+8$\par
+e) $y=6\sin\left(\frac{7\pi}3\right)+8=6\sin\left(\frac\pi3\right)+8=8+3\sqrt3$ m}
+\end{question}
+
+\begin{question}\textbf{Le bras robotique.} Sur une chaîne de montage, un bras robotique enfonce 10 clous par minute. Il monte jusqu'à 28 cm, descend à 4 cm pour frapper le clou, puis recommence. Il commence à sa hauteur maximale.\par
+a) Quelle est la période du mouvement ? \quad b) Écris une fonction cosinus qui donne la hauteur $h$ (cm) du bras $t$ secondes après le départ.\par
+c) À quelle hauteur est le bras après 10 s ? après 50 s ?
+\rep{80pt}{a) $60\div10=6$ s \qquad b) $|a|=12$, $c=16$, $k=\frac{2\pi}6=\frac\pi3$ : \ $h(t)=12\cos\left(\frac\pi3t\right)+16$\par
+c) $h(10)=12\cos\left(\frac{10\pi}3\right)+16=12\cos\left(\frac{4\pi}3\right)+16=12\left(-\frac12\right)+16=10$ cm ; \ $h(50)=12\cos\left(\frac{2\pi}3\right)+16=10$ cm}
+d) Trace le graphique pour deux cycles.
+\gr{xmin=-0.2,xmax=12.5,ymin=0,ymax=30,xtick={1.5,3,...,12},xticklabels={$1{,}5$,$3$,$4{,}5$,$6$,$7{,}5$,$9$,$10{,}5$,$12$},ytick={4,16,28},xlabel={$t$ (s)},ylabel={$h$ (cm)}}{0:12}{12*cos(deg(pi/3*x))+16}
+\end{question}
+
+\begin{question}\textbf{La roue de hamster.} Un barreau d'une roue de hamster de rayon 25 cm fait un tour complet en 3 secondes. L'axe de la roue est à 27 cm du sol.\par
+a) Trace le graphique de la hauteur du barreau pendant deux tours, en commençant quand le barreau est le plus près du sol.
+\gr{xmin=-0.1,xmax=6.3,ymin=0,ymax=56,xtick={0.75,1.5,...,6},xticklabels={$0{,}75$,$1{,}5$,$2{,}25$,$3$,$3{,}75$,$4{,}5$,$5{,}25$,$6$},ytick={2,27,52},xlabel={$t$ (s)},ylabel={$h$ (cm)}}{0:6}{-25*cos(deg(2*pi/3*x))+27}
+b) Décris les transformations qui permettent de passer de $y=\cos x$ à la fonction tracée en a).\par
+c) Écris l'équation qui modélise cette situation. \quad d) À quelle hauteur est le barreau après 3,5 s ?
+\rep{80pt}{b) Réflexion par rapport à l'axe des $x$ ; étirement vertical de facteur $25$ ; compression horizontale de facteur $\frac3{2\pi}$ ($k=\frac{2\pi}3$) ; translation de $27$ vers le haut.\par
+c) $h(t)=-25\cos\left(\frac{2\pi}3t\right)+27$\par
+d) $h(3{,}5)=-25\cos\left(\frac{7\pi}3\right)+27=-25\left(\frac12\right)+27=14{,}5$ cm}
+\end{question}
+
+\begin{question}\textbf{La pression artérielle.} La fonction $P(t)=-20\cos\left(\frac{5\pi}3t\right)+100$ modélise la pression artérielle d'une personne au repos, où $P$ : pression (mm Hg) et $t$ : temps (s).\par
+a) Quelle est la période ? Que représente-t-elle ? \quad b) Combien de fois par minute le cœur bat-il ? \quad c) Quelle est la pression après 2 s ?
+\rep{70pt}{a) $2\pi\div\frac{5\pi}3=\frac65=1{,}2$ s : le temps entre deux battements. \qquad b) $60\div1{,}2=50$ battements/min\par
+c) $P(2)=-20\cos\left(\frac{10\pi}3\right)+100=-20\cos\left(\frac{4\pi}3\right)+100=-20\left(-\frac12\right)+100=110$ mm Hg}
+d) Trace le graphique pour deux cycles.
+\gr{xmin=-0.05,xmax=2.5,ymin=70,ymax=130,xtick={0.3,0.6,...,2.4},xticklabels={$0{,}3$,$0{,}6$,$0{,}9$,$1{,}2$,$1{,}5$,$1{,}8$,$2{,}1$,$2{,}4$},ytick={80,100,120},xlabel={$t$ (s)},ylabel={$P$}}{0:2.4}{-20*cos(deg(5*pi/3*x))+100}
+\end{question}
+
+\begin{question}\textbf{Le piston.} Dans un moteur, un piston monte et descend. Sa hauteur au-dessus du fond du cylindre varie entre 5 cm et 15 cm. Le moteur tourne à 1500 tours par minute (un tour $=$ un cycle). À $t=0$, le piston est au point le plus haut.\par
+a) Définis les variables. \quad b) Trouve la fréquence (tours par seconde), puis la période en millisecondes.\par
+c) Écris l'équation qui modélise la hauteur du piston. \quad e) Quelle est la valeur exacte de la hauteur à $t=55$ ms ?
+\rep{90pt}{a) $t$ : temps (ms) ; $h$ : hauteur (cm) \qquad b) $1500\div60=25$ tours/s ; période $=\frac1{25}$ s $=40$ ms\par
+c) $|a|=5$, $c=10$, $k=\frac{2\pi}{40}=\frac\pi{20}$ : \ $h(t)=5\cos\left(\frac\pi{20}t\right)+10$\par
+e) $h(55)=5\cos\left(\frac{11\pi}4\right)+10=5\cos\left(\frac{3\pi}4\right)+10=10-\frac{5\sqrt2}2$ cm}
+d) Trace le graphique pour deux cycles.
+\gr{xmin=-1,xmax=83,ymin=0,ymax=17,xtick={10,20,...,80},ytick={5,10,15},xlabel={$t$ (ms)},ylabel={$h$ (cm)}}{0:80}{5*cos(deg(pi/20*x))+10}
+\end{question}
+
+\begin{reponses}
+\item a) $h=15\sin\left(\frac\pi{30}t\right)+18$ c) $25{,}5$ m d) $15$ s
+\item a) $h=30\cos(4\pi t)+35$ b) $50$ cm c) $0{,}25$ s ; $5$ cm d) $120$
+\item a) $T=-17\cos\left(\frac\pi6t\right)+10$ c) $18{,}5\,^\circ$C
+\item a) $2$ ; $26$ ; $24$ m b) $14$ m ; $40$ s c) $15$ d) voir le corrigé
+\item a) $20$ min b) $10$ min ; $200$ ; $120\,^\circ$C c) $160\pm20\sqrt2$
+\item a) $8$ m b) $14$ m c) 3 h, 15 h ; 9 h, 21 h d) $y=6\sin\left(\frac\pi6x\right)+8$ e) $8+3\sqrt3$ m
+\item a) $6$ s b) $h=12\cos\left(\frac\pi3t\right)+16$ c) $10$ cm ; $10$ cm
+\item c) $h=-25\cos\left(\frac{2\pi}3t\right)+27$ d) $14{,}5$ cm
+\item a) $1{,}2$ s b) $50$ c) $110$ mm Hg
+\item b) $25$ tours/s ; $40$ ms c) $h=5\cos\left(\frac\pi{20}t\right)+10$ e) $10-\frac{5\sqrt2}2$ cm
+\end{reponses}
+\end{document}

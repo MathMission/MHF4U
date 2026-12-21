@@ -1,0 +1,79 @@
+\documentclass{mmebernatchez}
+\lecon{4.5}\titrelecon{Problèmes d'application des fonctions sinusoïdales}\typedoc{Notes de cours}
+\begin{document}
+
+Les fonctions sinusoïdales modélisent des \textbf{phénomènes périodiques} (qui se répètent). Pour créer un modèle, on repère : la \textbf{période}, la valeur \textbf{maximale}, la valeur \textbf{minimale}, l'\textbf{axe d'équilibre} et l'\textbf{amplitude}. On regarde aussi \textbf{où commence} le phénomène à $t=0$ pour choisir entre sinus et cosinus.
+
+\begin{aretenir}[Choisir la fonction de départ]
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}ll@{}}
+À $t=0$, au \textbf{maximum} : $y=a\cos(kt)+c$ & À $t=0$, au \textbf{minimum} : $y=-a\cos(kt)+c$\\
+À $t=0$, au milieu, \textbf{en montant} : $y=a\sin(kt)+c$ & À $t=0$, au milieu, \textbf{en descendant} : $y=-a\sin(kt)+c$
+\end{tabular}\par
+avec $a>0$, \ $k=\dfrac{2\pi}{\text{période}}$, \ $c=\dfrac{\max+\min}2$.
+\end{aretenir}
+
+\partie{A}{La pression artérielle}
+
+\begin{aretenir}[Le savais-tu ?]
+À chaque battement, le cœur pousse le sang dans les artères. La \textbf{pression artérielle} monte et descend à chaque battement : c'est un phénomène périodique ! Une tension de \textbf{120/80} signifie $120$ mm Hg (pression \textbf{systolique}, le max, quand le cœur se contracte) et $80$ mm Hg (pression \textbf{diastolique}, le min, quand le cœur se relâche). Les mm Hg (millimètres de mercure) viennent des anciens appareils à colonne de mercure.
+\end{aretenir}
+
+\begin{exemple}[La pression artérielle]
+Une personne au repos a une tension de 120/80 et son cœur bat 75 fois par minute. Au temps $t=0$, la pression est à sa valeur minimale.\par
+a) Définis les variables. \quad b) Trouve le max, le min, l'axe d'équilibre et l'amplitude.
+\rep{40pt}{a) $t$ : temps (s) ; $P$ : pression (mm Hg) \qquad b) max $120$ ; min $80$ ; axe $P=100$ ; amplitude $20$}
+c) Trouve la période. Que représente-t-elle ?
+\rep{40pt}{$75$ battements en $60$ s : période $=\frac{60}{75}=0{,}8$ s, le temps d'un battement de cœur. \ $k=\frac{2\pi}{0{,}8}=\frac{5\pi}2$}
+d) Écris l'équation qui modélise la pression artérielle.
+\rep{30pt}{Départ au minimum : \ $P(t)=-20\cos\left(\frac{5\pi}2t\right)+100$}
+e) Trace le graphique pour deux battements.\par
+\grillegraphe{width=13cm,height=5.4cm,xmin=-0.05,xmax=1.7,ymin=70,ymax=130,xtick={0.2,0.4,...,1.6},xticklabels={$0{,}2$,$0{,}4$,$0{,}6$,$0{,}8$,$1$,$1{,}2$,$1{,}4$,$1{,}6$},ytick={80,90,...,120},xlabel={$t$ (s)},ylabel={$P$ (mm Hg)}}{\addplot[reponse,thick,domain=0:1.6,samples=150]{-20*cos(deg(5*pi/2*x))+100};}
+f) Quelle est la valeur exacte de la pression à $t=0{,}9$ s ?
+\rep{40pt}{$P(0{,}9)=-20\cos\left(\frac{9\pi}4\right)+100=-20\cos\left(\frac\pi4\right)+100=-20\left(\frac{\sqrt2}2\right)+100=100-10\sqrt2$ mm Hg}
+\end{exemple}
+
+\partie{B}{L'électricité dans une maison canadienne}
+
+\begin{aretenir}[Le savais-tu ? Le courant alternatif]
+Dans une prise électrique, la \textbf{tension} (en volts, V) oscille entre une valeur positive et une valeur négative, \textbf{60 fois par seconde} au Canada (fréquence de 60 Hz). On dit qu'une prise est de « 120 V », mais c'est une valeur moyenne efficace : la tension \textbf{maximale} est d'environ \textbf{170 V}.\par
+Une maison reçoit en fait \textbf{deux} tensions de 120 V, décalées d'une \textbf{demi-période}. Trois fils arrivent dans la maison : le fil A ($V_1$), le fil B ($V_2$) et le fil \textbf{neutre} ($V_3$, toujours à 0 V). Une prise ordinaire reçoit $V_1-V_3=V_1$ ; la cuisinière et la sécheuse reçoivent $V_1-V_2$ (« 240 V »).
+\end{aretenir}
+
+\begin{exemple}[Les deux tensions]
+La tension $V_1$ du fil A a une amplitude de $170$ V et une fréquence de $60$ Hz. À $t=0$, elle est à $0$ V et augmente. La deuxième tension, $V_2$, est identique, mais décalée d'une demi-période vers la droite.\par
+a) Définis les variables. \quad b) Trouve la période et la valeur de $k$.
+\rep{40pt}{a) $t$ : temps (s) ; $V$ : tension (V) \qquad b) période $=\frac1{60}$ s ; \ $k=\dfrac{2\pi}{1/60}=120\pi$}
+c) Écris l'équation de $V_1$. \quad d) Quel est le déphasage de $V_2$ en secondes ? Écris l'équation de $V_2$.
+\rep{45pt}{c) $V_1=170\sin(120\pi t)$ \qquad d) demi-période : $\frac1{120}$ s ; \ $V_2=170\sin\left[120\pi\left(t-\frac1{120}\right)\right]$}
+e) Trace $V_1$, $V_2$ et $V_3=0$ sur le même graphique pour deux cycles.\par
+\grillegraphe{width=13cm,height=5.6cm,xmin=-0.001,xmax=0.035,ymin=-200,ymax=200,xtick={0.0083333,0.016667,0.025,0.033333},xticklabels={$\frac1{120}$,$\frac1{60}$,$\frac1{40}$,$\frac1{30}$},ytick={-170,-85,85,170},scaled x ticks=false,xlabel={$t$ (s)},ylabel={$V$}}{\addplot[reponse,thick,domain=0:0.033333,samples=150]{170*sin(deg(120*pi*x))} node[pos=0.12,above,font=\tiny]{$V_1$};\addplot[bleu,thick,domain=0:0.033333,samples=150]{170*sin(deg(120*pi*(x-1/120)))} node[pos=0.12,below,font=\tiny]{$V_2$};\addplot[sarcelle,thick,domain=0:0.033333]{0};}
+f) Que remarques-tu ? Comment peut-on écrire $V_2$ à l'aide de $V_1$ ?
+\rep{30pt}{$V_2$ est le reflet de $V_1$ par rapport à l'axe des $t$ : \ $V_2=-V_1$}
+g) Trouve la valeur exacte de $V_1$ et de $V_2$ à $t=\frac{13}{720}$ s.
+\rep{40pt}{$V_1=170\sin\left(\frac{13\pi}6\right)=170\sin\left(\frac\pi6\right)=85$ V \qquad $V_2=-V_1=-85$ V}
+h) La cuisinière utilise la différence $V_1-V_2$. Écris cette fonction. Quelle est sa tension maximale ?
+\rep{35pt}{$V_1-V_2=V_1-(-V_1)=2V_1=340\sin(120\pi t)$ : tension maximale $340$ V}
+\end{exemple}
+
+\begin{aretenir}[Défi à la maison : trouve le 120 V, le 240 V et les 60 Hz !]
+Cherche la petite \textbf{étiquette} sur tes appareils (bouilloire, grille-pain, chargeur, cuisinière, sécheuse). Elle indique la tension (V) et la fréquence (Hz). Note trois appareils et ce que tu y lis.\par
+\textbf{Sécurité :} ne débranche rien, ne déplace pas d'appareil et ne touche à aucun fil. N'ouvre ni le panneau électrique ni la boîte verte au sol. Demande à un adulte de t'aider.
+\end{aretenir}
+
+\partie{C}{La grande roue}
+
+\begin{exemple}[La grande roue]
+Une grande roue a un diamètre de 40 m. Son centre est à 22 m du sol. La roue fait un tour complet en 80 s. Une passagère monte dans une nacelle au \textbf{point le plus bas} au temps $t=0$.\par
+a) Définis les variables. \quad b) Trouve le max, le min, l'axe d'équilibre et la période.
+\rep{40pt}{a) $t$ : temps (s) ; $h$ : hauteur (m) \qquad b) max $42$ ; min $2$ ; axe $h=22$ ; période $80$ s ; $k=\frac{2\pi}{80}=\frac\pi{40}$}
+c) Trace le graphique de la hauteur pour deux tours.\par
+\grillegraphe{width=13cm,height=5.4cm,xmin=-2,xmax=168,ymin=0,ymax=46,xtick={20,40,...,160},ytick={2,12,22,32,42},xlabel={$t$ (s)},ylabel={$h$ (m)}}{\addplot[reponse,thick,domain=0:160,samples=150]{-20*cos(deg(pi/40*x))+22};}
+d) Écris l'équation qui modélise la hauteur de la passagère.
+\rep{30pt}{$h(t)=-20\cos\left(\frac\pi{40}t\right)+22$}
+e) À quelle hauteur est la passagère après 110 secondes ? (valeur exacte) \quad f) Combien de tours la roue fait-elle en 10 minutes ?
+\rep{45pt}{e) $h(110)=-20\cos\left(\frac{11\pi}4\right)+22=-20\cos\left(\frac{3\pi}4\right)+22=-20\left(-\frac{\sqrt2}2\right)+22=22+10\sqrt2$ m\par
+f) $600\div80=7{,}5$ tours}
+\end{exemple}
+
+\end{document}

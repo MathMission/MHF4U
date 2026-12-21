@@ -1,0 +1,7 @@
+% \bras{angle en degrés}{étiquette beta} : axes + CAST ; bras terminal seulement dans la version enseignante
+\newcommand{\bras}[2]{\begin{tikzpicture}[scale=0.85,baseline=(current bounding box.center)]
+\draw[-{Stealth[length=4pt]}] (-1.3,0)--(1.3,0);\draw[-{Stealth[length=4pt]}] (0,-1.3)--(0,1.3);
+\node[bleu,font=\scriptsize] at (-0.6,0.6) {S};\node[bleu,font=\scriptsize] at (0.6,0.6) {A};\node[bleu,font=\scriptsize] at (-0.6,-0.6) {T};\node[bleu,font=\scriptsize] at (0.6,-0.6) {C};
+\ifenseignant\draw[reponse,thick,-{Stealth[length=4pt]}] (0,0)--(#1:1.1);\draw[reponse,dashed] (#1:1.1)--({1.1*cos(#1)},0);\draw[reponse] (0.25,0) arc (0:#1:0.25);\node[reponse,font=\tiny,fill=white,inner sep=1pt] at ({1.1*cos(#1)},{0.55*sin(#1)+(sin(#1)>0?0.0:0)}) {#2};\fi
+\end{tikzpicture}}
+\newcommand{\rp}[1]{\rouge{\parbox[c]{\linewidth}{\raggedright\small #1}}}

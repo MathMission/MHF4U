@@ -1,0 +1,90 @@
+\documentclass{mmebernatchez}
+\lecon{4.4}\titrelecon{Transformations des fonctions sinusoïdales}\typedoc{Notes de cours}
+\input{trig}
+\begin{document}
+
+\partie{A}{Terminologie}
+
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}
+\begin{tikzpicture}\begin{axis}[mmeb,width=8.4cm,height=5.4cm,xmin=0,xmax=8.6,ymin=0,ymax=8.6,xtick={1,...,8},ytick={1,...,8},xlabel={Temps (s)},ylabel={Hauteur (m)}]
+\addplot[bleu,thick,domain=0:8.4,samples=120]{3*sin(deg(pi/2*(x-0)))+4};
+\draw[sarcelle,dashed] (axis cs:0,4)--(axis cs:8.6,4) node[pos=0.35,above,font=\tiny]{position d'équilibre : $y=4$};
+\draw[reponse,<->] (axis cs:1,7.6)--(axis cs:5,7.6) node[midway,above,font=\tiny]{période $=4$ s};
+\draw[violet,<->] (axis cs:7,4)--(axis cs:7,1) node[midway,right,font=\tiny]{amplitude $=3$};
+\node[font=\tiny,above] at (axis cs:1,7) {max};\node[font=\tiny,below] at (axis cs:3,1) {min};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\small
+\textbf{Amplitude} : distance verticale entre la position d'équilibre et le max (ou le min).\par\vspace{3pt}
+\textbf{Période} : temps pour faire un cycle complet.\par\vspace{3pt}
+\textbf{Fréquence} : nombre de cycles par unité de temps ; \ fréquence $=\dfrac1{\text{période}}$.\par\vspace{3pt}
+\textbf{Déphasage} : translation horizontale (vers la droite ou vers la gauche).\par\vspace{3pt}
+Unités : secondes, minutes\ldots ; cycles/s (Hz)\ldots\par
+Ici : période $=4$ s, donc fréquence $=\frac14$ cycle/s $=0{,}25$ Hz.
+\end{minipage}
+
+\begin{aretenir}[Tout ce dont tu as besoin pour tracer une esquisse]
+\[y=a\sin[k(x-d)]+c\qquad\text{ou}\qquad y=a\cos[k(x-d)]+c\]
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{@{}ll@{}}
+Amplitude : $|a|=$ \blanc{2.4cm}{$\dfrac{\max-\min}2$} & Période : \blanc{1.4cm}{$\dfrac{2\pi}{|k|}$} \quad (divise la période en 4 parties égales)\\
+Axe d'équilibre : \blanc{1.2cm}{$y=c$} & Fréquence : \blanc{2.2cm}{$\dfrac1{\text{période}}=\dfrac{|k|}{2\pi}$}\\
+Max : \blanc{1.4cm}{$c+|a|$} \qquad Min : \blanc{1.4cm}{$c-|a|$} & Déphasage : \blanc{0.8cm}{$d$}
+\end{tabular}\par
+\textbf{Astuce déphasage :} trace d'abord la fonction \emph{sans} déphasage, puis déplace tous les points de $d$ unités vers la droite ($d>0$) ou vers la gauche ($d<0$).\par
+Si $a<0$ : réflexion (le sinus commence en descendant, le cosinus commence à un min).
+\end{aretenir}
+
+\clearpage
+\partie{B}{De l'équation au graphique}
+
+Trace deux cycles de chaque fonction. Indique l'échelle sur chaque axe.
+
+\begin{exemple}[$y=3\sin(2x)+1$]
+Période : \blanc{1cm}{$\pi$} \quad Axe d'équilibre : \blanc{1.2cm}{$y=1$} \quad Max : \blanc{0.8cm}{$4$} \quad Min : \blanc{0.8cm}{$-2$}\par\vspace{3pt}
+\grillegraphe{trigq,width=14cm,height=5.6cm,xmin=-0.2,xmax=6.6,ymin=-3,ymax=5,ytick={-2,...,4}}{\addplot[reponse,thick,domain=0:6.2832,samples=150]{3*sin(2*x)+1};\addplot[reponse,only marks,mark size=1.6pt] coordinates {(0,1)(0.7854,4)(1.5708,1)(2.3562,-2)(3.1416,1)(3.927,4)(4.7124,1)(5.4978,-2)(6.2832,1)};}
+\end{exemple}
+
+\begin{exemple}[$y=-2\cos\left(\frac\pi2x\right)-1$]
+Période : \blanc{1cm}{$4$} \quad Axe d'équilibre : \blanc{1.2cm}{$y=-1$} \quad Max : \blanc{0.8cm}{$1$} \quad Min : \blanc{0.8cm}{$-3$}\par\vspace{3pt}
+\grillegraphe{width=14cm,height=5.4cm,xmin=-0.3,xmax=8.5,ymin=-4,ymax=2,xtick={1,...,8},ytick={-3,...,1}}{\addplot[reponse,thick,domain=0:8,samples=150]{-2*cos(deg(pi/2*x))-1};\addplot[reponse,only marks,mark size=1.6pt] coordinates {(0,-3)(1,-1)(2,1)(3,-1)(4,-3)(5,-1)(6,1)(7,-1)(8,-3)};}
+\end{exemple}
+
+\begin{exemple}[{$y=4\sin\left[\frac\pi3(x-1)\right]-2$}]
+Période : \blanc{1cm}{$6$} \quad Axe d'équilibre : \blanc{1.2cm}{$y=-2$} \quad Max : \blanc{0.8cm}{$2$} \quad Min : \blanc{0.8cm}{$-6$} \quad Déphasage : \blanc{2.6cm}{1 vers la droite}\par\vspace{3pt}
+\grillegraphe{width=14cm,height=6cm,xmin=-0.3,xmax=13.5,ymin=-7,ymax=3,xtick={1,2.5,4,5.5,7,8.5,10,11.5,13},xticklabels={$1$,$2{,}5$,$4$,$5{,}5$,$7$,$8{,}5$,$10$,$11{,}5$,$13$},ytick={-6,-4,-2,2}}{\addplot[reponse,thick,domain=1:13,samples=150]{4*sin(deg(pi/3*(x-1)))-2};\addplot[reponse,only marks,mark size=1.6pt] coordinates {(1,-2)(2.5,2)(4,-2)(5.5,-6)(7,-2)(8.5,2)(10,-2)(11.5,-6)(13,-2)};}
+\end{exemple}
+
+\partie{C}{Du graphique à l'équation}
+
+Écris deux équations possibles pour chaque graphique : une avec \textbf{sinus} et une avec \textbf{cosinus}.
+
+\begin{exemple}[]
+\begin{tikzpicture}\begin{axis}[mmeb,trigq,width=14cm,height=5.4cm,xmin=-0.9,xmax=7.2,ymin=-4,ymax=4,ytick={-3,...,3},xtick={-0.7854,0.7854,1.5708,2.3562,3.1416,3.927,4.7124,5.4978,6.2832,7.0686},xticklabels={$-\frac\pi4$,$\frac\pi4$,$\frac\pi2$,$\frac{3\pi}4$,$\pi$,$\frac{5\pi}4$,$\frac{3\pi}2$,$\frac{7\pi}4$,$2\pi$,$\frac{9\pi}4$}]
+\addplot[bleu,thick,domain=-0.9:7.2,samples=150]{3*sin(2*x)};
+\addplot[reponse,only marks,mark size=1.6pt] coordinates {(0,0)(0.7854,3)(1.5708,0)(2.3562,-3)(3.1416,0)};
+\node[reponse,font=\tiny,above] at (axis cs:0.7854,3) {$\left(\frac\pi4,3\right)$};\node[reponse,font=\tiny,below] at (axis cs:2.3562,-3) {$\left(\frac{3\pi}4,-3\right)$};
+\end{axis}\end{tikzpicture}\par
+Sinus : \blanc{4cm}{$y=3\sin(2x)$} \qquad Cosinus : \blanc{5cm}{$y=3\cos\left[2\left(x-\frac\pi4\right)\right]$}
+\end{exemple}
+
+\begin{exemple}[]
+\begin{tikzpicture}\begin{axis}[mmeb,width=14cm,height=5cm,xmin=-1.2,xmax=9.3,ymin=-3,ymax=3,xtick={-1,...,9},ytick={-2,-1,1,2}]
+\addplot[bleu,thick,domain=-1:9,samples=150]{-2*sin(deg(pi/2*x))};
+\addplot[reponse,only marks,mark size=1.6pt] coordinates {(0,0)(1,-2)(2,0)(3,2)(4,0)};
+\node[reponse,font=\tiny,below] at (axis cs:1,-2) {$(1,-2)$};\node[reponse,font=\tiny,above] at (axis cs:3,2) {$(3,2)$};
+\end{axis}\end{tikzpicture}\par
+Sinus : \blanc{4cm}{$y=-2\sin\left(\frac\pi2x\right)$} \qquad Cosinus : \blanc{5cm}{$y=-2\cos\left[\frac\pi2(x-1)\right]$}
+\end{exemple}
+
+\begin{exemple}[]
+\begin{tikzpicture}\begin{axis}[mmeb,trig format plots=rad,width=14cm,height=5.2cm,xmin=-0.1,xmax=4.3,ymin=-2,ymax=4,ytick={-1,1,2,3},xtick={0.5236,1.309,2.0944,2.8798,3.6652},xticklabels={$\frac\pi6$,$\frac{5\pi}{12}$,$\frac{2\pi}3$,$\frac{11\pi}{12}$,$\frac{7\pi}6$}]
+\addplot[bleu,thick,domain=-0.1:4.3,samples=150]{2*sin(2*(x-pi/6))+1};
+\addplot[reponse,only marks,mark size=1.6pt] coordinates {(0.5236,1)(1.309,3)(2.0944,1)(2.8798,-1)(3.6652,1)};
+\node[reponse,font=\tiny,above] at (axis cs:1.309,3) {$\left(\frac{5\pi}{12},3\right)$};\node[reponse,font=\tiny,below] at (axis cs:2.8798,-1) {$\left(\frac{11\pi}{12},-1\right)$};\node[reponse,font=\tiny,above left] at (axis cs:0.5236,1) {$\left(\frac\pi6,1\right)$};
+\end{axis}\end{tikzpicture}\par
+Sinus : \blanc{4.6cm}{$y=2\sin\left[2\left(x-\frac\pi6\right)\right]+1$} \qquad Cosinus : \blanc{4.8cm}{$y=2\cos\left[2\left(x-\frac{5\pi}{12}\right)\right]+1$}\par\vspace{3pt}
+{\small D'autres équations sont possibles.}
+\end{exemple}
+
+\end{document}

@@ -1,0 +1,66 @@
+\documentclass{mmebernatchez}
+\lecon{4.2}\titrelecon{Rapports trigonométriques et angles particuliers}\typedoc{Devoir}\credit{Kyle Jensen (jensenmath.ca)}
+\input{cast}
+\begin{document}
+
+\begin{question}Dessine les deux triangles spéciaux en utilisant les mesures en radians.
+\rep{70pt}{Triangle $\frac\pi4$, $\frac\pi4$, $\frac\pi2$ : côtés $1$, $1$, $\sqrt2$. \qquad Triangle $\frac\pi6$, $\frac\pi3$, $\frac\pi2$ : côtés $1$ (opposé à $\frac\pi6$), $\sqrt3$, $2$.}
+\end{question}
+
+\begin{question}Utilise une calculatrice (en mode radians) pour évaluer chaque rapport, à quatre décimales près.\par
+a) $\cos3{,}43$ \quad b) $\sin2{,}92$ \quad c) $\tan5{,}61$ \quad d) $\csc1{,}27$ \quad e) $\cot4{,}53$ \quad f) $\sec0{,}98$ \quad g) $\cot\frac{3\pi}7$ \quad h) $\sec\frac{16\pi}3$ \quad i) $\csc\frac{5\pi}{11}$
+\rep{45pt}{a) $-0{,}9587$ \quad b) $0{,}2198$ \quad c) $-0{,}7975$ \quad d) $1{,}0470$ \quad e) $0{,}1844$ \quad f) $1{,}7953$ \quad g) $0{,}2282$ \quad h) $-2{,}0000$ \quad i) $1{,}0103$}
+\end{question}
+
+\begin{question}Utilise le cercle trigonométrique et la règle CAST pour trouver la valeur exacte de chaque rapport.\par\vspace{3pt}
+\begin{tabular}{@{}m{0.19\linewidth}m{0.27\linewidth}m{0.19\linewidth}m{0.27\linewidth}@{}}
+a) $\sin\frac{2\pi}3$\par\bras{120}{$\frac\pi3$} & \rp{$\beta=\frac\pi3$, Q2 : $\frac{\sqrt3}2$} & b) $\tan\frac\pi6$\par\bras{30}{$\frac\pi6$} & \rp{ Q1 : $\frac1{\sqrt3}$}\\[4pt]
+c) $\cos\frac{5\pi}4$\par\bras{225}{$\frac\pi4$} & \rp{$\beta=\frac\pi4$, Q3 : $-\frac1{\sqrt2}$} & d) $\tan\frac{7\pi}4$\par\bras{315}{$\frac\pi4$} & \rp{$\beta=\frac\pi4$, Q4 : $-1$}
+\end{tabular}
+\end{question}
+
+\begin{question}Utilise le cercle trigonométrique et la règle CAST pour déterminer les valeurs exactes des trois rapports primaires.\par\vspace{3pt}
+\begin{tabular}{@{}m{0.19\linewidth}m{0.27\linewidth}m{0.19\linewidth}m{0.27\linewidth}@{}}
+a) $\frac{2\pi}3$\par\bras{120}{$\frac\pi3$} & \rp{$\sin=\frac{\sqrt3}2$ ; $\cos=-\frac12$ ; $\tan=-\sqrt3$} & b) $\frac{5\pi}6$\par\bras{150}{$\frac\pi6$} & \rp{$\sin=\frac12$ ; $\cos=-\frac{\sqrt3}2$ ; $\tan=-\frac1{\sqrt3}$}\\[4pt]
+c) $\frac{3\pi}2$\par\bras{270}{} & \rp{ point $(0,-1)$ : $\sin=-1$ ; $\cos=0$ ; $\tan$ non définie} & d) $\frac{7\pi}4$\par\bras{315}{$\frac\pi4$} & \rp{$\sin=-\frac1{\sqrt2}$ ; $\cos=\frac1{\sqrt2}$ ; $\tan=-1$}
+\end{tabular}
+\end{question}
+
+\begin{question}Utilise les triangles spéciaux pour déterminer les valeurs exactes des six rapports trigonométriques pour $\frac{11\pi}6$.
+\rep{55pt}{$\beta=\frac\pi6$, Q4 : \ $\sin=-\frac12$ ; $\cos=\frac{\sqrt3}2$ ; $\tan=-\frac1{\sqrt3}$ ; $\csc=-2$ ; $\sec=\frac2{\sqrt3}$ ; $\cot=-\sqrt3$}
+\end{question}
+
+\begin{question}
+\begin{minipage}[t]{0.6\linewidth}\vspace{0pt}
+Lynda fait voler son cerf-volant au bout d'une corde de 40 m. La corde forme d'abord un angle de $\frac\pi4$ avec le sol, puis le cerf-volant s'élève jusqu'à ce que la corde forme un angle de $\frac\pi3$ avec le sol.\par\vspace{3pt}
+a) Détermine une expression exacte pour la distance horizontale parcourue par le cerf-volant entre les deux positions.\par
+b) Détermine une expression exacte pour la distance verticale parcourue.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.07]
+\draw (0,0)--(32,0);
+\draw[thick] (0,0)--(28.3,28.3) node[right,font=\scriptsize]{$a$};
+\draw[thick] (0,0)--(20,34.6) node[above,font=\scriptsize]{$b$};
+\draw[dashed] (28.3,28.3)--(28.3,0);\draw[dashed] (20,34.6)--(20,0);
+\node[font=\tiny] at (9,3) {$\frac\pi4$};\node[font=\tiny] at (4,9) {$\frac\pi3$};
+\end{tikzpicture}
+\end{minipage}
+\rep{80pt}{a) $40\cos\frac\pi4-40\cos\frac\pi3=40\left(\frac{\sqrt2}2\right)-40\left(\frac12\right)=20\sqrt2-20=20\left(\sqrt2-1\right)$ m\par\vspace{4pt}
+b) $40\sin\frac\pi3-40\sin\frac\pi4=20\sqrt3-20\sqrt2=20\left(\sqrt3-\sqrt2\right)$ m}
+\end{question}
+
+\begin{question}Détermine la valeur exacte de chaque expression.\par
+a) $\dfrac{\sin\frac\pi3\tan\frac\pi6}{\cos\frac\pi4}$ \qquad b) $\cot\frac{5\pi}4+\tan\frac{11\pi}6\tan\frac{5\pi}3$
+\rep{70pt}{a) $\dfrac{\frac{\sqrt3}2\cdot\frac1{\sqrt3}}{\frac1{\sqrt2}}=\dfrac{\frac12}{\frac1{\sqrt2}}=\dfrac{\sqrt2}2$ \qquad b) $1+\left(-\frac1{\sqrt3}\right)\left(-\sqrt3\right)=1+1=2$}
+\end{question}
+
+\begin{reponses}
+\item Voir les triangles spéciaux.
+\item a) $-0{,}9587$ b) $0{,}2198$ c) $-0{,}7975$ d) $1{,}0470$ e) $0{,}1844$ f) $1{,}7953$ g) $0{,}2282$ h) $-2{,}0000$ i) $1{,}0103$
+\item a) $\frac{\sqrt3}2$ b) $\frac1{\sqrt3}$ c) $-\frac1{\sqrt2}$ d) $-1$
+\item a) $\frac{\sqrt3}2$ ; $-\frac12$ ; $-\sqrt3$ \ b) $\frac12$ ; $-\frac{\sqrt3}2$ ; $-\frac1{\sqrt3}$ \ c) $-1$ ; $0$ ; non définie \ d) $-\frac1{\sqrt2}$ ; $\frac1{\sqrt2}$ ; $-1$
+\item $-\frac12$ ; $\frac{\sqrt3}2$ ; $-\frac1{\sqrt3}$ ; $-2$ ; $\frac2{\sqrt3}$ ; $-\sqrt3$
+\item a) $20(\sqrt2-1)$ m b) $20(\sqrt3-\sqrt2)$ m
+\item a) $\frac{\sqrt2}2$ b) $2$
+\end{reponses}
+\end{document}

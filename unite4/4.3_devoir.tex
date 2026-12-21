@@ -1,0 +1,39 @@
+\documentclass{mmebernatchez}
+\lecon{4.3}\titrelecon{Les graphiques des fonctions trigonométriques}\typedoc{Devoir}\credit{Kyle Jensen (jensenmath.ca)}
+\input{trig}
+\newcommand{\grand}[1]{\grillegraphe{trigx,width=15cm,height=6.4cm,xmin=-6.6,xmax=6.6,ymin=-4,ymax=4,ytick={-3,-2,-1,1,2,3}}{#1}}
+\begin{document}
+
+\begin{question}Trace $y=\sin x$ et $y=\csc x$ pour $-2\pi\le x\le2\pi$. Indique le domaine et l'image de chaque fonction.
+\grand{\addplot[encre!50,domain=-6.2832:6.2832,samples=150]{sin(x)};\addplot[reponse,thick,domain=-6.0232:-3.4032,samples=60]{1/sin(x)};\addplot[reponse,thick,domain=-2.8816:-0.2616,samples=60]{1/sin(x)};\addplot[reponse,thick,domain=0.2600:2.8800,samples=60]{1/sin(x)};\addplot[reponse,thick,domain=3.4016:6.0216,samples=60]{1/sin(x)};\draw[reponse,dashed] (axis cs:-6.2832,-4)--(axis cs:-6.2832,4);\draw[reponse,dashed] (axis cs:-3.1416,-4)--(axis cs:-3.1416,4);\draw[reponse,dashed] (axis cs:0,-4)--(axis cs:0,4);\draw[reponse,dashed] (axis cs:3.1416,-4)--(axis cs:3.1416,4);\draw[reponse,dashed] (axis cs:6.2832,-4)--(axis cs:6.2832,4);}
+\rep{35pt}{$\sin x$ : D $\{x\in\mathbb R\}$, Im $\{y\in\mathbb R\mid-1\le y\le1\}$ \quad $\csc x$ : D $\{x\in\mathbb R\mid x\neq n\pi\}$, Im $\{y\in\mathbb R\mid y\le-1$ ou $y\ge1\}$}
+\end{question}
+
+\begin{question}Trace $y=\cos x$ et $y=\sec x$ pour $-2\pi\le x\le2\pi$. Indique le domaine et l'image de chaque fonction.
+\grand{\addplot[encre!50,domain=-6.2832:6.2832,samples=150]{cos(x)};\addplot[reponse,thick,domain=-6.2832:-4.97,samples=40]{1/cos(x)};\addplot[reponse,thick,domain=-4.4524:-1.8324,samples=60]{1/cos(x)};\addplot[reponse,thick,domain=-1.3108:1.3092,samples=60]{1/cos(x)};\addplot[reponse,thick,domain=1.8308:4.4508,samples=60]{1/cos(x)};\addplot[reponse,thick,domain=4.97:6.2832,samples=40]{1/cos(x)};\draw[reponse,dashed] (axis cs:-4.7124,-4)--(axis cs:-4.7124,4);\draw[reponse,dashed] (axis cs:-1.5708,-4)--(axis cs:-1.5708,4);\draw[reponse,dashed] (axis cs:1.5708,-4)--(axis cs:1.5708,4);\draw[reponse,dashed] (axis cs:4.7124,-4)--(axis cs:4.7124,4);}
+\rep{35pt}{$\cos x$ : D $\{x\in\mathbb R\}$, Im $\{y\in\mathbb R\mid-1\le y\le1\}$ \quad $\sec x$ : D $\{x\in\mathbb R\mid x\neq\frac\pi2+n\pi\}$, Im $\{y\in\mathbb R\mid y\le-1$ ou $y\ge1\}$}
+\end{question}
+
+\begin{question}Trace $y=\tan x$ et $y=\cot x$ pour $-2\pi\le x\le2\pi$. Indique le domaine et l'image de chaque fonction.
+\grand{\addplot[encre!50,domain=-6.0332:-3.3932,samples=60]{tan(x)};\addplot[encre!50,domain=-2.8916:-0.2516,samples=60]{tan(x)};\addplot[encre!50,domain=0.2500:2.8900,samples=60]{tan(x)};\addplot[encre!50,domain=3.3916:6.0316,samples=60]{tan(x)};\addplot[encre!50,domain=-6.2832:-4.96,samples=30]{tan(x)};\addplot[encre!50,domain=4.96:6.2832,samples=30]{tan(x)};\addplot[reponse,thick,domain=-6.0332:-3.3932,samples=60]{1/tan(x)};\addplot[reponse,thick,domain=-2.8916:-0.2516,samples=60]{1/tan(x)};\addplot[reponse,thick,domain=0.2500:2.8900,samples=60]{1/tan(x)};\addplot[reponse,thick,domain=3.3916:6.0316,samples=60]{1/tan(x)};\draw[reponse,dashed] (axis cs:-6.2832,-4)--(axis cs:-6.2832,4);\draw[reponse,dashed] (axis cs:-3.1416,-4)--(axis cs:-3.1416,4);\draw[reponse,dashed] (axis cs:0,-4)--(axis cs:0,4);\draw[reponse,dashed] (axis cs:3.1416,-4)--(axis cs:3.1416,4);\draw[reponse,dashed] (axis cs:6.2832,-4)--(axis cs:6.2832,4);}
+\rep{35pt}{$\tan x$ : D $\{x\in\mathbb R\mid x\neq\frac\pi2+n\pi\}$, Im $\{y\in\mathbb R\}$ \quad $\cot x$ : D $\{x\in\mathbb R\mid x\neq n\pi\}$, Im $\{y\in\mathbb R\}$}
+\end{question}
+
+\begin{question}Réponds sans tracer de graphique.\par
+a) Quelles sont les équations des asymptotes de $y=\sec x$ pour $0\le x\le2\pi$ ?\par
+b) Explique pourquoi l'image de $y=\csc x$ est $\{y\in\mathbb R\mid y\le-1$ ou $y\ge1\}$.\par
+c) Quelle est la période de $y=\tan x$ ? de $y=\csc x$ ?\par
+d) Pour quelles valeurs de $x$, $0\le x\le2\pi$, la fonction $y=\cot x$ vaut-elle $0$ ? Que se passe-t-il pour $y=\tan x$ à ces valeurs ?
+\rep{100pt}{a) $x=\frac\pi2$ et $x=\frac{3\pi}2$\par
+b) $\csc x=\frac1{\sin x}$ et $-1\le\sin x\le1$ : la réciproque d'un nombre non nul entre $-1$ et $1$ est $\le-1$ ou $\ge1$.\par
+c) $\tan x$ : $\pi$ ; $\csc x$ : $2\pi$\par
+d) $x=\frac\pi2$ et $x=\frac{3\pi}2$ ; $y=\tan x$ a des asymptotes verticales à ces valeurs.}
+\end{question}
+
+\begin{reponses}
+\item $\csc x$ : asymptotes $x=n\pi$
+\item $\sec x$ : asymptotes $x=\frac\pi2+n\pi$
+\item $\tan x$ et $\cot x$ ont une période de $\pi$
+\item a) $x=\frac\pi2,\ \frac{3\pi}2$ b) voir le corrigé c) $\pi$ ; $2\pi$ d) $\frac\pi2,\ \frac{3\pi}2$
+\end{reponses}
+\end{document}
