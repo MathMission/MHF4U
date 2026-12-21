@@ -1,0 +1,136 @@
+\documentclass{mmebernatchez}
+\lecon{1.2}\titrelecon{Caractéristiques des fonctions polynomiales}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+% \g{xmin}{xmax}{ymin}{ymax}{expression}
+\newcommand{\g}[5]{\begin{tikzpicture}\begin{axis}[mmeb,scale only axis,width=2.4cm,height=1.6cm,clip=true,xmin=#1,xmax=#2,ymin=#3,ymax=#4,xtick=\empty,ytick=\empty,xlabel={},ylabel={},grid=none]\addplot[domain=#1:#2,samples=120]{#5};\end{axis}\end{tikzpicture}}
+\begin{document}
+
+\partie{A}{Nouvelle terminologie}
+
+\begin{aretenir}
+\textbf{Maximum ou minimum local} : point plus haut ou plus bas que tous les points voisins (sur un petit intervalle autour du point).\par
+\textbf{Maximum ou minimum absolu} : la plus grande ou la plus petite valeur atteinte par la fonction sur \textbf{tout} son domaine.\par
+Les maximums et minimums locaux s'appellent aussi les \blanc{3.2cm}{points tournants}.
+\end{aretenir}
+
+\begin{exemple}[Maximums et minimums]
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}
+\begin{tikzpicture}\begin{axis}[mmeb,width=5.6cm,height=4.8cm,xmin=-2.3,xmax=2.3,ymin=-6,ymax=6,xtick={-2,-1,1,2},ytick={-4,-2,2,4}]
+\addplot[domain=-2.2:2.2,samples=80]{2*x^3-6*x};
+\pointplein{(axis cs:-1,4)}\pointplein{(axis cs:1,-4)}
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\linewidth}\vspace{4pt}
+Sur ce graphique de $f(x)=2x^3-6x$ :\par
+a) Que représente le point $(-1,4)$ ? Et le point $(1,-4)$ ?
+\rep{40pt}{$(-1,4)$ est un \textbf{maximum local} ; $(1,-4)$ est un \textbf{minimum local}.}
+b) Ces points sont-ils des maximums ou minimums absolus ? Pourquoi ?
+\rep{45pt}{Non : la fonction continue de monter jusqu'à $+\infty$ et de descendre jusqu'à $-\infty$. Une fonction de degré impair n'a pas d'extremum absolu.}
+\end{minipage}
+\end{exemple}
+
+\partie{B}{Investigation : graphiques de fonctions polynomiales}
+
+\noindent\textbf{Investigation.} Complète le tableau à l'aide de l'équation et du graphique.
+{\renewcommand{\arraystretch}{1.1}\footnotesize\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+\textbf{Équation et graphique} & \textbf{Degré} & \textbf{Pair ou impair} & \textbf{Coeff. dom.} & \textbf{Comportement} & \textbf{Pts tourn.} & \textbf{Zéros}\\\hline
+\begin{tabular}{@{}c@{}}$f(x)=x^2+4x-5$\\\g{-6}{3}{-10}{12}{x^2+4*x-5}\end{tabular} & \rouge{$2$} & \rouge{pair} & \rouge{$1$} & \rouge{Q2 au Q1} & \rouge{$1$} & \rouge{$2$}\\\hline
+\begin{tabular}{@{}c@{}}$f(x)=3x^4-4x^3-4x^2+5x+5$\\\g{-2}{2.2}{-1}{10}{3*x^4-4*x^3-4*x^2+5*x+5}\end{tabular} & \rouge{$4$} & \rouge{pair} & \rouge{$3$} & \rouge{Q2 au Q1} & \rouge{$3$} & \rouge{$0$}\\\hline
+\begin{tabular}{@{}c@{}}$f(x)=x^3-2x$\\\g{-2.5}{2.5}{-5}{5}{x^3-2*x}\end{tabular} & \rouge{$3$} & \rouge{impair} & \rouge{$1$} & \rouge{Q3 au Q1} & \rouge{$2$} & \rouge{$3$}\\\hline
+\begin{tabular}{@{}c@{}}$f(x)=-x^4-2x^3+x^2+2x$\\\g{-2.6}{1.6}{-6}{2}{-x^4-2*x^3+x^2+2*x}\end{tabular} & \rouge{$4$} & \rouge{pair} & \rouge{$-1$} & \rouge{Q3 au Q4} & \rouge{$3$} & \rouge{$4$}\\\hline
+\begin{tabular}{@{}c@{}}$f(x)=2x^6-12x^4+18x^2+x-10$\\\g{-2.3}{2.3}{-15}{12}{2*x^6-12*x^4+18*x^2+x-10}\end{tabular} & \rouge{$6$} & \rouge{pair} & \rouge{$2$} & \rouge{Q2 au Q1} & \rouge{$5$} & \rouge{$2$}\\\hline
+\end{tabular}\end{center}}
+{\renewcommand{\arraystretch}{1.1}\footnotesize\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+\textbf{Équation et graphique} & \textbf{Degré} & \textbf{Pair ou impair} & \textbf{Coeff. dom.} & \textbf{Comportement} & \textbf{Pts tourn.} & \textbf{Zéros}\\\hline
+\begin{tabular}{@{}c@{}}$f(x)=2x^5+7x^4-3x^3-18x^2+5$\\\g{-3.3}{1.7}{-25}{30}{2*x^5+7*x^4-3*x^3-18*x^2+5}\end{tabular} & \rouge{$5$} & \rouge{impair} & \rouge{$2$} & \rouge{Q3 au Q1} & \rouge{$4$} & \rouge{$5$}\\\hline
+\begin{tabular}{@{}c@{}}$f(x)=5x^5+5x^4-2x^3+4x^2-3x$\\\g{-2}{1.1}{-40}{40}{5*x^5+5*x^4-2*x^3+4*x^2-3*x}\end{tabular} & \rouge{$5$} & \rouge{impair} & \rouge{$5$} & \rouge{Q3 au Q1} & \rouge{$2$} & \rouge{$3$}\\\hline
+\begin{tabular}{@{}c@{}}$f(x)=-2x^3+4x^2-3x-1$\\\g{-2}{2.3}{-12}{30}{-2*x^3+4*x^2-3*x-1}\end{tabular} & \rouge{$3$} & \rouge{impair} & \rouge{$-2$} & \rouge{Q2 au Q4} & \rouge{$0$} & \rouge{$1$}\\\hline
+\begin{tabular}{@{}c@{}}$f(x)=x^4+2x^3-3x-1$\\\g{-2.2}{1.5}{-3}{10}{x^4+2*x^3-3*x-1}\end{tabular} & \rouge{$4$} & \rouge{pair} & \rouge{$1$} & \rouge{Q2 au Q1} & \rouge{$1$} & \rouge{$2$}\\\hline
+\end{tabular}\end{center}}
+
+
+\begin{aretenir}
+\textbf{Résumé des observations}
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item Une fonction polynomiale de degré $n$ a au plus \blanc{1.6cm}{$n-1$} points tournants.
+\item Une fonction polynomiale de degré $n$ peut avoir jusqu'à \blanc{1.2cm}{$n$} zéros distincts (abscisses à l'origine).
+\item Une fonction de degré \blanc{1.8cm}{impair} doit avoir au moins un zéro, et un nombre \textbf{pair} de points tournants.
+\item Une fonction de degré \blanc{1.8cm}{pair} peut n'avoir aucun zéro, et elle a un nombre \textbf{impair} de points tournants.
+\item Degré impair : du Q\blanc{0.6cm}{3} au Q\blanc{0.6cm}{1} si $a>0$ ; du Q\blanc{0.6cm}{2} au Q\blanc{0.6cm}{4} si $a<0$ \quad (comportements \textbf{opposés} aux deux bouts).
+\item Degré pair : du Q\blanc{0.6cm}{2} au Q\blanc{0.6cm}{1} si $a>0$ ; du Q\blanc{0.6cm}{3} au Q\blanc{0.6cm}{4} si $a<0$ \quad (\textbf{même} comportement aux deux bouts).
+\end{itemize}
+\end{aretenir}
+
+\begin{exemple}[Esquisser des graphiques possibles]
+Décris le comportement à l'infini, le nombre possible de points tournants et le nombre possible de zéros. Esquisse ensuite deux graphiques possibles.\par\vspace{3pt}
+a) $f(x)=-3x^5+4x^3-8x^2+7x-5$
+\rep{40pt}{Degré $5$, $a<0$ : du Q2 au Q4. \ Points tournants : $0$, $2$ ou $4$. \ Zéros : $1$, $2$, $3$, $4$ ou $5$.}
+\begin{center}\ifenseignant
+\g{-2}{2}{-4}{4}{-0.6*x^3-0.5*x}\qquad\g{-2.4}{2.4}{-4}{4}{-0.4*x^3+1.6*x}\qquad\g{-2.4}{2.4}{-4}{4}{-0.25*x^5+1.6*x^3-2*x}
+\else\vspace{2.3cm}\fi\end{center}
+b) $g(x)=2x^4+x^2+2$
+\rep{40pt}{Degré $4$, $a>0$ : du Q2 au Q1. \ Points tournants : $1$ ou $3$. \ Zéros : $0$, $1$, $2$, $3$ ou $4$.}
+\begin{center}\ifenseignant
+\g{-2}{2}{-1}{6}{x^2+1}\qquad\g{-2.4}{2.4}{-4}{5}{0.3*x^4-1.8*x^2+1}\qquad\g{-2.6}{2.6}{-4}{6}{0.3*(x+2)*(x+0.5)*(x-1)*(x-2.2)}
+\else\vspace{2.3cm}\fi\end{center}
+\end{exemple}
+
+\begin{exemple}[Zéros et points tournants possibles]
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|p{5cm}|p{5cm}|}\hline
+\textbf{Degré} & \textbf{Nombre possible de zéros} & \textbf{Nombre possible de points tournants}\\\hline
+$1$ & \rouge{$1$} & \rouge{$0$}\\\hline
+$2$ & \rouge{$0$, $1$, $2$} & \rouge{$1$}\\\hline
+$3$ & \rouge{$1$, $2$, $3$} & \rouge{$0$, $2$}\\\hline
+$4$ & \rouge{$0$, $1$, $2$, $3$, $4$} & \rouge{$1$, $3$}\\\hline
+$5$ & \rouge{$1$, $2$, $3$, $4$, $5$} & \rouge{$0$, $2$, $4$}\\\hline
+\end{tabular}
+\end{exemple}
+
+\begin{exemple}[Associer les équations et les graphiques]
+Associe chaque fonction à son graphique. Pour chacune, donne le nombre de zéros, de maximums/minimums locaux et de maximums/minimums absolus.\par
+a) $f(x)=2x^3-4x^2+x+1$ \qquad b) $g(x)=-x^4+10x^2+5x-4$ \qquad c) $h(x)=-2x^5+5x^3-x$ \qquad d) $p(x)=x^6-16x^2+3$\par\vspace{4pt}
+\begin{tabular}{cccc}
+i) \g{-1.8}{1.8}{-3}{3}{-2*x^5+5*x^3-x} & ii) \g{-0.8}{1.8}{-1.5}{2}{2*x^3-4*x^2+x+1} & iii) \g{-2.3}{2.3}{-70}{40}{x^6-16*x^2+3} & iv) \g{-3.6}{3.8}{-30}{35}{-x^4+10*x^2+5*x-4}
+\end{tabular}
+\rep{95pt}{a) graphique ii : $3$ zéros ; $1$ max local, $1$ min local ; aucun extremum absolu (degré impair).\par
+b) graphique iv : $4$ zéros ; $2$ max locaux, $1$ min local ; $1$ maximum absolu (degré pair, $a<0$).\par
+c) graphique i : $5$ zéros ; $2$ max locaux, $2$ min locaux ; aucun extremum absolu.\par
+d) graphique iii : $4$ zéros ; $1$ max local, $2$ min locaux ; $2$ minimums absolus (degré pair, $a>0$).\par
+Un degré élevé permet plus de zéros et de points tournants ; seul un degré pair peut avoir un extremum absolu.}
+\end{exemple}
+
+\partie{C}{Les différences finies}
+
+\begin{aretenir}
+Pour une fonction polynomiale de degré $n$ (valeurs de $x$ également espacées de $1$), les différences \textbf{$n$-ièmes} :
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item sont \blanc{2.2cm}{égales} (constantes) ;
+\item ont le même \blanc{1.8cm}{signe} que le coefficient dominant ;
+\item sont égales à \blanc{2cm}{$a\cdot n!$}, où $a$ est le coefficient dominant.
+\end{itemize}
+$n!$ se lit « $n$ factorielle » : \ $n!=n\times(n-1)\times(n-2)\times\dots\times2\times1$. \quad Ex. : $5!=5\times4\times3\times2\times1=120$
+\end{aretenir}
+
+\begin{exemple}[Utiliser les différences finies]
+Le tableau représente une fonction polynomiale. Détermine a) le degré ; b) le signe du coefficient dominant ; c) la valeur du coefficient dominant.\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|}\hline
+$x$ & $y$ & \textbf{1\textsuperscript{res} différences} & \textbf{2\textsuperscript{es} différences} & \textbf{3\textsuperscript{es} différences}\\\hline
+$-3$ & $-36$ & & & \\\hline
+$-2$ & $-12$ & \rouge{$24$} & & \\\hline
+$-1$ & $-2$ & \rouge{$10$} & \rouge{$-14$} & \\\hline
+$0$ & $0$ & \rouge{$2$} & \rouge{$-8$} & \rouge{$6$}\\\hline
+$1$ & $0$ & \rouge{$0$} & \rouge{$-2$} & \rouge{$6$}\\\hline
+$2$ & $4$ & \rouge{$4$} & \rouge{$4$} & \rouge{$6$}\\\hline
+$3$ & $18$ & \rouge{$14$} & \rouge{$10$} & \rouge{$6$}\\\hline
+$4$ & $48$ & \rouge{$30$} & \rouge{$16$} & \rouge{$6$}\\\hline
+\end{tabular}
+\rep{45pt}{a) Les 3\textsuperscript{es} différences sont constantes : degré $3$. \quad b) $6>0$ : positif. \quad c) $a\cdot3!=6$ \ $\Rightarrow$ \ $a=1$}
+\end{exemple}
+
+\begin{exemple}[Valeur des différences constantes]
+Pour la fonction $f(x)=2x^4-6x^2+x-1$, quelle est la valeur des différences finies constantes ?
+\rep{35pt}{Degré $4$ : les 4\textsuperscript{es} différences valent $a\cdot4!=2(24)=48$.}
+\end{exemple}
+
+\end{document}

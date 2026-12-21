@@ -1,0 +1,100 @@
+\documentclass{mmebernatchez}
+\lecon{2.3}\titrelecon{Le théorème du facteur}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\begin{document}
+
+\partie{A}{Du théorème du reste au théorème du facteur}
+
+\begin{exemple}[Retour sur le théorème du reste]
+a) Utilise le théorème du reste pour déterminer le reste de la division de $f(x)=x^3+4x^2+x-4$ par $x+2$.
+\rep{35pt}{$f(-2)=-8+16-2-4=2$ : le reste est $2$.}
+b) Vérifie ta réponse à l'aide de la division synthétique.
+\horner{-2}{x^3+4x^2+x-4}{2.2cm}
+\rep{30pt}{Puisque le reste n'est pas \textbf{nul}, $x+2$ ne divise pas $f(x)$ exactement : $x+2$ n'est \textbf{pas un facteur} de $f(x)$.}
+\end{exemple}
+
+\begin{aretenir}[Théorème du facteur]
+$x-b$ est un facteur d'un polynôme $P(x)$ \textbf{si et seulement si} \blanc{2cm}{$P(b)=0$}.\par
+De même, $ax-b$ est un facteur de $P(x)$ si et seulement si \blanc{2cm}{$P\!\left(\frac ba\right)=0$}.
+\end{aretenir}
+
+\begin{exemple}[Facteur ou non ?]
+Détermine si $x-3$ et $x+2$ sont des facteurs de $P(x)=x^3-x^2-14x+24$.
+\rep{70pt}{$P(3)=27-9-42+24=0$ : le reste est $0$, donc $x-3$ \textbf{est un facteur} de $P(x)$.\par
+$P(-2)=-8-4+28+24=40\ne0$ : $x+2$ \textbf{n'est pas} un facteur de $P(x)$.}
+Utilise maintenant la division pour trouver les autres facteurs.
+\horner{3}{x^3-x^2-14x+24}{2.2cm}
+\rep{30pt}{$P(x)=(x-3)(x^2+2x-8)=(x-3)(x+4)(x-2)$}
+\end{exemple}
+
+\partie{B}{Trouver un facteur quand le coefficient dominant est $1$}
+
+\begin{aretenir}[Théorème du zéro entier]
+Si $x-b$ est un facteur d'un polynôme $P(x)$ dont le coefficient dominant est $1$ et dont les autres coefficients sont des entiers, alors $b$ est un \blanc{3.6cm}{facteur du terme constant} de $P(x)$.\par
+Une fois un facteur trouvé, on divise pour trouver les autres.
+\end{aretenir}
+
+\begin{exemple}[Factoriser complètement]
+Factorise complètement $P(x)=x^3+2x^2-5x-6$.
+\rep{60pt}{On teste les facteurs de $-6$ : $\pm1$, $\pm2$, $\pm3$, $\pm6$.\par
+$P(1)=1+2-5-6=-8$ \qquad $P(2)=8+8-10-6=0$ \ : $x-2$ est un facteur.}
+\horner{2}{x^3+2x^2-5x-6}{2.2cm}
+\rep{25pt}{$P(x)=(x-2)(x^2+4x+3)=(x-2)(x+1)(x+3)$}
+\end{exemple}
+
+\begin{exemple}[Degré 4]
+Factorise complètement $P(x)=x^4+3x^3-7x^2-27x-18$.
+\rep{40pt}{On teste les facteurs de $-18$. \ $P(-1)=1-3-7+27-18=0$ : $x+1$ est un facteur.}
+\horner{-1}{x^4+3x^3-7x^2-27x-18}{2.2cm}
+\rep{70pt}{$P(x)=(x+1)(x^3+2x^2-9x-18)$\par
+On factorise $x^3+2x^2-9x-18$ par groupement :\quad $x^2(x+2)-9(x+2)=(x+2)(x^2-9)=(x+2)(x-3)(x+3)$\par
+$P(x)=(x+1)(x+2)(x-3)(x+3)$}
+\end{exemple}
+
+\begin{aretenir}[Factorisation par groupement]
+Groupe les deux premiers termes et les deux derniers ; mets en évidence le facteur commun de chaque groupe ; puis mets en évidence le binôme commun.\par
+Ex. : $x^3+2x^2-9x-18=\rouge{x^2(x+2)-9(x+2)}=\rouge{(x+2)(x^2-9)}=\rouge{(x+2)(x-3)(x+3)}$\par
+Le groupement ne fonctionne pas toujours… mais quand il fonctionne, il fait gagner du temps !
+\end{aretenir}
+
+\begin{exemple}[Essaie le groupement]
+Factorise $x^4-6x^3+2x^2-12x$.
+\rep{55pt}{$x(x^3-6x^2+2x-12)=x\big[x^2(x-6)+2(x-6)\big]=x(x-6)(x^2+2)$}
+\end{exemple}
+
+\partie{C}{Trouver un facteur quand le coefficient dominant n'est pas $1$}
+
+\begin{aretenir}[Théorème du zéro rationnel]
+Soit $P(x)$ un polynôme à coefficients entiers. Si $x=\dfrac ba$ est un zéro de $P(x)$ (où $a$ et $b$ sont des entiers, $a\ne0$), alors :
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item $b$ est un facteur du \blanc{3cm}{terme constant} ;
+\item $a$ est un facteur du \blanc{3.6cm}{coefficient dominant} ;
+\item $ax-b$ est un \blanc{2cm}{facteur} de $P(x)$.
+\end{itemize}
+\end{aretenir}
+
+\begin{exemple}[Coefficient dominant différent de 1]
+Factorise $P(x)=3x^3+2x^2-7x+2$.
+\rep{95pt}{Valeurs possibles de $b$ (facteurs de $2$) : $\pm1$, $\pm2$ \qquad de $a$ (facteurs de $3$) : $1$, $3$\par
+Valeurs possibles de $\frac ba$ : $\pm1$, $\pm2$, $\pm\frac13$, $\pm\frac23$\par
+$P(1)=3+2-7+2=0$ : $x-1$ est un facteur.\par
+$P(x)=(x-1)(3x^2+5x-2)=(x-1)(3x-1)(x+2)$}
+\end{exemple}
+
+\begin{exemple}[Une autre factorisation]
+Factorise $P(x)=2x^3+x^2-7x-6$.
+\rep{80pt}{Valeurs possibles de $\frac ba$ : $\pm1$, $\pm2$, $\pm3$, $\pm6$, $\pm\frac12$, $\pm\frac32$\par
+$P(-1)=-2+1+7-6=0$ : $x+1$ est un facteur.\par
+$P(x)=(x+1)(2x^2-x-6)=(x+1)(2x+3)(x-2)$}
+\end{exemple}
+
+\partie{D}{Question d'application}
+
+\begin{exemple}[Trouver deux inconnues]
+La division de $f(x)=2x^3-mx^2+nx-2$ par $x+1$ donne un reste de $-12$, et $x-2$ est un facteur. Détermine $m$ et $n$.\par
+\emph{Indice : crée deux équations, puis utilise la substitution ou l'élimination.}
+\rep{110pt}{$f(-1)=-12$ : \ $-2-m-n-2=-12$ \ $\Rightarrow$ \ $m+n=8$ \quad (1)\par
+$f(2)=0$ : \ $16-4m+2n-2=0$ \ $\Rightarrow$ \ $-4m+2n=-14$ \ $\Rightarrow$ \ $2m-n=7$ \quad (2)\par
+(1) $+$ (2) : $3m=15$, \ $m=5$ ; \ alors $n=3$}
+\end{exemple}
+
+\end{document}

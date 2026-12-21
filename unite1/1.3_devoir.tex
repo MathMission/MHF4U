@@ -1,0 +1,85 @@
+\documentclass{mmebernatchez}
+\lecon{1.3}\titrelecon{La forme factorisée des fonctions polynomiales}\typedoc{Devoir}\credit{Kyle Jensen (jensenmath.ca)}
+\newcommand{\g}[6]{\begin{tikzpicture}\begin{axis}[mmeb,scale only axis,width=#6,height=0.8*#6,clip=true,xmin=#1,xmax=#2,ymin=#3,ymax=#4,xlabel={},ylabel={},ticklabel style={font=\tiny}]\addplot[domain=#1:#2,samples=120]{#5};\end{axis}\end{tikzpicture}}
+\newcommand{\caract}[5]{\par\vspace{3pt}\renewcommand{\arraystretch}{1.4}\begin{tabular}{|p{1.6cm}|p{2cm}|p{2.6cm}|p{4.8cm}|p{2.2cm}|}\hline
+\textbf{Degré} & \textbf{Coeff. dom.} & \textbf{Comportement} & \textbf{Zéros} & \textbf{Ord. à l'origine}\\\hline
+\rouge{#1} & \rouge{#2} & \rouge{#3} & \rouge{#4} & \rouge{#5}\\\hline\end{tabular}\par}
+\begin{document}
+
+\begin{question}Associe chaque équation au graphique le plus approprié.\par
+\makebox[0.5\linewidth][l]{A) $f(x)=2(x+1)^3(x-3)$}\makebox[0.5\linewidth][l]{B) $f(x)=(x+1)^2(x-3)^2$}\par\makebox[0.5\linewidth][l]{C) $f(x)=-2(x+1)(x-3)^2$}\makebox[0.5\linewidth][l]{D) $f(x)=x(x+1)(x-3)(x-5)$}\par\vspace{3pt}
+\begin{tabular}{cccc}
+1)\,\g{-2.5}{5.8}{-25}{35}{x*(x+1)*(x-3)*(x-5)}{2.6cm} & 2)\,\g{-2.5}{4.5}{-12}{35}{(x+1)^2*(x-3)^2}{2.6cm} & 3)\,\g{-2.5}{4.5}{-60}{30}{2*(x+1)^3*(x-3)}{2.6cm} & 4)\,\g{-2.5}{4.5}{-25}{35}{-2*(x+1)*(x-3)^2}{2.6cm}
+\end{tabular}
+\rep{25pt}{1) D \quad 2) B \quad 3) A \quad 4) C}
+\end{question}
+
+\begin{question}Complète le tableau.\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.5}\small
+\begin{tabular}{|l|c|c|c|p{4.4cm}|}\hline
+\textbf{Équation} & \textbf{Degré} & \textbf{Coeff. dom.} & \textbf{Comportement} & \textbf{Zéros}\\\hline
+$f(x)=(x-4)(x+3)(2x-1)$ & \rouge{$3$} & \rouge{$2$} & \rouge{Q3 au Q1} & \rouge{$4$, $-3$, $\frac12$}\\\hline
+$g(x)=-2(x+2)(x-2)(1+x)(x-1)$ & \rouge{$4$} & \rouge{$-2$} & \rouge{Q3 au Q4} & \rouge{$-2$, $2$, $-1$, $1$}\\\hline
+$h(x)=(3x+2)^2(x-4)(x+1)(2x-3)$ & \rouge{$5$} & \rouge{$18$} & \rouge{Q3 au Q1} & \rouge{$-\frac23$ (ordre 2), $4$, $-1$, $\frac32$}\\\hline
+$p(x)=-(x+5)^3(x-5)^3$ & \rouge{$6$} & \rouge{$-1$} & \rouge{Q3 au Q4} & \rouge{$-5$ (ordre 3), $5$ (ordre 3)}\\\hline
+\end{tabular}
+\end{question}
+
+\begin{question}Pour chaque graphique, indique : i) le degré minimal et le signe du coefficient dominant ; ii) les zéros (avec leur ordre) et les facteurs ; iii) les intervalles où la fonction est positive ou négative.\par\vspace{3pt}
+\begin{tabular}{cc}
+a)\,\g{-4.6}{1.6}{-8}{24}{(x+4)*(2*x+1)*(x-1)}{4.6cm} & b)\,\g{-2}{5}{-45}{5}{-(x+1)^2*(x-4)^2}{4.6cm}\\[4pt]
+c)\,\g{-4}{2.4}{-32}{30}{(x+3)*(x-1)^3}{4.6cm} & d)\,\g{-8}{3.6}{-15}{90}{-(x+5)^2*(x-3)}{4.6cm}
+\end{tabular}
+\rep{120pt}{a) degré $3$, positif ; zéros $-4$, $-\frac12$, $1$ ; $f(x)=(x+4)(2x+1)(x-1)$ ; \ $-$ sur $]-\infty;-4[$, $+$ sur $]-4;-\frac12[$, $-$ sur $]-\frac12;1[$, $+$ sur $]1;+\infty[$\par\vspace{3pt}
+b) degré $4$, négatif ; zéros $-1$ (ordre $2$), $4$ (ordre $2$) ; $f(x)=-(x+1)^2(x-4)^2$ ; \ négative partout sauf aux zéros\par\vspace{3pt}
+c) degré $4$, positif ; zéros $-3$, $1$ (ordre $3$) ; $f(x)=(x+3)(x-1)^3$ ; \ $+$ sur $]-\infty;-3[$, $-$ sur $]-3;1[$, $+$ sur $]1;+\infty[$\par\vspace{3pt}
+d) degré $3$, négatif ; zéros $-5$ (ordre $2$), $3$ ; $f(x)=-(x+5)^2(x-3)$ ; \ $+$ sur $]-\infty;-5[$ et $]-5;3[$, $-$ sur $]3;+\infty[$}
+\end{question}
+
+\begin{question}Pour chaque fonction, complète le tableau et esquisse un graphique possible en indiquant les points clés.\par\vspace{3pt}
+a) $f(x)=-2(x-3)(x+2)(4x-3)$
+\caract{$3$}{$-8$}{Q2 au Q4}{$3$, $-2$, $\frac34$}{$-36$}
+\grillegraphe{width=6.5cm,height=4.6cm,xmin=-3,xmax=4,ymin=-60,ymax=60,xtick={-2,...,3},ytick={-40,-20,20,40}}{\addplot[domain=-2.7:3.6,samples=100]{-2*(x-3)*(x+2)*(4*x-3)};}
+b) $g(x)=(x-1)(x+3)(1+x)(3x-9)$
+\caract{$4$}{$3$}{Q2 au Q1}{$1$, $-3$, $-1$, $3$}{$27$}
+\grillegraphe{width=6.5cm,height=4.6cm,xmin=-4,xmax=4,ymin=-80,ymax=60,xtick={-3,...,3},ytick={-60,-30,30}}{\addplot[domain=-3.5:3.5,samples=100]{(x-1)*(x+3)*(1+x)*(3*x-9)};}
+\end{question}
+
+\begin{question}Même consigne qu'au numéro précédent.\par\vspace{3pt}
+c) $h(x)=-(x+4)^2(x-1)^2(x+2)(2x-3)$
+\caract{$6$}{$-2$}{Q3 au Q4}{$-4$ (ordre $2$), $1$ (ordre $2$), $-2$, $\frac32$}{$96$}
+\grillegraphe{width=6.5cm,height=4.6cm,xmin=-4.6,xmax=2,ymin=-150,ymax=200,xtick={-4,...,1},ytick={-100,100}}{\addplot[domain=-4.5:1.75,samples=160]{-(x+4)^2*(x-1)^2*(x+2)*(2*x-3)};}
+d) $p(x)=3(x+6)(x-5)^2(3x-2)^3$
+\caract{$6$}{$81$}{Q2 au Q1}{$-6$, $5$ (ordre $2$), $\frac23$ (ordre $3$)}{$-3600$}
+\grillegraphe{width=6.5cm,height=4.6cm,xmin=-7,xmax=6,ymin=-30000,ymax=20000,xtick={-6,-4,-2,2,4},ytick={-20000,-10000,10000},scaled y ticks=false,yticklabel style={/pgf/number format/fixed}}{\addplot[domain=-6.4:5.6,samples=200]{3*(x+6)*(x-5)^2*(3*x-2)^3};}
+\end{question}
+
+\begin{question}Écris l'équation de chaque fonction.\par\vspace{3pt}
+\begin{tabular}{cc}
+a)\,\begin{tikzpicture}\begin{axis}[mmeb,scale only axis,width=4.6cm,height=3.6cm,clip=true,xmin=-4,xmax=5.5,ymin=-40,ymax=40,xlabel={},ylabel={},ticklabel style={font=\tiny}]\addplot[domain=-4:5.5,samples=100]{0.5*(x+3)*(x-2)*(x-5)};\pointplein{(axis cs:1,8)}\node[above right,font=\scriptsize] at (axis cs:1,8) {$(1,8)$};\end{axis}\end{tikzpicture} &
+b)\,\begin{tikzpicture}\begin{axis}[mmeb,scale only axis,width=4.6cm,height=3.6cm,clip=true,xmin=-2,xmax=4.5,ymin=-22,ymax=20,xlabel={},ylabel={},ticklabel style={font=\tiny}]\addplot[domain=-2:4.5,samples=100]{-(x+1)^2*(x-2)*(x-4)};\pointplein{(axis cs:1,-12)}\node[below right,font=\scriptsize] at (axis cs:1,-12) {$(1,-12)$};\end{axis}\end{tikzpicture}
+\end{tabular}
+\rep{110pt}{a) Zéros $-3$, $2$, $5$ : $y=a(x+3)(x-2)(x-5)$ ; $(1,8)$ : $8=a(4)(-1)(-4)=16a$, $a=\frac12$ ; \ $y=\frac12(x+3)(x-2)(x-5)$\par\vspace{5pt}
+b) Zéros $-1$ (ordre $2$), $2$, $4$ : $y=a(x+1)^2(x-2)(x-4)$ ; $(1,-12)$ : $-12=a(4)(-1)(-3)=12a$, $a=-1$ ; \ $y=-(x+1)^2(x-2)(x-4)$}
+\end{question}
+
+\begin{question}Détermine l'équation d'une fonction quintique qui a des zéros à $-1$ (ordre $3$) et à $3$ (ordre $2$) et qui passe par le point $(-2,50)$.
+\rep{70pt}{$y=a(x+1)^3(x-3)^2$ ; \ $50=a(-1)^3(-5)^2=-25a$ \ $\Rightarrow$ \ $a=-2$ ; \ $y=-2(x+1)^3(x-3)^2$}
+\end{question}
+
+\begin{question}Détermine les zéros de $f(x)=(2x^2-x-1)(x^2-3x-4)$.
+\rep{60pt}{$f(x)=(2x+1)(x-1)(x-4)(x+1)$ ; \ zéros : $-\frac12$, $1$, $4$, $-1$}
+\end{question}
+
+\begin{reponses}
+\item 1) D \ 2) B \ 3) A \ 4) C
+\item $f$ : 3, 2, Q3–Q1 ; $g$ : 4, $-2$, Q3–Q4 ; $h$ : 5, 18, Q3–Q1 ; $p$ : 6, $-1$, Q3–Q4
+\item a) $(x+4)(2x+1)(x-1)$ \ b) $-(x+1)^2(x-4)^2$ \ c) $(x+3)(x-1)^3$ \ d) $-(x+5)^2(x-3)$
+\item ord. à l'origine : a) $-36$ \ b) $27$
+\item ord. à l'origine : c) $96$ \ d) $-3600$
+\item a) $y=\frac12(x+3)(x-2)(x-5)$ \ b) $y=-(x+1)^2(x-2)(x-4)$
+\item $y=-2(x+1)^3(x-3)^2$
+\item $-\frac12$, $-1$, $1$, $4$
+\end{reponses}
+
+\end{document}

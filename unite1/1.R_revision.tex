@@ -1,0 +1,141 @@
+\documentclass{mmebernatchez}
+\lecon{Unité 1}\titrelecon{Révision — Fonctions polynomiales}\typedoc{Révision}\credit{Kyle Jensen (jensenmath.ca)}
+\begin{document}
+
+\partie{A}{Fonctions puissances (1.1)}
+
+\begin{question}Donne le degré et le coefficient dominant de chaque polynôme.\par
+\makebox[0.33\linewidth][l]{a) $y=2x^3-3x-1$}\makebox[0.33\linewidth][l]{b) $y=-x^4+3x^2$}\makebox[0.33\linewidth][l]{c) $y=3x-2x^5+1$}
+\rep{30pt}{a) degré $3$, coefficient dominant $2$ \quad b) degré $4$, $-1$ \quad c) degré $5$, $-2$}
+\end{question}
+
+\begin{question}Associe chaque fonction à son comportement à l'infini : \ $y=5x^7$, \ $y=-\frac23x^5$, \ $y=3x^4$, \ $y=-0{,}25x^6$\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{3cm}|p{4cm}|p{3cm}|p{4cm}|}\hline
+Du Q3 au Q1 & \rouge{$y=5x^7$} & Du Q2 au Q4 & \rouge{$y=-\frac23x^5$}\\\hline
+Du Q2 au Q1 & \rouge{$y=3x^4$} & Du Q3 au Q4 & \rouge{$y=-0{,}25x^6$}\\\hline
+\end{tabular}
+\end{question}
+
+\partie{B}{Caractéristiques et différences finies (1.2)}
+
+\begin{question}Complète le tableau.\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.4}\small
+\begin{tabular}{|l|c|c|c|p{2.4cm}|p{2.6cm}|}\hline
+\textbf{Équation} & \textbf{Degré} & \textbf{Signe de $a$} & \textbf{Comportement} & \textbf{Pts tourn. possibles} & \textbf{Zéros possibles}\\\hline
+$f(x)=6x^3+2x$ & \rouge{$3$} & \rouge{positif} & \rouge{Q3 au Q1} & \rouge{$2$, $0$} & \rouge{$3,2,1$}\\\hline
+$g(x)=-2x^6-5x^3+x^2-17$ & \rouge{$6$} & \rouge{négatif} & \rouge{Q3 au Q4} & \rouge{$5,3,1$} & \rouge{$6,5,4,3,2,1,0$}\\\hline
+$p(x)=x^5-4x^3+3x^2-2x+2$ & \rouge{$5$} & \rouge{positif} & \rouge{Q3 au Q1} & \rouge{$4,2,0$} & \rouge{$5,4,3,2,1$}\\\hline
+\end{tabular}
+\end{question}
+
+\begin{question}Utilise les différences finies pour déterminer le degré et le coefficient dominant de la fonction.\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|c|c|c|}\hline
+$x$ & $y$ & 1\textsuperscript{res} diff. & 2\textsuperscript{es} diff. & 3\textsuperscript{es} diff.\\\hline
+$-2$ & $23$ & & & \\\hline
+$-1$ & $6$ & \rouge{$-17$} & & \\\hline
+$0$ & $3$ & \rouge{$-3$} & \rouge{$14$} & \\\hline
+$1$ & $2$ & \rouge{$-1$} & \rouge{$2$} & \rouge{$-12$}\\\hline
+$2$ & $-9$ & \rouge{$-11$} & \rouge{$-10$} & \rouge{$-12$}\\\hline
+$3$ & $-42$ & \rouge{$-33$} & \rouge{$-22$} & \rouge{$-12$}\\\hline
+$4$ & $-109$ & \rouge{$-67$} & \rouge{$-34$} & \rouge{$-12$}\\\hline
+\end{tabular}
+\rep{30pt}{Les 3\textsuperscript{es} différences sont constantes ($-12$) : degré $3$ ; \ $a\cdot3!=-12$ \ $\Rightarrow$ \ $a=-2$}
+\end{question}
+
+\partie{C}{Forme factorisée (1.3)}
+
+\begin{question}Complète le tableau et esquisse un graphique de chaque fonction.\par\vspace{3pt}
+a) $f(x)=(x-1)(x+1)(x+2)$ \qquad b) $g(x)=-x(x+1)^3$\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|p{1.4cm}|p{1.8cm}|p{2.4cm}|p{3.8cm}|p{2.2cm}|}\hline
+ & \textbf{Degré} & \textbf{Coeff. dom.} & \textbf{Comportement} & \textbf{Zéros} & \textbf{Ord. à l'origine}\\\hline
+a) & \rouge{$3$} & \rouge{$1$} & \rouge{Q3 au Q1} & \rouge{$1$, $-1$, $-2$} & \rouge{$-2$}\\\hline
+b) & \rouge{$4$} & \rouge{$-1$} & \rouge{Q3 au Q4} & \rouge{$0$, $-1$ (ordre $3$)} & \rouge{$0$}\\\hline
+\end{tabular}\par
+\begin{minipage}{0.48\linewidth}
+\grillegraphe{width=6cm,height=4.4cm,xmin=-3,xmax=2,ymin=-4,ymax=6,xtick={-2,-1,1},ytick={-2,2,4}}{\addplot[domain=-2.6:1.6,samples=80]{(x-1)*(x+1)*(x+2)};}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}
+\grillegraphe{width=6cm,height=4.4cm,xmin=-3,xmax=1.5,ymin=-6,ymax=2,xtick={-2,-1,1},ytick={-4,-2,2}}{\addplot[domain=-2.4:0.9,samples=80]{-x*(x+1)^3};}
+\end{minipage}
+\end{question}
+
+\begin{question}Détermine l'équation de la fonction quartique qui a des zéros à $-3$, $-1$ et $2$ (ordre $2$) et qui passe par le point $(1,4)$.
+\rep{70pt}{$f(x)=a(x+3)(x+1)(x-2)^2$ ; \ $4=a(4)(2)(1)=8a$ \ $\Rightarrow$ \ $a=\frac12$ ; \ $f(x)=\frac12(x+3)(x+1)(x-2)^2$}
+\end{question}
+
+\partie{D}{Transformations (1.4)}
+
+\begin{question}Détermine les valeurs de $a$, $k$, $d$ et $c$ et explique la transformation que chacune applique à la fonction mère : \ $g(x)=2\big[-4(x+7)\big]^3-1$
+\rep{70pt}{$a=2$ : étirement vertical par un facteur de $2$ ($2y$)\par
+$k=-4$ : réflexion horizontale et compression horizontale par un facteur de $\frac14$ ($\frac{x}{-4}$)\par
+$d=-7$ : $7$ unités vers la gauche ($x-7$) \qquad $c=-1$ : $1$ unité vers le bas ($y-1$)}
+\end{question}
+
+\begin{question}La fonction $f(x)=x^4$ est comprimée verticalement par un facteur de $\frac12$, étirée horizontalement par un facteur de $2$, réfléchie par rapport à l'axe des $y$, puis translatée de $4$ unités vers la gauche et de $1$ unité vers le haut. Écris l'équation de la fonction transformée.
+\rep{35pt}{$g(x)=\frac12\left[-\frac12(x+4)\right]^4+1$}
+\end{question}
+
+\begin{question}Utilise les points clés de $f(x)=x^3$ pour tracer $g(x)=\frac12(x+2)^3-4$.\par\vspace{3pt}
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c||c|c|}\hline
+$x$ & $y$ & \rouge{$x-2$} & \rouge{$\frac y2-4$}\\\hline
+$-2$ & $-8$ & \rouge{$-4$} & \rouge{$-8$}\\\hline
+$-1$ & $-1$ & \rouge{$-3$} & \rouge{$-4{,}5$}\\\hline
+$0$ & $0$ & \rouge{$-2$} & \rouge{$-4$}\\\hline
+$1$ & $1$ & \rouge{$-1$} & \rouge{$-3{,}5$}\\\hline
+$2$ & $8$ & \rouge{$0$} & \rouge{$0$}\\\hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}
+\grillegraphe{width=6.2cm,height=4.6cm,xmin=-5,xmax=3,ymin=-10,ymax=10,xtick={-4,-2,2},ytick={-8,-4,4,8}}{\addplot[encre!35,domain=-2.1:2.1,samples=60]{x^3};\addplot[domain=-4.1:0.1,samples=80]{0.5*(x+2)^3-4};}
+\end{minipage}
+\end{question}
+
+\partie{E}{Symétrie (1.5)}
+
+\begin{question}Soit $f(x)=-3x^4+6x^2-10$.\par
+a) Démontre algébriquement si la fonction est paire, impaire ou ni l'une ni l'autre.\par
+b) Quelles différences finies sont constantes et quelle est leur valeur ?\par
+c) Quel est le nombre minimal et maximal de zéros possibles ?
+\rep{80pt}{a) $f(-x)=-3(-x)^4+6(-x)^2-10=-3x^4+6x^2-10=f(x)$ : fonction paire.\par
+b) Les 4\textsuperscript{es} différences : $-3\cdot4!=-72$\par
+c) De $0$ à $4$ zéros. (Ici, $-3x^4+6x^2-10<0$ pour tout $x$ : aucun zéro.)}
+\end{question}
+
+\begin{question}
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}
+Utilise le graphique pour indiquer :\par
+a) les zéros \quad b) le nombre de points tournants\par
+c) le degré minimal \quad d) toute symétrie\par
+e) les intervalles où $f(x)<0$\par
+f) l'équation de la fonction
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
+\begin{tikzpicture}\begin{axis}[mmeb,width=6cm,height=4.6cm,xmin=-3.2,xmax=2,ymin=-8,ymax=6,xtick={-3,-2,-1,1},ytick={-6,-4,-2,2,4}]
+\addplot[domain=-3.1:1.6,samples=100]{(x+2)^2*(x-1)};\pointplein{(axis cs:0,-4)}\node[right,font=\scriptsize] at (axis cs:0.1,-4.4) {$(0,-4)$};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\rep{85pt}{a) $-2$ (ordre $2$), $1$ \quad b) $2$ \quad c) $3$ \quad d) symétrie par rapport à un point (cubique), mais ni paire ni impaire\par
+e) $]-\infty\,;-2[\ \cup\ ]-2\,;1[$\par
+f) $f(x)=a(x+2)^2(x-1)$ ; $-4=a(4)(-1)$, $a=1$ ; \ $f(x)=(x+2)^2(x-1)$}
+\end{question}
+
+\begin{reponses}
+\item a) 3 ; 2 \ b) 4 ; $-1$ \ c) 5 ; $-2$
+\item Q3–Q1 : $5x^7$ ; Q2–Q4 : $-\frac23x^5$ ; Q2–Q1 : $3x^4$ ; Q3–Q4 : $-0{,}25x^6$
+\item $f$ : 3, $+$ ; $g$ : 6, $-$ ; $p$ : 5, $+$
+\item degré 3, $a=-2$
+\item a) 3, 1, Q3–Q1, zéros $1,-1,-2$, $-2$ \ b) 4, $-1$, Q3–Q4, zéros $0$, $-1$ (ordre 3), $0$
+\item $f(x)=\frac12(x+3)(x+1)(x-2)^2$
+\item $a=2$, $k=-4$, $d=-7$, $c=-1$
+\item $g(x)=\frac12[-\frac12(x+4)]^4+1$
+\item $(-4,-8)$, $(-3,-4{,}5)$, $(-2,-4)$, $(-1,-3{,}5)$, $(0,0)$
+\item a) paire b) $-72$ c) 0 à 4
+\item a) $-2$ (ordre 2), 1 b) 2 c) 3 d) point e) $]-\infty;-2[\cup]-2;1[$ f) $(x+2)^2(x-1)$
+\end{reponses}
+
+\end{document}

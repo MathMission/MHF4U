@@ -1,0 +1,95 @@
+\documentclass{mmebernatchez}
+\lecon{1.2}\titrelecon{Caractéristiques des fonctions polynomiales}\typedoc{Devoir}\credit{Kyle Jensen (jensenmath.ca)}
+\newcommand{\g}[5]{\begin{tikzpicture}\begin{axis}[mmeb,scale only axis,width=2.3cm,height=1.8cm,clip=true,xmin=#1,xmax=#2,ymin=#3,ymax=#4,xtick=\empty,ytick=\empty,xlabel={},ylabel={},grid=none]\addplot[domain=#1:#2,samples=120]{#5};\end{axis}\end{tikzpicture}}
+\newcommand{\entetetab}{\textbf{Graphique} & \textbf{Signe de $a$} & \textbf{Degré} & \textbf{Comportement} & \textbf{Symétrie} & \textbf{Pts tourn.} & \textbf{Zéros} & \textbf{Degré min.}}
+\begin{document}
+
+\begin{question}Complète le tableau. (« Degré » : pair ou impair ; « Degré min. » : le plus petit degré possible.)\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.2}\footnotesize
+\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+\entetetab\\\hline
+\raisebox{-0.45\height}{\g{-3.3}{3.2}{-5}{10}{0.25*(x+3)*(x+1)*(x-1)*(x-2.5)}} & \rouge{positif} & \rouge{pair} & \rouge{Q2 au Q1} & \rouge{aucune} & \rouge{$3$} & \rouge{$4$} & \rouge{$4$}\\\hline
+\raisebox{-0.45\height}{\g{-3.2}{3}{-8}{14}{0.12*(x+3)*(x+1.6)*x*(x-1.2)*(x-2.6)}} & \rouge{positif} & \rouge{impair} & \rouge{Q3 au Q1} & \rouge{aucune} & \rouge{$4$} & \rouge{$5$} & \rouge{$5$}\\\hline
+\raisebox{-0.45\height}{\g{-3}{3.2}{-9}{4}{-0.25*(x+2.6)*(x+1)*(x-0.8)*(x-2.8)}} & \rouge{négatif} & \rouge{pair} & \rouge{Q3 au Q4} & \rouge{aucune} & \rouge{$3$} & \rouge{$4$} & \rouge{$4$}\\\hline
+\raisebox{-0.45\height}{\g{-3.1}{3.1}{-8}{10}{-0.12*(x+2.8)*(x+1.4)*(x-0.4)*(x-1.6)*(x-2.8)}} & \rouge{négatif} & \rouge{impair} & \rouge{Q2 au Q4} & \rouge{aucune} & \rouge{$4$} & \rouge{$5$} & \rouge{$5$}\\\hline
+\raisebox{-0.45\height}{\g{-3}{3}{-5}{5}{-0.5*x^3+2*x}} & \rouge{négatif} & \rouge{impair} & \rouge{Q2 au Q4} & \rouge{point} & \rouge{$2$} & \rouge{$3$} & \rouge{$3$}\\\hline
+\raisebox{-0.45\height}{\g{-3}{3}{-2.5}{6}{0.2*x^4-1.5*x^2+1}} & \rouge{positif} & \rouge{pair} & \rouge{Q2 au Q1} & \rouge{droite} & \rouge{$3$} & \rouge{$4$} & \rouge{$4$}\\\hline
+\raisebox{-0.45\height}{\g{-2.8}{2.8}{-12}{12}{0.3*(x+2.5)*(x+0.5)^2*(x-1)*(x-2.5)}} & \rouge{positif} & \rouge{impair} & \rouge{Q3 au Q1} & \rouge{aucune} & \rouge{$4$} & \rouge{$4$} & \rouge{$5$}\\\hline
+\raisebox{-0.45\height}{\g{-2.8}{3}{-14}{5}{-0.5*(x+2)^2*(x-1)*(x-2.5)}} & \rouge{négatif} & \rouge{pair} & \rouge{Q3 au Q4} & \rouge{aucune} & \rouge{$3$} & \rouge{$3$} & \rouge{$4$}\\\hline
+\end{tabular}
+\end{question}
+
+\begin{question}Complète le tableau.\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.4}\small
+\begin{tabular}{|l|c|c|c|p{2cm}|p{2.2cm}|}\hline
+\textbf{Équation} & \textbf{Degré} & \textbf{Signe} & \textbf{Comportement} & \textbf{Pts tourn. possibles} & \textbf{Zéros possibles}\\\hline
+$f(x)=-4x^4+3x^2-15x+5$ & \rouge{$4$} & \rouge{négatif} & \rouge{Q3 au Q4} & \rouge{$3$, $1$} & \rouge{$4,3,2,1,0$}\\\hline
+$g(x)=2x^5-4x^3+10x^2-13x+8$ & \rouge{$5$} & \rouge{positif} & \rouge{Q3 au Q1} & \rouge{$4$, $2$, $0$} & \rouge{$5,4,3,2,1$}\\\hline
+$p(x)=4-5x+4x^2-3x^3$ & \rouge{$3$} & \rouge{négatif} & \rouge{Q2 au Q4} & \rouge{$2$, $0$} & \rouge{$3,2,1$}\\\hline
+$h(x)=2x(x-5)(3x+2)(4x-3)$ & \rouge{$4$} & \rouge{positif} & \rouge{Q2 au Q1} & \rouge{$3$, $1$} & \rouge{$4,3,2,1,0$}\\\hline
+\end{tabular}
+\end{question}
+
+\begin{question}Utilise le comportement à l'infini, les points tournants et les zéros pour associer chaque équation au graphique le plus probable.\par
+\makebox[0.33\linewidth][l]{A) $y=2x^3-4x^2+3x+2$}\makebox[0.33\linewidth][l]{B) $y=-4x^4+3x^2+4$}\makebox[0.33\linewidth][l]{C) $y=x^2+3x-5$}\par
+\makebox[0.33\linewidth][l]{D) $y=x^4-x^3-4x^2+5x$}\makebox[0.33\linewidth][l]{E) $y=-2x^5+3x^4+6x^3-10x^2+2x+5$}\par
+\makebox[0.33\linewidth][l]{F) $y=3x^3+5x^2-3x+1$}\par\vspace{4pt}
+\begin{tabular}{cccccc}
+1) \g{-4}{4}{-20}{20}{-4*x^4+3*x^2+4} & 2) \g{-4}{4}{-20}{20}{3*x^3+5*x^2-3*x+1} & 3) \g{-4}{4}{-20}{20}{x^4-x^3-4*x^2+5*x} \\[4pt]
+4) \g{-4}{4}{-20}{20}{2*x^3-4*x^2+3*x+2} & 5) \g{-4}{4}{-20}{20}{x^2+3*x-5} & 6) \g{-4}{4}{-20}{20}{-2*x^5+3*x^4+6*x^3-10*x^2+2*x+5}
+\end{tabular}
+\rep{30pt}{1) B \quad 2) F \quad 3) D \quad 4) A \quad 5) C \quad 6) E}
+\end{question}
+
+\begin{question}Donne le degré de la fonction polynomiale qui correspond à chaque différence finie constante, puis la valeur de son coefficient dominant.\par
+a) deuxièmes différences $=-8$ \qquad b) quatrièmes différences $=24$
+\rep{45pt}{a) degré $2$ ; \ $a\cdot2!=-8$ \ $\Rightarrow$ \ $a=-4$ \qquad b) degré $4$ ; \ $a\cdot4!=24$ \ $\Rightarrow$ \ $a=1$}
+\end{question}
+
+\begin{question}Utilise les différences finies pour déterminer le degré et la valeur du coefficient dominant.\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.25}\small
+a)\ \begin{tabular}[t]{|c|c|c|c|c|}\hline
+$x$ & $y$ & 1\textsuperscript{res} & 2\textsuperscript{es} & 3\textsuperscript{es}\\\hline
+$-3$ & $-45$ & & & \\\hline
+$-2$ & $-16$ & \rouge{$29$} & & \\\hline
+$-1$ & $-3$ & \rouge{$13$} & \rouge{$-16$} & \\\hline
+$0$ & $0$ & \rouge{$3$} & \rouge{$-10$} & \rouge{$6$}\\\hline
+$1$ & $-1$ & \rouge{$-1$} & \rouge{$-4$} & \rouge{$6$}\\\hline
+$2$ & $0$ & \rouge{$1$} & \rouge{$2$} & \rouge{$6$}\\\hline
+$3$ & $9$ & \rouge{$9$} & \rouge{$8$} & \rouge{$6$}\\\hline
+$4$ & $32$ & \rouge{$23$} & \rouge{$14$} & \rouge{$6$}\\\hline
+\end{tabular}\hfill
+b)\ \begin{tabular}[t]{|c|c|c|c|c|c|}\hline
+$x$ & $y$ & 1\textsuperscript{res} & 2\textsuperscript{es} & 3\textsuperscript{es} & 4\textsuperscript{es}\\\hline
+$-2$ & $-40$ & & & & \\\hline
+$-1$ & $12$ & \rouge{$52$} & & & \\\hline
+$0$ & $20$ & \rouge{$8$} & \rouge{$-44$} & & \\\hline
+$1$ & $26$ & \rouge{$6$} & \rouge{$-2$} & \rouge{$42$} & \\\hline
+$2$ & $48$ & \rouge{$22$} & \rouge{$16$} & \rouge{$18$} & \rouge{$-24$}\\\hline
+$3$ & $80$ & \rouge{$32$} & \rouge{$10$} & \rouge{$-6$} & \rouge{$-24$}\\\hline
+$4$ & $92$ & \rouge{$12$} & \rouge{$-20$} & \rouge{$-30$} & \rouge{$-24$}\\\hline
+$5$ & $30$ & \rouge{$-62$} & \rouge{$-74$} & \rouge{$-54$} & \rouge{$-24$}\\\hline
+\end{tabular}
+\rep{40pt}{a) 3\textsuperscript{es} différences constantes ($6$) : degré $3$ ; \ $a\cdot3!=6$ \ $\Rightarrow$ \ $a=1$\par
+b) 4\textsuperscript{es} différences constantes ($-24$) : degré $4$ ; \ $a\cdot4!=-24$ \ $\Rightarrow$ \ $a=-1$}
+\end{question}
+
+\begin{question}Une démographe prévoit que la population $P$ d'une ville dans $t$ années sera $P(t)=6t^4-5t^3+200t+12\,000$.\par
+a) Quelle est la valeur des différences finies constantes ?\par
+b) Quelle est la population actuelle de la ville ?\par
+c) Quelle sera la population dans $10$ ans ?
+\rep{80pt}{a) Degré $4$, $a=6$ : 4\textsuperscript{es} différences $=6\cdot4!=144$\par
+b) $P(0)=12\,000$ habitants\par
+c) $P(10)=60\,000-5\,000+2\,000+12\,000=69\,000$ habitants}
+\end{question}
+
+\begin{reponses}
+\item Rangée par rangée : $+$ pair Q2–Q1, 3, 4, 4 ; $+$ impair Q3–Q1, 4, 5, 5 ; $-$ pair Q3–Q4, 3, 4, 4 ; $-$ impair Q2–Q4, 4, 5, 5 ; $-$ impair point, 2, 3, 3 ; $+$ pair droite, 3, 4, 4 ; $+$ impair, 4, 4, 5 ; $-$ pair, 3, 3, 4
+\item $f$ : 4, $-$ ; $g$ : 5, $+$ ; $p$ : 3, $-$ ; $h$ : 4, $+$
+\item 1) B 2) F 3) D 4) A 5) C 6) E
+\item a) degré 2, $a=-4$ \ b) degré 4, $a=1$
+\item a) degré 3, $a=1$ \ b) degré 4, $a=-1$
+\item a) $144$ \ b) $12\,000$ \ c) $69\,000$
+\end{reponses}
+
+\end{document}

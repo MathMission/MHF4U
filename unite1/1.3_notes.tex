@@ -1,0 +1,132 @@
+\documentclass{mmebernatchez}
+\lecon{1.3}\titrelecon{La forme factorisée des fonctions polynomiales}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\newcommand{\caract}[5]{\par\vspace{3pt}\renewcommand{\arraystretch}{1.4}\begin{tabular}{|p{1.6cm}|p{2cm}|p{3.2cm}|p{4.2cm}|p{2.2cm}|}\hline
+\textbf{Degré} & \textbf{Coeff. dom.} & \textbf{Comportement} & \textbf{Zéros} & \textbf{Ord. à l'origine}\\\hline
+\rouge{#1} & \rouge{#2} & \rouge{#3} & \rouge{#4} & \rouge{#5}\\\hline\end{tabular}\par}
+\begin{document}
+
+\partie{A}{Investigation : la forme factorisée}
+
+Pour tracer le graphique de $f(x)=x^4+3x^3+x^2-3x-2$, il est plus utile d'examiner sa forme factorisée :
+\[f(x)=(x+1)^2(x+2)(x-1)\]
+
+\begin{exemple}[Investigation]
+\begin{minipage}[t]{0.4\linewidth}\vspace{0pt}
+\begin{tikzpicture}\begin{axis}[mmeb,width=5.4cm,height=5cm,xmin=-2.6,xmax=1.6,ymin=-3.5,ymax=3.5,xtick={-2,-1,1},ytick={-3,-2,-1,1,2,3}]
+\addplot[domain=-2.45:1.35,samples=100]{(x+1)^2*(x+2)*(x-1)};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.56\linewidth}\vspace{2pt}
+a) Quel est le degré ? \rouge{$4$}\par\vspace{4pt}
+b) Quel est le signe du coefficient dominant ? \rouge{positif}\par\vspace{4pt}
+c) Quels sont les zéros ? \rouge{$-2$, \ $-1$, \ $1$}\par\vspace{4pt}
+d) Quelle est l'ordonnée à l'origine ? \rouge{$-2$}\par\vspace{4pt}
+e) Les zéros divisent le graphique en intervalles. Complète le tableau.\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.4}\small
+\begin{tabular}{|l|c|c|c|c|}\hline
+Intervalle & \rouge{$x<-2$} & \rouge{$-2<x<-1$} & \rouge{$-1<x<1$} & \rouge{$x>1$}\\\hline
+Point d'essai & \rouge{$-3$} & \rouge{$-1{,}5$} & \rouge{$0$} & \rouge{$2$}\\\hline
+Signe de $f(x)$ & \rouge{$+$} & \rouge{$-$} & \rouge{$-$} & \rouge{$+$}\\\hline
+\end{tabular}
+\end{minipage}\par\vspace{6pt}
+f) Qu'arrive-t-il au signe de $f(x)$ près de chaque zéro ?
+\rep{40pt}{Le signe change à $x=-2$ et à $x=1$, mais \textbf{pas} à $x=-1$ : le graphique « rebondit » sur l'axe des $x$ à $x=-1$, où le facteur $(x+1)$ est au carré.}
+\end{exemple}
+
+\begin{aretenir}
+Les zéros d'une fonction correspondent aux racines de l'équation $f(x)=0$. Par exemple, $f(x)=(x-2)(x+1)$ a des zéros à \blanc{1cm}{$2$} et \blanc{1cm}{$-1$} : ce sont les racines de $(x-2)(x+1)=0$.\par\vspace{3pt}
+\textbf{Ordre} : l'exposant d'un facteur. Si $(x-a)$ est répété $n$ fois, alors $x=a$ est un zéro d'\blanc{1.4cm}{ordre $n$}.\par
+Ex. : $f(x)=(x-3)^2(x-1)$ a un zéro d'ordre \blanc{0.8cm}{$2$} à $x=3$ et un zéro d'ordre \blanc{0.8cm}{$1$} à $x=1$.\par\vspace{3pt}
+Le graphique \textbf{change de signe} aux zéros d'ordre \blanc{1.4cm}{impair}, mais \textbf{ne change pas} de signe aux zéros d'ordre \blanc{1.4cm}{pair}.
+\end{aretenir}
+
+\begin{center}
+\begin{tikzpicture}\begin{axis}[mmeb,width=9cm,height=5.2cm,xmin=-3,xmax=5,ymin=-2.5,ymax=6,xtick={-2,-1,1,2,3,4},ytick={-2,2,4}]
+\addplot[domain=-2.9:4.65,samples=150]{0.01*(x-1)*(x+2)^2*(x-4)^3};
+\pointplein{(axis cs:-2,0)}\pointplein{(axis cs:1,0)}\pointplein{(axis cs:4,0)}
+\node[font=\small] at (axis cs:1.6,-1.9) {$f(x)=0{,}01(x-1)(x+2)^2(x-4)^3$};
+\end{axis}\end{tikzpicture}\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.3}\small
+\begin{tabular}{|p{4.6cm}|p{4.6cm}|p{4.6cm}|}\hline
+\textbf{Ordre 2} : $x=-2$ & \textbf{Ordre 1} : $x=1$ & \textbf{Ordre 3} : $x=4$\\\hline
+Ne change pas de signe. Le graphique « \rouge{rebondit} » sur l'axe des $x$. Forme \rouge{parabolique}. &
+Change de signe. Le graphique « \rouge{passe tout droit} » à travers l'axe. Forme \rouge{linéaire}. &
+Change de signe. Le graphique s'aplatit en traversant l'axe. Forme \rouge{cubique} (en « S »).\\\hline
+\end{tabular}
+\end{center}
+
+\partie{B}{Analyser des graphiques}
+
+\begin{exemple}[Du graphique aux facteurs]
+Pour chaque graphique, détermine : i) le degré minimal et le signe du coefficient dominant ; ii) les zéros et les facteurs ; iii) les intervalles où la fonction est positive ou négative.\par\vspace{4pt}
+\begin{minipage}[t]{0.48\linewidth}\centering a)\par
+\begin{tikzpicture}\begin{axis}[mmeb,width=6cm,height=4.8cm,xmin=-8,xmax=6,ymin=-45,ymax=45,xtick={-6,-4,-2,2,4},ytick={-40,-20,20,40}]
+\addplot[domain=-7.3:5.3,samples=100]{-0.5*(x+6)*(x+2)*(x-4)};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\centering b)\par
+\begin{tikzpicture}\begin{axis}[mmeb,width=6cm,height=4.8cm,xmin=-4,xmax=4.5,ymin=-25,ymax=45,xtick={-3,-2,-1,1,2,3,4},ytick={-20,20,40}]
+\addplot[domain=-3.6:4.15,samples=100]{0.5*(x+3)*(x+1)*(x-3)^2};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\rep{110pt}{a) i) Degré $3$, coefficient dominant négatif (du Q2 au Q4). \ ii) Zéros $-6$, $-2$, $4$ ; facteurs $(x+6)(x+2)(x-4)$.\par
+iii) $f(x)>0$ sur $]-\infty\,;-6[$ et $]-2\,;4[$ ; \ $f(x)<0$ sur $]-6\,;-2[$ et $]4\,;+\infty[$\par\vspace{5pt}
+b) i) Degré $4$, coefficient dominant positif (du Q2 au Q1). \ ii) Zéros $-3$, $-1$, $3$ (ordre $2$) ; facteurs $(x+3)(x+1)(x-3)^2$.\par
+iii) $f(x)>0$ sur $]-\infty\,;-3[$, $]-1\,;3[$ et $]3\,;+\infty[$ ; \ $f(x)<0$ sur $]-3\,;-1[$}
+\end{exemple}
+
+\partie{C}{Esquisser à partir de la forme factorisée}
+
+\begin{aretenir}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{2.9cm}|p{2.8cm}|p{2.8cm}|p{2.6cm}|p{2.6cm}|}\hline
+\textbf{Degré} & \textbf{Coeff. dominant} & \textbf{Comportement} & \textbf{Zéros} & \textbf{Ord. à l'origine}\\\hline
+Additionne les exposants des facteurs qui contiennent $x$. & Multiplie les coefficients de $x$ de tous les facteurs. & Utilise le degré et le signe du coefficient dominant. & Pose chaque facteur égal à $0$ et résous. & Pose $x=0$ et calcule $y$.\\\hline
+\end{tabular}
+\end{aretenir}
+
+\begin{exemple}[Esquisser un graphique]
+Complète le tableau et esquisse le graphique de chaque fonction.\par\vspace{4pt}
+a) $f(x)=(x-1)(x+2)(x+3)$
+\caract{$3$}{$1$}{Q3 au Q1}{$1$, $-2$, $-3$}{$-6$}
+\grillegraphe{width=7cm,height=5cm,xmin=-4,xmax=2,ymin=-10,ymax=8,xtick={-3,...,1},ytick={-8,-4,4,8}}{\addplot[domain=-3.6:1.6,samples=80]{(x-1)*(x+2)*(x+3)};}
+b) $g(x)=-2(x-1)^2(x+2)$
+\caract{$3$}{$-2$}{Q2 au Q4}{$1$ (ordre $2$), $-2$}{$-4$}
+\grillegraphe{width=7cm,height=5cm,xmin=-3,xmax=2.5,ymin=-12,ymax=12,xtick={-2,-1,1,2},ytick={-8,-4,4,8}}{\addplot[domain=-2.7:1.9,samples=80]{-2*(x-1)^2*(x+2)};}
+c) $h(x)=-(2x+1)^3(x-3)$
+\caract{$4$}{$-8$}{Q3 au Q4}{$-\tfrac12$ (ordre $3$), $3$}{$3$}
+\grillegraphe{width=7cm,height=5cm,xmin=-1.5,xmax=3.5,ymin=-60,ymax=160,xtick={-1,1,2,3},ytick={-50,50,100,150}}{\addplot[domain=-1.1:3.3,samples=100]{-(2*x+1)^3*(x-3)};}
+d) $f(x)=x^4-4x^3+3x^2$ \quad (il faut d'abord factoriser)
+\rep{25pt}{$f(x)=x^2(x^2-4x+3)=x^2(x-1)(x-3)$}
+\caract{$4$}{$1$}{Q2 au Q1}{$0$ (ordre $2$), $1$, $3$}{$0$}
+\grillegraphe{width=7cm,height=5cm,xmin=-1.5,xmax=3.8,ymin=-6,ymax=8,xtick={-1,1,2,3},ytick={-4,4,8}}{\addplot[domain=-1.1:3.5,samples=100]{x^4-4*x^3+3*x^2};}
+\end{exemple}
+
+\partie{D}{De l'équation au graphique… et du graphique à l'équation}
+
+\begin{aretenir}
+\textbf{Étapes}\quad 1.~Écris l'équation de la famille de polynômes à l'aide des facteurs créés à partir des zéros : $y=a(\dots)(\dots)$.\quad
+2.~Substitue les coordonnées d'un autre point $(x,y)$.\quad 3.~Résous pour $a$.\quad 4.~Écris l'équation sous forme factorisée.
+\end{aretenir}
+
+\begin{exemple}[Trouver l'équation]
+\begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
+a) Écris l'équation de la fonction illustrée.\par
+\begin{tikzpicture}\begin{axis}[mmeb,width=5.6cm,height=4.8cm,xmin=-4.2,xmax=4,ymin=-12,ymax=16,xtick={-3,-2,-1,1,2,3},ytick={-10,-5,5,10,15}]
+\addplot[domain=-4:3.4,samples=100]{(1/3)*(x+3)^2*(x-1)*(x-3)};
+\pointplein{(axis cs:0,9)}\node[right,font=\small] at (axis cs:0.1,9.6) {$(0,9)$};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\linewidth}\vspace{10pt}
+\rep{140pt}{Zéros : $-3$ (ordre $2$, rebond), $1$, $3$ ; degré $4$.\par
+$y=a(x+3)^2(x-1)(x-3)$\par\vspace{3pt}
+Point $(0,9)$ : $9=a(9)(-1)(-3)=27a$ \ $\Rightarrow$ \ $a=\dfrac13$\par\vspace{3pt}
+$y=\dfrac13(x+3)^2(x-1)(x-3)$}
+\end{minipage}\par\vspace{6pt}
+b) Détermine l'équation d'une fonction polynomiale de degré $4$ qui a un zéro à $-1$ (ordre $3$) et un zéro à $1$, et dont l'ordonnée à l'origine est $-2$.
+\rep{80pt}{$y=a(x+1)^3(x-1)$\par
+Point $(0,-2)$ : $-2=a(1)^3(-1)=-a$ \ $\Rightarrow$ \ $a=2$\par\vspace{3pt}
+$y=2(x+1)^3(x-1)$}
+\end{exemple}
+
+\end{document}

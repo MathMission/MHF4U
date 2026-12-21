@@ -1,0 +1,48 @@
+\documentclass{mmebernatchez}
+\lecon{1.5}\titrelecon{La symétrie des fonctions polynomiales}\typedoc{Devoir}\credit{Kyle Jensen (jensenmath.ca)}
+\newcommand{\g}[5]{\begin{tikzpicture}\begin{axis}[mmeb,scale only axis,width=3cm,height=2.4cm,xmin=#1,xmax=#2,ymin=#3,ymax=#4,restrict y to domain=-60:60,xlabel={},ylabel={},ticklabel style={font=\tiny}]\addplot[domain=#1:#2,samples=150]{#5};\end{axis}\end{tikzpicture}}
+\begin{document}
+
+\begin{question}Détermine si chaque fonction est paire, impaire ou ni l'une ni l'autre. A-t-elle une symétrie par rapport à l'axe des $y$, par rapport à l'origine, ou ni l'une ni l'autre ?\par
+\makebox[0.33\linewidth][l]{a) $y=x^4-x^2$}\makebox[0.33\linewidth][l]{b) $y=-2x^3+5x$}\makebox[0.33\linewidth][l]{c) $y=-4x^3+2x^2$}\par
+\makebox[0.33\linewidth][l]{d) $y=x(2x+1)^2(x-4)$}\makebox[0.33\linewidth][l]{e) $y=-2x^6+x^4+8$}
+\rep{75pt}{a) paire, symétrie par rapport à l'axe des $y$ \quad b) impaire, symétrie par rapport à l'origine \quad c) ni l'une ni l'autre\par
+d) ni l'une ni l'autre (en développant : $4x^4-12x^3-15x^2-4x$, exposants pairs et impairs) \quad e) paire, symétrie par rapport à l'axe des $y$}
+\end{question}
+
+\begin{question}Indique si chaque fonction est paire ou impaire. Vérifie algébriquement.\par
+a) $f(x)=x^4-13x^2+36$ \qquad b) $g(x)=6x^5-7x^3-3x$
+\rep{95pt}{a) Paire : $f(-x)=(-x)^4-13(-x)^2+36=x^4-13x^2+36=f(x)$\par\vspace{4pt}
+b) Impaire : $g(-x)=6(-x)^5-7(-x)^3-3(-x)=-6x^5+7x^3+3x=-(6x^5-7x^3-3x)=-g(x)$}
+\end{question}
+
+\begin{question}
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}
+Utilise le graphique pour indiquer :\par
+a) les zéros\par b) le nombre de points tournants\par c) le degré minimal possible\par d) toute symétrie ; fonction paire ou impaire ?\par e) les intervalles où $f(x)<0$\par f) l'équation de la fonction
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
+\begin{tikzpicture}\begin{axis}[mmeb,width=6.4cm,height=4.8cm,xmin=-2.5,xmax=4.8,ymin=-25,ymax=22,xtick={-2,-1,1,2,3,4},ytick={-20,-10,10,20}]
+\addplot[domain=-2.3:4.6,samples=150]{-(x+1)^2*(x-2)*(x-4)};\pointplein{(axis cs:1,-12)}\node[below right,font=\scriptsize] at (axis cs:1,-12) {$(1,-12)$};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\rep{95pt}{a) $-1$ (ordre $2$), $2$, $4$ \quad b) $3$ \quad c) $4$ \quad d) aucune symétrie : ni paire ni impaire\par
+e) $]-\infty\,;-1[\ \cup\ ]-1\,;2[\ \cup\ ]4\,;+\infty[$\par
+f) $f(x)=k(x+1)^2(x-2)(x-4)$ ; $(1,-12)$ : $-12=k(4)(-1)(-3)=12k$, $k=-1$ ; \ $f(x)=-(x+1)^2(x-2)(x-4)$}
+\end{question}
+
+\begin{question}Indique si chaque fonction est paire, impaire ou ni l'une ni l'autre.\par\vspace{3pt}
+\begin{tabular}{cccc}
+1)\,\g{-4}{4}{-4}{4}{0.25*x^3-1.5*x} & 2)\,\g{-4}{4}{-4}{4}{0.4*(x-1)^3-1.2*(x-1)+1} & 3)\,\g{-4}{4}{-4}{4}{0.25*x^2-2} & 4)\,\g{-4}{4}{-4}{4}{-0.3*(x-0.5)^2+0.5}
+\end{tabular}
+\rep{22pt}{1) impaire \quad 2) ni l'une ni l'autre \quad 3) paire \quad 4) ni l'une ni l'autre}
+\end{question}
+
+\begin{reponses}
+\item a) paire b) impaire c) ni d) ni e) paire
+\item a) paire b) impaire
+\item a) $-1$ (ordre 2), 2, 4 b) 3 c) 4 d) aucune e) $]-\infty;-1[\cup]-1;2[\cup]4;+\infty[$ f) $-(x+1)^2(x-2)(x-4)$
+\item 1) impaire 2) ni 3) paire 4) ni
+\end{reponses}
+
+\end{document}

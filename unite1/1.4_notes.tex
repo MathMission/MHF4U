@@ -1,0 +1,143 @@
+\documentclass{mmebernatchez}
+\lecon{1.4}\titrelecon{Les transformations}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+% \tr{expression transformée} : graphique de y=x^4 (pâle) et de la fonction transformée (enseignante)
+\newcommand{\tr}[1]{\begin{tikzpicture}\begin{axis}[mmeb,scale only axis,restrict y to domain=-30:30,width=2.6cm,height=1.7cm,xmin=-4,xmax=4,ymin=-3,ymax=3,xtick={-4,-2,2,4},ytick={-2,2},xlabel={},ylabel={},ticklabel style={font=\tiny}]
+\addplot[encre!35,domain=-1.4:1.4,samples=60]{x^4};\ifenseignant\addplot[domain=-4:4,samples=200]{#1};\fi\end{axis}\end{tikzpicture}}
+\begin{document}
+
+\partie{A}{Investigation : les transformations}
+
+Forme générale : \quad $f(x)=a\big[k(x-d)\big]^n+c$\par
+Dans le tableau, le graphique pâle est $y=x^4$. Esquisse la fonction transformée et décris l'effet du paramètre.\par\vspace{4pt}
+
+{\renewcommand{\arraystretch}{1.2}\small
+\begin{center}
+\begin{tabular}{|c|c|p{5.4cm}|c|}\hline
+\textbf{Fonction} & \textbf{Paramètre} & \textbf{Transformation de $y=x^4$} & \textbf{Graphique}\\\hline
+$y=x^4+1$ & \rouge{$c=1$} & \rouge{translation de $1$ unité vers le haut} & \raisebox{-0.45\height}{\tr{x^4+1}}\\\hline
+$y=x^4-2$ & \rouge{$c=-2$} & \rouge{translation de $2$ unités vers le bas} & \raisebox{-0.45\height}{\tr{x^4-2}}\\\hline
+$y=(x-2)^4$ & \rouge{$d=2$} & \rouge{translation de $2$ unités vers la droite} & \raisebox{-0.45\height}{\tr{(x-2)^4}}\\\hline
+$y=(x+3)^4$ & \rouge{$d=-3$} & \rouge{translation de $3$ unités vers la gauche} & \raisebox{-0.45\height}{\tr{(x+3)^4}}\\\hline
+\end{tabular}
+\end{center}}
+{\renewcommand{\arraystretch}{1.2}\small
+\begin{center}
+\begin{tabular}{|c|c|p{5.4cm}|c|}\hline
+\textbf{Fonction} & \textbf{Paramètre} & \textbf{Transformation de $y=x^4$} & \textbf{Graphique}\\\hline
+$y=3x^4$ & \rouge{$a=3$} & \rouge{étirement vertical par un facteur de $3$} & \raisebox{-0.45\height}{\tr{3*x^4}}\\\hline
+$y=\frac12x^4$ & \rouge{$a=\frac12$} & \rouge{compression verticale par un facteur de $\frac12$} & \raisebox{-0.45\height}{\tr{0.5*x^4}}\\\hline
+$y=-2x^4$ & \rouge{$a=-2$} & \rouge{étirement vertical par un facteur de $2$ et réflexion verticale (par rapport à l'axe des $x$)} & \raisebox{-0.45\height}{\tr{-2*x^4}}\\\hline
+$y=(2x)^4$ & \rouge{$k=2$} & \rouge{compression horizontale par un facteur de $\frac12$} & \raisebox{-0.45\height}{\tr{(2*x)^4}}\\\hline
+$y=\left(\frac13x\right)^4$ & \rouge{$k=\frac13$} & \rouge{étirement horizontal par un facteur de $3$} & \raisebox{-0.45\height}{\tr{(x/3)^4}}\\\hline
+$y=(-2x)^4$ & \rouge{$k=-2$} & \rouge{compression horizontale par un facteur de $\frac12$ et réflexion horizontale (par rapport à l'axe des $y$)} & \raisebox{-0.45\height}{\tr{(-2*x)^4}}\\\hline
+\end{tabular}
+\end{center}}
+
+\begin{aretenir}[{Résumé : $f(x)=a\big[k(x-d)\big]^n+c$}]
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{7.3cm}p{7.3cm}@{}}
+\textbf{Valeur de $c$} & \textbf{Valeur de $d$}\\
+$c>0$ : \rouge{translation de $c$ unités vers le haut} & $d>0$ : \rouge{translation de $d$ unités vers la droite}\\
+$c<0$ : \rouge{translation de $|c|$ unités vers le bas} & $d<0$ : \rouge{translation de $|d|$ unités vers la gauche}\\[4pt]
+\textbf{Valeur de $a$} & \textbf{Valeur de $k$}\\
+$a>1$ ou $a<-1$ : \rouge{étirement vertical par un facteur de $|a|$} & $k>1$ ou $k<-1$ : \rouge{compression horizontale par un facteur de $\frac{1}{|k|}$}\\
+$-1<a<1$ : \rouge{compression verticale par un facteur de $|a|$} & $-1<k<1$ : \rouge{étirement horizontal par un facteur de $\frac{1}{|k|}$}\\
+$a<0$ : \rouge{réflexion verticale (par rapport à l'axe des $x$)} & $k<0$ : \rouge{réflexion horizontale (par rapport à l'axe des $y$)}\\
+\end{tabular}\par\vspace{4pt}
+$a$ et $c$ causent les transformations \blanc{2.6cm}{VERTICALES} : elles affectent les coordonnées $y$.\par
+$k$ et $d$ causent les transformations \blanc{2.6cm}{HORIZONTALES} : elles affectent les coordonnées $x$.\par
+Applique les étirements, compressions et réflexions ($a$ et $k$) \textbf{avant} les translations ($d$ et $c$).
+\end{aretenir}
+
+\partie{B}{Décrire les transformations à partir d'une équation}
+
+\begin{exemple}[Décrire des transformations]
+Décris les transformations qui transforment $f(x)$ en $g(x)$, écris l'équation de $g(x)$, puis donne son domaine et son image.\par\vspace{3pt}
+a) $f(x)=x^4$ ; \quad $g(x)=2f\!\left[\tfrac13(x-5)\right]$
+\rep{70pt}{$a=2$ : étirement vertical par un facteur de $2$ \ ($2y$)\par
+$k=\frac13$ : étirement horizontal par un facteur de $3$ \ ($3x$) \qquad $d=5$ : translation de $5$ unités vers la droite \ ($x+5$)\par
+$g(x)=2\left[\frac13(x-5)\right]^4$ \quad D : $\mathbb R$ ; \ I : $[0\,;+\infty[$}
+b) $f(x)=x^3$ ; \quad $g(x)=\frac14f\big[-2(x-3)\big]+4$
+\rep{80pt}{$a=\frac14$ : compression verticale par un facteur de $\frac14$ \ ($\frac y4$)\par
+$k=-2$ : compression horizontale par un facteur de $\frac12$ et réflexion horizontale \ ($\frac{x}{-2}$)\par
+$d=3$ : $3$ unités vers la droite \ ($x+3$) \qquad $c=4$ : $4$ unités vers le haut \ ($y+4$)\par
+$g(x)=\frac14\big[-2(x-3)\big]^3+4$ \quad D : $\mathbb R$ ; \ I : $\mathbb R$}
+\end{exemple}
+
+\partie{C}{Appliquer des transformations pour esquisser un graphique}
+
+\begin{aretenir}
+Pour chaque point clé $(x,y)$ de la fonction mère, le point correspondant de la fonction transformée est \quad $\left(\dfrac{x}{k}+d\ ,\ ay+c\right)$.\par
+Choisis toujours $x=-2,-1,0,1,2$ pour la fonction mère.
+\end{aretenir}
+
+\begin{exemple}[Esquisser avec un tableau de valeurs]
+Le graphique de $f(x)=x^3$ est transformé pour obtenir $g(x)=3\big[-2(x+1)\big]^3+5$.\par
+a) Donne les paramètres et décris les transformations.
+\rep{55pt}{$a=3$ : étirement vertical par un facteur de $3$ ; \ $k=-2$ : compression horizontale par un facteur de $\frac12$ et réflexion horizontale ;\par $d=-1$ : $1$ unité vers la gauche ; \ $c=5$ : $5$ unités vers le haut}
+\begin{minipage}[t]{0.45\linewidth}\vspace{0pt}
+b) Dresse un tableau de valeurs.\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c||c|c|}\hline
+\multicolumn{2}{|c||}{$f(x)=x^3$} & \multicolumn{2}{c|}{$g(x)$}\\\hline
+$x$ & $y$ & \rouge{$\frac{x}{-2}-1$} & \rouge{$3y+5$}\\\hline
+$-2$ & $-8$ & \rouge{$0$} & \rouge{$-19$}\\\hline
+$-1$ & $-1$ & \rouge{$-0{,}5$} & \rouge{$2$}\\\hline
+$0$ & $0$ & \rouge{$-1$} & \rouge{$5$}\\\hline
+$1$ & $1$ & \rouge{$-1{,}5$} & \rouge{$8$}\\\hline
+$2$ & $8$ & \rouge{$-2$} & \rouge{$29$}\\\hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\linewidth}\vspace{0pt}
+c) Trace $f$ et $g$ sur la même grille.
+\grillegraphe{width=6.4cm,height=5.4cm,xmin=-3,xmax=3,ymin=-20,ymax=30,xtick={-2,...,2},ytick={-20,-10,10,20,30}}{\addplot[encre!35,domain=-2:2,samples=60]{x^3};\addplot[domain=-2.05:0.05,samples=80]{3*(-2*(x+1))^3+5};}
+\end{minipage}
+\end{exemple}
+
+\begin{exemple}[Une autre esquisse]
+Le graphique de $f(x)=x^4$ est transformé pour obtenir $g(x)=-\left(\frac13x+2\right)^4-1$.\par
+a) Donne les paramètres et décris les transformations. \emph{Il faut d'abord mettre $k$ en évidence.}
+\rep{55pt}{$g(x)=-\left[\frac13(x+6)\right]^4-1$\par
+$a=-1$ : réflexion verticale ; \ $k=\frac13$ : étirement horizontal par un facteur de $3$ ; \ $d=-6$ : $6$ unités vers la gauche ; \ $c=-1$ : $1$ unité vers le bas}
+\begin{minipage}[t]{0.45\linewidth}\vspace{0pt}
+b) Dresse un tableau de valeurs.\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c||c|c|}\hline
+\multicolumn{2}{|c||}{$f(x)=x^4$} & \multicolumn{2}{c|}{$g(x)$}\\\hline
+$x$ & $y$ & \rouge{$3x-6$} & \rouge{$-y-1$}\\\hline
+$-2$ & $16$ & \rouge{$-12$} & \rouge{$-17$}\\\hline
+$-1$ & $1$ & \rouge{$-9$} & \rouge{$-2$}\\\hline
+$0$ & $0$ & \rouge{$-6$} & \rouge{$-1$}\\\hline
+$1$ & $1$ & \rouge{$-3$} & \rouge{$-2$}\\\hline
+$2$ & $16$ & \rouge{$0$} & \rouge{$-17$}\\\hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\linewidth}\vspace{0pt}
+c) Trace $f$ et $g$ sur la même grille.
+\grillegraphe{width=6.4cm,height=5.4cm,xmin=-13,xmax=3,ymin=-18,ymax=18,xtick={-12,-9,-6,-3},ytick={-15,-10,-5,5,10,15}}{\addplot[encre!35,domain=-2.05:2.05,samples=60]{x^4};\addplot[domain=-12.2:0.2,samples=100]{-((x+6)/3)^4-1};}
+\end{minipage}
+\end{exemple}
+
+\partie{D}{Trouver l'équation à partir d'un graphique}
+
+\begin{exemple}[Du graphique à l'équation]
+Des transformations sont appliquées à une fonction puissance pour obtenir le graphique en bleu (le graphique pâle est la fonction mère). Détermine l'équation de la fonction transformée, puis son domaine et son image.\par\vspace{3pt}
+\begin{minipage}[t]{0.48\linewidth}\centering a)\par
+\begin{tikzpicture}\begin{axis}[mmeb,width=6cm,height=5cm,xmin=-5.5,xmax=2.5,ymin=-6,ymax=10,xtick={-4,-3,-2,-1,1,2},ytick={-5,5}]
+\addplot[encre!35,domain=-1.7:1.7,samples=60]{x^4};\addplot[domain=-5.2:-0.8,samples=80]{(x+3)^4-5};
+\node[encre!60,font=\scriptsize] at (axis cs:1.5,8) {$y=x^4$};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\centering b)\par
+\begin{tikzpicture}\begin{axis}[mmeb,width=6cm,height=5cm,xmin=-3,xmax=8,ymin=-10,ymax=10,xtick={-2,2,4,5,6},ytick={-5,5}]
+\addplot[encre!35,domain=-2.1:2.1,samples=60]{x^3};\addplot[domain=2.85:7.15,samples=80]{-(x-5)^3};
+\node[encre!60,font=\scriptsize] at (axis cs:-1.8,6) {$y=x^3$};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\rep{100pt}{a) Même forme que la fonction mère : ni étirement ni compression. Translation de $3$ unités vers la gauche ($d=-3$) et de $5$ unités vers le bas ($c=-5$).\par
+$g(x)=(x+3)^4-5$ \quad D : $\mathbb R$ ; \ I : $[-5\,;+\infty[$\par\vspace{5pt}
+b) Même forme, mais réfléchie verticalement ($a=-1$) et translatée de $5$ unités vers la droite ($d=5$).\par
+$g(x)=-(x-5)^3$ \quad D : $\mathbb R$ ; \ I : $\mathbb R$}
+\end{exemple}
+
+\end{document}

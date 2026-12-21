@@ -1,0 +1,70 @@
+\documentclass{mmebernatchez}
+\lecon{1.1}\titrelecon{Les fonctions puissances}\typedoc{Devoir}\credit{Kyle Jensen (jensenmath.ca)}
+\newcommand{\mini}[2]{\begin{tikzpicture}\begin{axis}[mmeb,scale only axis,width=2.3cm,height=1.7cm,clip=true,xtick=\empty,ytick=\empty,grid=none,xlabel={},ylabel={},#1]#2\end{axis}\end{tikzpicture}}
+\begin{document}
+
+\begin{question}Lesquelles de ces fonctions sont polynomiales ?\par
+\makebox[0.33\linewidth][l]{a) $p(x)=\cos x$}\makebox[0.33\linewidth][l]{b) $h(x)=-7x$}\makebox[0.33\linewidth][l]{c) $f(x)=2x^4$}\par
+\makebox[0.33\linewidth][l]{d) $y=3x^5-2x^3+x^2-1$}\makebox[0.33\linewidth][l]{e) $k(x)=8^x$}\makebox[0.33\linewidth][l]{f) $y=x^{-3}$}
+\rep{40pt}{a) Non \quad b) Oui \quad c) Oui \quad d) Oui \quad e) Non (exponentielle) \quad f) Non (exposant négatif)}
+\end{question}
+
+\begin{question}Donne le degré et le coefficient dominant de chaque polynôme.\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|p{4.6cm}|c|c|}\hline
+\textbf{Polynôme} & \textbf{Degré} & \textbf{Coefficient dominant}\\\hline
+$y=5x^4-3x^3+4$ & \makebox[2cm]{\rouge{$4$}} & \makebox[3.4cm]{\rouge{$5$}}\\\hline
+$y=-x+2$ & \rouge{$1$} & \rouge{$-1$}\\\hline
+$y=8x^2$ & \rouge{$2$} & \rouge{$8$}\\\hline
+$y=-\dfrac{x^3}{4}+4x-3$ & \rouge{$3$} & \rouge{$-\dfrac14$}\\\hline
+$y=-5$ & \rouge{$0$} & \rouge{$-5$}\\\hline
+$y=x^2-3x$ & \rouge{$2$} & \rouge{$1$}\\\hline
+\end{tabular}
+\end{question}
+
+\begin{question}Complète le tableau.\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.3}
+\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|c|c|c|c|c|}\hline
+\textbf{Graphique} & \textbf{Degré} & \textbf{Coeff. dom.} & \textbf{Domaine et image} & \textbf{Symétrie} & \textbf{Comportement}\\\hline
+\raisebox{-0.45\height}{\mini{xmin=-2,xmax=2,ymin=-3,ymax=0.5}{\addplot[domain=-1.3:1.3,samples=40]{-x^4};}} & \rouge{pair} & \rouge{négatif} & \rouge{D : $\mathbb R$ ; I : $]-\infty\,;0]$} & \rouge{droite} & \rouge{Q3 au Q4}\\\hline
+\raisebox{-0.45\height}{\mini{xmin=-2,xmax=2,ymin=-3,ymax=3}{\addplot[domain=-1.4:1.4,samples=40]{x^3};}} & \rouge{impair} & \rouge{positif} & \rouge{D : $\mathbb R$ ; I : $\mathbb R$} & \rouge{point} & \rouge{Q3 au Q1}\\\hline
+\raisebox{-0.45\height}{\mini{xmin=-2,xmax=2,ymin=-3,ymax=3}{\addplot[domain=-1.24:1.24,samples=40]{-x^5};}} & \rouge{impair} & \rouge{négatif} & \rouge{D : $\mathbb R$ ; I : $\mathbb R$} & \rouge{point} & \rouge{Q2 au Q4}\\\hline
+\raisebox{-0.45\height}{\mini{xmin=-2,xmax=2,ymin=-0.5,ymax=3}{\addplot[domain=-1.2:1.2,samples=40]{x^6};}} & \rouge{pair} & \rouge{positif} & \rouge{D : $\mathbb R$ ; I : $[0\,;+\infty[$} & \rouge{droite} & \rouge{Q2 au Q1}\\\hline
+\raisebox{-0.45\height}{\mini{xmin=-3,xmax=3,ymin=-3,ymax=3}{\addplot[domain=-2.6:2.6]{-x};}} & \rouge{impair} & \rouge{négatif} & \rouge{D : $\mathbb R$ ; I : $\mathbb R$} & \rouge{point} & \rouge{Q2 au Q4}\\\hline
+\end{tabular}
+\end{question}
+
+\begin{question}Associe chaque fonction à son comportement à l'infini.\par
+$y=-x^8$, \ $y=\tfrac37x^2$, \ $y=5x$, \ $y=4x^5$, \ $y=-x^3$, \ $y=-0{,}1x^{11}$, \ $y=2x^4$, \ $y=-9x^{10}$\par\vspace{3pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{3.2cm}|p{8cm}|}\hline
+\textbf{Comportement} & \textbf{Fonctions}\\\hline
+Du Q3 au Q1 & \rouge{$y=5x$, \ $y=4x^5$}\\\hline
+Du Q2 au Q4 & \rouge{$y=-x^3$, \ $y=-0{,}1x^{11}$}\\\hline
+Du Q2 au Q1 & \rouge{$y=\tfrac37x^2$, \ $y=2x^4$}\\\hline
+Du Q3 au Q4 & \rouge{$y=-x^8$, \ $y=-9x^{10}$}\\\hline
+\end{tabular}
+\end{question}
+
+\begin{question}Indique si chaque graphique représente une fonction puissance, une fonction exponentielle, une fonction périodique ou aucune de ces réponses.\par\vspace{3pt}
+\begin{tabular}{cccc}
+a) \raisebox{-0.45\height}{\mini{xmin=-2,xmax=2,ymin=-3,ymax=3}{\addplot[domain=-1.4:1.4,samples=40]{-x^3};}} &
+b) \raisebox{-0.45\height}{\mini{xmin=-3,xmax=2,ymin=-0.5,ymax=4}{\addplot[domain=-2.8:1.9,samples=40]{2^x};}} &
+c) \raisebox{-0.45\height}{\mini{xmin=-7,xmax=7,ymin=-1.6,ymax=1.6}{\addplot[domain=-6.6:6.6,samples=80]{sin(deg(x))};}} &
+d) \raisebox{-0.45\height}{\mini{xmin=-3,xmax=3,ymin=-1,ymax=3}{\addplot[domain=-2.7:2.7]{2};}}\\[30pt]
+e) \raisebox{-0.45\height}{\mini{xmin=-0.5,xmax=6,ymin=-0.5,ymax=3}{\addplot[domain=0:5.8,samples=60]{sqrt(x)};}} &
+f) \raisebox{-0.45\height}{\mini{xmin=-4,xmax=4,ymin=-4,ymax=4,restrict y to domain=-4:4}{\addplot[domain=0.28:3.8,samples=40]{1/x};\addplot[domain=-3.8:-0.28,samples=40]{1/x};}} &
+g) \raisebox{-0.45\height}{\mini{xmin=-2,xmax=2,ymin=-0.5,ymax=3}{\addplot[domain=-1.7:1.7,samples=40]{x^2};}} & \\
+\end{tabular}
+\rep{40pt}{a) puissance \quad b) exponentielle \quad c) périodique \quad d) puissance (degré $0$) \quad e) aucune (racine carrée) \quad f) aucune (rationnelle) \quad g) puissance}
+\end{question}
+
+\begin{reponses}
+\item a) Non b) Oui c) Oui d) Oui e) Non f) Non
+\item $4$, $5$ ; $1$, $-1$ ; $2$, $8$ ; $3$, $-\frac14$ ; $0$, $-5$ ; $2$, $1$
+\item pair, $-$, I : $]-\infty;0]$, droite, Q3–Q4 ; impair, $+$, $\mathbb R$, point, Q3–Q1 ; impair, $-$, $\mathbb R$, point, Q2–Q4 ; pair, $+$, $[0;+\infty[$, droite, Q2–Q1 ; impair, $-$, $\mathbb R$, point, Q2–Q4
+\item Q3–Q1 : $5x$, $4x^5$ ; Q2–Q4 : $-x^3$, $-0{,}1x^{11}$ ; Q2–Q1 : $\frac37x^2$, $2x^4$ ; Q3–Q4 : $-x^8$, $-9x^{10}$
+\item a) puissance b) exponentielle c) périodique d) puissance e) aucune f) aucune g) puissance
+\end{reponses}
+
+\end{document}

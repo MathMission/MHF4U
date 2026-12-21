@@ -1,0 +1,91 @@
+\documentclass{mmebernatchez}
+\lecon{1.4}\titrelecon{Les transformations}\typedoc{Devoir}\credit{Kyle Jensen (jensenmath.ca)}
+\newcommand{\g}[5]{\begin{tikzpicture}\begin{axis}[mmeb,scale only axis,width=2.8cm,height=2.4cm,xmin=#1,xmax=#2,ymin=#3,ymax=#4,restrict y to domain=-60:60,xlabel={},ylabel={},ticklabel style={font=\tiny}]\addplot[domain=#1:#2,samples=150]{#5};\end{axis}\end{tikzpicture}}
+\newcommand{\pts}[2]{\renewcommand{\arraystretch}{1.2}\begin{tabular}{|c|c|}\hline\multicolumn{2}{|c|}{$f(x)=#1$}\\\hline$x$&$y$\\\hline#2\end{tabular}}
+\begin{document}
+
+\begin{question}Associe chaque graphique à la fonction correspondante.\par
+\makebox[0.5\linewidth][l]{A) $y=2(x-3)^3+1$}\makebox[0.5\linewidth][l]{B) $y=-\frac13(x+1)^3-1$}\par
+\makebox[0.5\linewidth][l]{C) $y=0{,}2(x-4)^4-3$}\makebox[0.5\linewidth][l]{D) $y=-1{,}5(x+3)^4+4$}\par\vspace{3pt}
+\begin{tabular}{cccc}
+1)\,\g{-2}{6}{-4}{6}{0.2*(x-4)^4-3} & 2)\,\g{-4}{4}{-6}{6}{2*(x-3)^3+1} & 3)\,\g{-4}{4}{-6}{6}{-(x+1)^3/3-1} & 4)\,\g{-4}{4}{-6}{6}{-1.5*(x+3)^4+4}
+\end{tabular}
+\rep{22pt}{1) C \quad 2) A \quad 3) B \quad 4) D}
+\end{question}
+
+\begin{question}Énumère les points clés ($x=-2$ à $2$) de chaque fonction mère.\par\vspace{3pt}
+\pts{x^2}{$-2$&\rouge{$4$}\\\hline$-1$&\rouge{$1$}\\\hline$0$&\rouge{$0$}\\\hline$1$&\rouge{$1$}\\\hline$2$&\rouge{$4$}\\\hline}\hfill
+\pts{x^3}{$-2$&\rouge{$-8$}\\\hline$-1$&\rouge{$-1$}\\\hline$0$&\rouge{$0$}\\\hline$1$&\rouge{$1$}\\\hline$2$&\rouge{$8$}\\\hline}\hfill
+\pts{x^4}{$-2$&\rouge{$16$}\\\hline$-1$&\rouge{$1$}\\\hline$0$&\rouge{$0$}\\\hline$1$&\rouge{$1$}\\\hline$2$&\rouge{$16$}\\\hline}\hfill
+\pts{x^5}{$-2$&\rouge{$-32$}\\\hline$-1$&\rouge{$-1$}\\\hline$0$&\rouge{$0$}\\\hline$1$&\rouge{$1$}\\\hline$2$&\rouge{$32$}\\\hline}
+\end{question}
+
+\begin{question}Détermine les valeurs de $a$, $k$, $d$ et $c$ et explique quelle transformation chacune applique à la fonction mère.\par
+a) $f(x)=-2(x-1)^2$ \qquad b) $g(x)=\left[-\frac13(x+5)\right]^4-1$
+\rep{95pt}{a) $a=-2$ : réflexion verticale et étirement vertical par un facteur de $2$ ($-2y$) ; \ $d=1$ : $1$ unité vers la droite ($x+1$) ; $k=1$, $c=0$\par\vspace{4pt}
+b) $k=-\frac13$ : réflexion horizontale et étirement horizontal par un facteur de $3$ ($-3x$) ; \ $d=-5$ : $5$ unités vers la gauche ($x-5$) ;\par $c=-1$ : $1$ unité vers le bas ($y-1$) ; $a=1$}
+\end{question}
+
+\begin{question}Écris l'équation complète à partir de la fonction mère et de la fonction transformée.\par
+a) $f(x)=x^5$, \ $g(x)=-3f\big[2(x+5)\big]-1$ \qquad b) $f(x)=x^3$, \ $g(x)=\frac12f\!\left[-\frac14(x-4)\right]+7$
+\rep{40pt}{a) $g(x)=-3\big[2(x+5)\big]^5-1$ \qquad b) $g(x)=\frac12\left[-\frac14(x-4)\right]^3+7$}
+\end{question}
+
+\begin{question}Utilise les points clés de la fonction mère pour effectuer les transformations. Trace la fonction mère et la fonction transformée, puis écris l'équation de la fonction transformée.\par\vspace{3pt}
+a) $f(x)=x^4$, \ $g(x)=\frac12f\big[-(x-5)\big]+1$\par\vspace{3pt}
+\begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c||c|c|}\hline
+$x$ & $y$ & \rouge{$-x+5$} & \rouge{$\frac y2+1$}\\\hline
+$-2$ & $16$ & \rouge{$7$} & \rouge{$9$}\\\hline
+$-1$ & $1$ & \rouge{$6$} & \rouge{$1{,}5$}\\\hline
+$0$ & $0$ & \rouge{$5$} & \rouge{$1$}\\\hline
+$1$ & $1$ & \rouge{$4$} & \rouge{$1{,}5$}\\\hline
+$2$ & $16$ & \rouge{$3$} & \rouge{$9$}\\\hline
+\end{tabular}\par\vspace{4pt}
+\rouge{$g(x)=\frac12(x-5)^4+1$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
+\grillegraphe{width=6cm,height=4.6cm,xmin=-3,xmax=9,ymin=-2,ymax=12,xtick={-2,2,4,6,8},ytick={2,4,6,8,10}}{\addplot[encre!35,domain=-1.9:1.9,samples=60]{x^4};\addplot[domain=2.9:7.1,samples=80]{0.5*(x-5)^4+1};}
+\end{minipage}
+\end{question}
+
+\begin{question}Même consigne qu'au numéro précédent.\par\vspace{3pt}
+b) $f(x)=x^3$, \ $g(x)=-f\big[-2(x+1)\big]+6$\par\vspace{3pt}
+\begin{minipage}[t]{0.44\linewidth}\vspace{0pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c||c|c|}\hline
+$x$ & $y$ & \rouge{$\frac{x}{-2}-1$} & \rouge{$-y+6$}\\\hline
+$-2$ & $-8$ & \rouge{$0$} & \rouge{$14$}\\\hline
+$-1$ & $-1$ & \rouge{$-0{,}5$} & \rouge{$7$}\\\hline
+$0$ & $0$ & \rouge{$-1$} & \rouge{$6$}\\\hline
+$1$ & $1$ & \rouge{$-1{,}5$} & \rouge{$5$}\\\hline
+$2$ & $8$ & \rouge{$-2$} & \rouge{$-2$}\\\hline
+\end{tabular}\par\vspace{4pt}
+\rouge{$g(x)=-\big[-2(x+1)\big]^3+6=8(x+1)^3+6$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
+\grillegraphe{width=6cm,height=4.6cm,xmin=-3,xmax=3,ymin=-10,ymax=16,xtick={-2,-1,1,2},ytick={-8,-4,4,8,12}}{\addplot[encre!35,domain=-2.1:2.1,samples=60]{x^3};\addplot[domain=-2.05:0.05,samples=80]{8*(x+1)^3+6};}
+\end{minipage}
+\end{question}
+
+\begin{question}Écris l'équation de la fonction qui résulte des transformations données.\par
+a) $f(x)=x^4$ est translatée de $2$ unités vers la gauche et de $3$ unités vers le haut.\par
+b) $f(x)=x^5$ est étirée horizontalement par un facteur de $5$ et translatée de $12$ unités vers la gauche.\par
+c) $f(x)=x^4$ est étirée verticalement par un facteur de $3$, réfléchie par rapport à l'axe des $x$, et translatée de $6$ unités vers le bas et de $1$ unité vers la gauche.\par
+d) $f(x)=x^6$ est réfléchie par rapport à l'axe des $x$, étirée horizontalement par un facteur de $5$, réfléchie par rapport à l'axe des $y$, et translatée de $3$ unités vers le bas et de $1$ unité vers la droite.
+\rep{75pt}{a) $g(x)=(x+2)^4+3$ \qquad b) $g(x)=\left[\frac15(x+12)\right]^5$\par\vspace{4pt}
+c) $g(x)=-3(x+1)^4-6$ \qquad d) $g(x)=-\left[-\frac15(x-1)\right]^6-3$}
+\end{question}
+
+\begin{reponses}
+\item 1) C \ 2) A \ 3) B \ 4) D
+\item $x^2$ : 4, 1, 0, 1, 4 ; $x^3$ : $-8,-1,0,1,8$ ; $x^4$ : 16, 1, 0, 1, 16 ; $x^5$ : $-32,-1,0,1,32$
+\item a) $a=-2$, $d=1$ \ b) $k=-\frac13$, $d=-5$, $c=-1$
+\item a) $-3[2(x+5)]^5-1$ \ b) $\frac12[-\frac14(x-4)]^3+7$
+\item $g(x)=\frac12(x-5)^4+1$
+\item $g(x)=8(x+1)^3+6$
+\item a) $(x+2)^4+3$ b) $[\frac15(x+12)]^5$ c) $-3(x+1)^4-6$ d) $-[-\frac15(x-1)]^6-3$
+\end{reponses}
+
+\end{document}

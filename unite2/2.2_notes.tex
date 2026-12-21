@@ -1,0 +1,76 @@
+\documentclass{mmebernatchez}
+\lecon{2.2}\titrelecon{La division synthétique}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\begin{document}
+
+\begin{aretenir}
+La \textbf{division synthétique} est une façon rapide de diviser un polynôme par un binôme de la forme $x-b$.\par
+\textbf{Important} (division longue ou synthétique) : les termes sont ordonnés par degré décroissant, et on écrit $0$ comme coefficient de toute puissance manquante.
+\end{aretenir}
+
+\partie{A}{Division synthétique par un binôme de la forme $x-b$}
+
+\begin{aretenir}
+\begin{enumerate}[leftmargin=18pt,itemsep=1pt]
+\item Écris les coefficients du dividende sur la première rangée. À gauche, écris $b$ (le zéro du diviseur).
+\item Abaisse le premier coefficient : c'est le premier coefficient du quotient.
+\item Multiplie-le par $b$ et écris le produit sous le coefficient suivant. Additionne.
+\item Répète jusqu'à la fin. Le dernier nombre est le \textbf{reste} ; les autres sont les coefficients du \textbf{quotient}, qui a un degré de moins que le dividende.
+\end{enumerate}
+\end{aretenir}
+
+\begin{exemple}[Division synthétique]
+Divise $3x^3-5x^2-7x-1$ par $x-3$. \ (Ici, $b=3$.)
+\horner{3}{3x^3-5x^2-7x-1}{2.4cm}
+\rep{35pt}{$\dfrac{3x^3-5x^2-7x-1}{x-3}=3x^2+4x+5+\dfrac{14}{x-3}$ \qquad ou \qquad $3x^3-5x^2-7x-1=(x-3)(3x^2+4x+5)+14$}
+\end{exemple}
+
+\begin{exemple}[Écrire l'énoncé de vérification]
+Utilise la division synthétique. Écris ensuite l'énoncé de multiplication qui permet de vérifier la division.\par\vspace{3pt}
+a) $(x^4-2x^3+13x-6)\div(x+2)$ \qquad \emph{Réécris le dividende avec la puissance manquante : \rouge{$x^4-2x^3+0x^2+13x-6$}}
+\horner{-2}{x^4-2x^3+0x^2+13x-6}{2.4cm}
+\rep{40pt}{$x^4-2x^3+13x-6=(x+2)(x^3-4x^2+8x-3)$\par Le reste est nul : $x+2$ et $x^3-4x^2+8x-3$ sont des \textbf{facteurs} du dividende.}
+b) $(2x^3-5x^2+8x+4)\div(x-3)$
+\horner{3}{2x^3-5x^2+8x+4}{2.4cm}
+\rep{25pt}{$2x^3-5x^2+8x+4=(x-3)(2x^2+x+11)+37$}
+\end{exemple}
+
+\partie{B}{Division synthétique par un binôme de la forme $ax-b$}
+
+\begin{aretenir}
+Pour utiliser la division synthétique, le diviseur doit être de la forme $x-b$. On met donc le coefficient de $x$ en évidence :\quad $2x+3=2\left(x+\frac32\right)$, \ donc $b=-\frac32$.\par
+On divise par $x+\frac32$, puis on n'oublie pas de \textbf{diviser le quotient par $2$}.
+\end{aretenir}
+
+\begin{exemple}[Diviseur de la forme $ax-b$]
+Divise $6x^3+5x^2-16x-15$ par $2x+3$.
+\horner{-3/2}{6x^3+5x^2-16x-15}{2.6cm}
+\rep{55pt}{Quotient de la division par $x+\frac32$ : $6x^2-4x-10$ ; reste $0$.\par
+On divise par $2$ : \ $\dfrac{6x^2-4x-10}{2}=3x^2-2x-5$ \qquad $6x^3+5x^2-16x-15=(2x+3)(3x^2-2x-5)$}
+Vérifie ta réponse à l'aide de la division longue.
+\divlongue{6x^3+5x^2-16x-15}{2x+3}{4cm}
+\end{exemple}
+
+\begin{aretenir}
+La division synthétique ne fonctionne qu'avec un diviseur \textbf{linéaire}. Elle est surtout utile avec un diviseur de la forme $x-b$. Avec $ax-b$, elle fonctionne, mais la division longue peut être plus simple. Avec un diviseur de degré $2$ ou plus, il faut la division longue.
+\end{aretenir}
+
+\begin{exemple}[Choisir une stratégie]
+Trouve chaque quotient en choisissant une stratégie appropriée.\par\vspace{3pt}
+a) $(x^3-4x^2+2x+3)\div(x-3)$
+\rep{15pt}{Division synthétique : diviseur linéaire de la forme $x-b$.}
+\horner{3}{x^3-4x^2+2x+3}{2.4cm}
+\rep{20pt}{$x^3-4x^2+2x+3=(x-3)(x^2-x-1)$}
+b) $(12x^4-56x^3+59x^2+9x-18)\div(2x+1)$
+\rep{15pt}{Division longue (ou synthétique avec $b=-\frac12$, puis diviser par $2$).}
+\divlongue{12x^4-56x^3+59x^2+9x-18}{2x+1}{5cm}
+\rep{20pt}{$12x^4-56x^3+59x^2+9x-18=(2x+1)(6x^3-31x^2+45x-18)$}
+c) $(x^4-2x^3+5x+3)\div(x^2+2x+1)$
+\rep{15pt}{Division longue : le diviseur n'est pas linéaire.}
+\divlongue{x^4-2x^3+0x^2+5x+3}{x^2+2x+1}{4.6cm}
+\rep{20pt}{$x^4-2x^3+5x+3=(x^2+2x+1)(x^2-4x+7)-5x-4$}
+d) $(x^4-x^3-x^2+2x+1)\div(x^2+2)$
+\divlongue{x^4-x^3-x^2+2x+1}{x^2+0x+2}{4.6cm}
+\rep{20pt}{$x^4-x^3-x^2+2x+1=(x^2+2)(x^2-x-3)+4x+7$}
+\end{exemple}
+
+\end{document}

@@ -1,0 +1,41 @@
+\documentclass{mmebernatchez}
+\lecon{2.2}\titrelecon{La division synthétique}\typedoc{Devoir}\credit{Kyle Jensen (jensenmath.ca)}
+\begin{document}
+
+\begin{question}Utilise la division synthétique. Exprime ta réponse à l'aide de l'énoncé qui permet de vérifier la division.\par
+\makebox[0.5\linewidth][l]{a) $(x^3-7x-6)\div(x-3)$}\makebox[0.5\linewidth][l]{b) $(2x^3-7x^2-7x+19)\div(x-1)$}\par
+\makebox[0.5\linewidth][l]{c) $(6x^4+13x^3-34x^2-47x+28)\div(x+3)$}\makebox[0.5\linewidth][l]{d) $(2x^3+x^2-22x+20)\div(2x-3)$}
+\rep{230pt}{a) $x^3-7x-6=(x-3)(x^2+3x+2)$ \quad (reste $0$)\par\vspace{6pt}
+b) $2x^3-7x^2-7x+19=(x-1)(2x^2-5x-12)+7$\par\vspace{6pt}
+c) $6x^4+13x^3-34x^2-47x+28=(x+3)(6x^3-5x^2-19x+10)-2$\par\vspace{6pt}
+d) $b=\frac32$ ; la division par $x-\frac32$ donne $2x^2+4x-16$, reste $-4$ ; on divise par $2$ :\par
+$2x^3+x^2-22x+20=(2x-3)(x^2+2x-8)-4$}
+\end{question}
+
+\begin{question}Même consigne qu'au numéro 1.\par
+\makebox[0.5\linewidth][l]{e) $(12x^4-56x^3+59x^2+9x-18)\div(2x+1)$}\makebox[0.5\linewidth][l]{f) $(6x^3-15x^2-2x+5)\div(2x-5)$}\par
+\makebox[0.5\linewidth][l]{g) $(x^3-2x+1)\div(x-4)$}\makebox[0.5\linewidth][l]{h) $(x^3+2x^2-6x+1)\div(x+2)$}
+\rep{200pt}{e) $12x^4-56x^3+59x^2+9x-18=(2x+1)(6x^3-31x^2+45x-18)$\par\vspace{6pt}
+f) $6x^3-15x^2-2x+5=(2x-5)(3x^2-1)$\par\vspace{6pt}
+g) $x^3-2x+1=(x-4)(x^2+4x+14)+57$ \quad (écris $x^3+0x^2-2x+1$)\par\vspace{6pt}
+h) $x^3+2x^2-6x+1=(x+2)(x^2-6)+13$}
+\end{question}
+
+\begin{question}Divise $x^4-16x^3+4x^2+10x-11$ par chacun des binômes.\par a) $x-2$ \qquad b) $x+4$
+\horner{2}{x^4-16x^3+4x^2+10x-11}{2.4cm}
+\horner{-4}{x^4-16x^3+4x^2+10x-11}{2.4cm}
+\rep{40pt}{a) $x^3-14x^2-24x-38$, reste $-87$ \qquad b) $x^3-20x^2+84x-326$, reste $1293$}
+\end{question}
+
+\begin{question}L'un ou l'autre des binômes du numéro 3 est-il un facteur de $x^4-16x^3+4x^2+10x-11$ ? Explique.
+\rep{40pt}{Non : la division par chaque binôme donne un reste non nul ($-87$ et $1293$). Un binôme est un facteur seulement si le reste est $0$.}
+\end{question}
+
+\begin{reponses}
+\item a) $x^2+3x+2$, R 0 \ b) $2x^2-5x-12$, R 7 \ c) $6x^3-5x^2-19x+10$, R $-2$ \ d) $x^2+2x-8$, R $-4$
+\item e) $6x^3-31x^2+45x-18$, R 0 \ f) $3x^2-1$, R 0 \ g) $x^2+4x+14$, R 57 \ h) $x^2-6$, R 13
+\item a) $x^3-14x^2-24x-38$, R $-87$ \ b) $x^3-20x^2+84x-326$, R 1293
+\item Non
+\end{reponses}
+
+\end{document}

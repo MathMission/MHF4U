@@ -1,0 +1,178 @@
+\documentclass{mmebernatchez}
+\lecon{1.1}\titrelecon{Les fonctions puissances}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\newcommand{\mini}[2]{\begin{tikzpicture}\begin{axis}[mmeb,scale only axis,width=2.3cm,height=1.8cm,clip=true,xtick=\empty,ytick=\empty,grid=none,xlabel={},ylabel={},#1]#2\end{axis}\end{tikzpicture}}
+\begin{document}
+
+\partie{A}{Rappels sur les fonctions}
+
+\begin{aretenir}
+Une relation est une \textbf{fonction} si, pour chaque valeur de $x$, il n'y a qu'\textbf{une seule} valeur de $y$ correspondante.
+Graphiquement, elle réussit le \blanc{5cm}{test de la droite verticale} : une droite verticale coupe le graphique en au plus un point.\par\vspace{4pt}
+Le \blanc{2.6cm}{domaine} est l'ensemble de toutes les valeurs possibles de la variable indépendante $x$.\par
+L'\blanc{2.6cm}{image} est l'ensemble de toutes les valeurs possibles de la variable dépendante $y$.\par
+Le \blanc{2.6cm}{degré} d'une fonction polynomiale est l'exposant le plus élevé de $x$.\par
+Une \blanc{2.6cm}{asymptote} est une droite dont une courbe se rapproche de plus en plus, sans jamais la toucher.
+\end{aretenir}
+
+\begin{exemple}[Fonction ou non ?]
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
+\begin{tikzpicture}\begin{axis}[mmeb,width=6cm,height=5cm,xmin=-0.5,xmax=8.5,ymin=-1.5,ymax=6.5,xtick={2,4,6,8},ytick={2,4,6}]
+\addplot[domain=-1.2:4.4,samples=60] ({(x-2)^2+2},{x});
+\addplot[encre,dashed,line width=0.9pt] coordinates {(6,-1.2)(6,6.2)};
+\pointplein{(axis cs:6,4)}\pointplein{(axis cs:6,0)}
+\node[font=\small,right] at (axis cs:2.2,5.6) {$x=(y-2)^2+2$};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{6pt}
+Cette relation est-elle une fonction ? Justifie.
+\rep{80pt}{Non : la droite verticale $x=6$ coupe le graphique en deux points, $(6,0)$ et $(6,4)$. À $x=6$ correspondent deux valeurs de $y$.}
+\end{minipage}
+\end{exemple}
+
+\begin{exemple}[Domaine, image, degré]
+a) Pour $f(x)=(x-1)^2+3$, donne le domaine et l'image.
+\rep{40pt}{Parabole ouverte vers le haut, sommet $(1,3)$. \ Domaine : $\{x\in\mathbb R\}$ ; \ image : $\{y\in\mathbb R\mid y\ge3\}$}
+b) Quel est le degré de $f(x)=6x^3-3x^2+4x-9$ ?
+\rep{25pt}{Degré $3$}
+c) La fonction $y=\dfrac{1}{x+3}$ a deux asymptotes. Donne leurs équations et explique pourquoi.
+\rep{70pt}{Asymptote verticale $x=-3$ : on ne peut pas diviser par zéro, donc $x\ne-3$.\par
+Asymptote horizontale $y=0$ : une fraction dont le numérateur vaut $1$ ne peut jamais donner $0$. (Si le degré du dénominateur est plus grand que celui du numérateur, l'asymptote horizontale est $y=0$.)}
+\end{exemple}
+
+\partie{B}{Les fonctions polynomiales}
+
+\begin{aretenir}
+Une \textbf{fonction polynomiale} a la forme \quad $f(x)=a_nx^n+a_{n-1}x^{n-1}+\dots+a_2x^2+a_1x+a_0$\par\vspace{2pt}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item $n$ est un nombre entier ($n\ge0$) et $x$ est une variable ;
+\item les \blanc{3.2cm}{coefficients} $a_0,a_1,\dots,a_n$ sont des nombres réels ;
+\item le \blanc{2.2cm}{degré} est $n$, l'exposant le plus élevé de $x$ ;
+\item $a_n$ est le \blanc{4.2cm}{coefficient dominant} ; \ $a_0$ est le \blanc{3.4cm}{terme constant} ;
+\item le domaine est toujours \blanc{3cm}{$\mathbb R$} ; l'image peut être $\mathbb R$, ou avoir une borne inférieure \textbf{ou} une borne supérieure (pas les deux) ;
+\item le graphique n'a \textbf{pas} d'asymptotes ; les fonctions de degré $0$ sont des \blanc{4cm}{droites horizontales}.
+\end{itemize}
+\end{aretenir}
+
+\begin{center}
+\begin{tabular}{ccccc}
+\mini{xmin=-2,xmax=2,ymin=-2,ymax=2}{\addplot[domain=-1.8:1.8]{x};} &
+\mini{xmin=-2,xmax=2,ymin=-1,ymax=3}{\addplot[domain=-1.7:1.7,samples=40]{x^2};} &
+\mini{xmin=-2.5,xmax=2.5,ymin=-3,ymax=3}{\addplot[domain=-2.1:2.2,samples=50]{x^3-3*x};} &
+\mini{xmin=-2.5,xmax=2.5,ymin=-5,ymax=4}{\addplot[domain=-2.3:2.3,samples=60]{x^4-4*x^2};} &
+\mini{xmin=-2.5,xmax=2.5,ymin=-4,ymax=4}{\addplot[domain=-2.2:2.2,samples=60]{0.35*x^5-2*x^3+3*x};}\\
+\small Linéaire ($n=1$) & \small Quadratique ($n=2$) & \small Cubique ($n=3$) & \small Quartique ($n=4$) & \small Quintique ($n=5$)
+\end{tabular}
+\end{center}
+
+\begin{aretenir}
+Une \blanc{3.4cm}{fonction puissance} est le type le plus simple de fonction polynomiale : \quad $f(x)=ax^n$, \ $a\in\mathbb R$, \ $n$ entier.
+\end{aretenir}
+
+\begin{exemple}[Polynomiale ou non ?]
+Lesquelles de ces fonctions sont polynomiales ? Pour celles qui le sont, donne le degré et le coefficient dominant.\par
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{4.3cm}|p{9.6cm}|}\hline
+a) $g(x)=\sin x$ & \rouge{Non (fonction trigonométrique)}\\\hline
+b) $f(x)=2x^4$ & \rouge{Oui (fonction puissance) ; degré $4$ ; coefficient dominant $2$}\\\hline
+c) $y=x^3-5x^2+6x-8$ & \rouge{Oui ; degré $3$ ; coefficient dominant $1$}\\\hline
+d) $g(x)=3^x$ & \rouge{Non (fonction exponentielle : la variable est dans l'exposant)}\\\hline
+\end{tabular}
+\end{exemple}
+
+\partie{C}{La notation d'intervalle}
+
+\begin{aretenir}
+Un ensemble de nombres réels peut s'écrire de trois façons :\par
+1.~sous forme d'inégalité : $-3<x\le5$ \qquad 2.~en notation d'intervalle : $]-3\,;5]$ \qquad 3.~sur une droite numérique :\par
+\begin{center}\begin{tikzpicture}[x=0.75cm]
+\draw[-{Stealth[length=5pt]}] (-6.6,0)--(6.6,0);
+\foreach \k in {-6,...,6}{\draw (\k,0.08)--(\k,-0.08) node[below,font=\footnotesize]{$\k$};}
+\draw[bleu,line width=2pt] (-3,0)--(5,0);
+\draw[bleu,line width=1pt,fill=white] (-3,0) circle (3pt); \fill[bleu] (5,0) circle (3pt);
+\end{tikzpicture}\end{center}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item Les intervalles infinis s'écrivent avec \blanc{1.6cm}{$+\infty$} ou \blanc{1.6cm}{$-\infty$}.
+\item Un crochet \blanc{2.2cm}{fermé} ($[$ ou $]$ tourné vers le nombre) indique que la valeur limite est \textbf{incluse} ; un crochet \blanc{2.2cm}{ouvert} indique qu'elle est \textbf{exclue}.
+\item L'infini est toujours avec un crochet \blanc{2.2cm}{ouvert} : \ $[2\,;+\infty[$.
+\end{itemize}
+\end{aretenir}
+
+\begin{exemple}[Les fonctions puissances courantes]
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+\textbf{Fonction} & \textbf{Graphique} & \textbf{Domaine} & \textbf{Image} & $x\to-\infty$ & $x\to+\infty$\\\hline
+$y=x$ & \raisebox{-0.45\height}{\mini{xmin=-2,xmax=2,ymin=-2,ymax=2,width=2cm,height=1.5cm}{\addplot[domain=-1.8:1.8]{x};}} & \rouge{$\mathbb R$} & \rouge{$\mathbb R$} & \rouge{$y\to-\infty$} & \rouge{$y\to+\infty$}\\\hline
+$y=x^2$ & \raisebox{-0.45\height}{\mini{xmin=-2,xmax=2,ymin=-0.5,ymax=3,width=2cm,height=1.5cm}{\addplot[domain=-1.7:1.7,samples=40]{x^2};}} & \rouge{$\mathbb R$} & \rouge{$[0\,;+\infty[$} & \rouge{$y\to+\infty$} & \rouge{$y\to+\infty$}\\\hline
+$y=x^3$ & \raisebox{-0.45\height}{\mini{xmin=-2,xmax=2,ymin=-3,ymax=3,width=2cm,height=1.5cm}{\addplot[domain=-1.4:1.4,samples=40]{x^3};}} & \rouge{$\mathbb R$} & \rouge{$\mathbb R$} & \rouge{$y\to-\infty$} & \rouge{$y\to+\infty$}\\\hline
+$y=x^4$ & \raisebox{-0.45\height}{\mini{xmin=-2,xmax=2,ymin=-0.5,ymax=3,width=2cm,height=1.5cm}{\addplot[domain=-1.3:1.3,samples=40]{x^4};}} & \rouge{$\mathbb R$} & \rouge{$[0\,;+\infty[$} & \rouge{$y\to+\infty$} & \rouge{$y\to+\infty$}\\\hline
+$y=x^5$ & \raisebox{-0.45\height}{\mini{xmin=-2,xmax=2,ymin=-3,ymax=3,width=2cm,height=1.5cm}{\addplot[domain=-1.24:1.24,samples=40]{x^5};}} & \rouge{$\mathbb R$} & \rouge{$\mathbb R$} & \rouge{$y\to-\infty$} & \rouge{$y\to+\infty$}\\\hline
+$y=x^6$ & \raisebox{-0.45\height}{\mini{xmin=-2,xmax=2,ymin=-0.5,ymax=3,width=2cm,height=1.5cm}{\addplot[domain=-1.2:1.2,samples=40]{x^6};}} & \rouge{$\mathbb R$} & \rouge{$[0\,;+\infty[$} & \rouge{$y\to+\infty$} & \rouge{$y\to+\infty$}\\\hline
+\end{tabular}
+\end{exemple}
+
+\partie{D}{Caractéristiques des fonctions puissances}
+
+\begin{aretenir}
+\textbf{Degré PAIR}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|p{7.4cm}|p{7.4cm}|}\hline
+\textbf{Coefficient dominant positif} ($a>0$) & \textbf{Coefficient dominant négatif} ($a<0$)\\\hline
+Comportement : \rouge{du quadrant 2 au quadrant 1} & Comportement : \rouge{du quadrant 3 au quadrant 4}\\
+\rouge{$x\to\pm\infty$, \ $y\to+\infty$} & \rouge{$x\to\pm\infty$, \ $y\to-\infty$}\\\hline
+Domaine : \rouge{$\mathbb R$} \qquad Image : \rouge{$[0\,;+\infty[$} & Domaine : \rouge{$\mathbb R$} \qquad Image : \rouge{$]-\infty\,;0]$}\\\hline
+\end{tabular}\par\vspace{4pt}
+\textbf{Symétrie par rapport à une droite :} le graphique a une droite verticale $x=a$ qui le partage en deux parties qui sont le reflet l'une de l'autre. Les fonctions puissances de degré pair sont symétriques par rapport à \blanc{3.6cm}{l'axe des $y$ ($x=0$)}.
+\end{aretenir}
+
+\begin{center}
+\mini{xmin=-1.5,xmax=1.5,ymin=-0.5,ymax=2.5,width=3.4cm,height=2.6cm,title={\small $f(x)=2x^4$}}{\addplot[domain=-1.05:1.05,samples=50]{2*x^4};}\qquad
+\mini{xmin=-2,xmax=2,ymin=-3,ymax=0.5,width=3.4cm,height=2.6cm,title={\small $f(x)=-3x^2$}}{\addplot[domain=-1:1,samples=50]{-3*x^2};}
+\end{center}
+
+\begin{aretenir}
+\textbf{Degré IMPAIR}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|p{7.4cm}|p{7.4cm}|}\hline
+\textbf{Coefficient dominant positif} ($a>0$) & \textbf{Coefficient dominant négatif} ($a<0$)\\\hline
+Comportement : \rouge{du quadrant 3 au quadrant 1} & Comportement : \rouge{du quadrant 2 au quadrant 4}\\
+\rouge{$x\to-\infty$, $y\to-\infty$ ; \ $x\to+\infty$, $y\to+\infty$} & \rouge{$x\to-\infty$, $y\to+\infty$ ; \ $x\to+\infty$, $y\to-\infty$}\\\hline
+Domaine : \rouge{$\mathbb R$} \qquad Image : \rouge{$\mathbb R$} & Domaine : \rouge{$\mathbb R$} \qquad Image : \rouge{$\mathbb R$}\\\hline
+\end{tabular}\par\vspace{4pt}
+\textbf{Symétrie par rapport à un point :} chaque partie du graphique d'un côté du point $(a,b)$ peut être tournée de $180°$ pour coïncider avec la partie de l'autre côté. Les fonctions puissances de degré impair sont symétriques par rapport à \blanc{3.2cm}{l'origine $(0,0)$}.
+\end{aretenir}
+
+\begin{center}
+\mini{xmin=-1.2,xmax=1.2,ymin=-2,ymax=2,width=3.4cm,height=2.6cm,title={\small $f(x)=3x^5$}}{\addplot[domain=-0.92:0.92,samples=50]{3*x^5};}\qquad
+\mini{xmin=-1.2,xmax=1.2,ymin=-1.5,ymax=1.5,width=3.4cm,height=2.6cm,title={\small $f(x)=-2x^3$}}{\addplot[domain=-0.9:0.9,samples=50]{-2*x^3};}
+\end{center}
+
+\begin{exemple}[Comportement à l'infini]
+Classe chaque fonction selon son comportement à l'infini. Justifie.\quad
+$y=2x$, \ $y=5x^6$, \ $y=-3x^3$, \ $y=x^7$, \ $y=-\tfrac25x^2$, \ $y=-4x^5$, \ $y=x^{10}$, \ $y=-0{,}5x^8$\par\vspace{4pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{3cm}|p{4.6cm}|p{6.4cm}|}\hline
+\textbf{Comportement} & \textbf{Fonctions} & \textbf{Justification}\\\hline
+Du Q3 au Q1 & \rouge{$y=2x$, \ $y=x^7$} & \rouge{degré impair, $a>0$}\\\hline
+Du Q2 au Q4 & \rouge{$y=-3x^3$, \ $y=-4x^5$} & \rouge{degré impair, $a<0$}\\\hline
+Du Q2 au Q1 & \rouge{$y=5x^6$, \ $y=x^{10}$} & \rouge{degré pair, $a>0$}\\\hline
+Du Q3 au Q4 & \rouge{$y=-\tfrac25x^2$, \ $y=-0{,}5x^8$} & \rouge{degré pair, $a<0$}\\\hline
+\end{tabular}
+\end{exemple}
+
+\begin{exemple}[Analyser une fonction puissance]
+Pour chaque fonction : i) donne le domaine et l'image ; ii) décris le comportement à l'infini ; iii) indique toute symétrie.\par\vspace{4pt}
+\begin{minipage}[t]{0.32\linewidth}\centering a) $y=-x$\par
+\mini{xmin=-3,xmax=3,ymin=-3,ymax=3,width=3cm,height=2.4cm}{\addplot[domain=-2.6:2.6]{-x};}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\centering b) $y=0{,}5x^2$\par
+\mini{xmin=-3,xmax=3,ymin=-0.5,ymax=4.5,width=3cm,height=2.4cm}{\addplot[domain=-2.8:2.8,samples=40]{0.5*x^2};}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\centering c) $y=4x^3$\par
+\mini{xmin=-1.2,xmax=1.2,ymin=-2.5,ymax=2.5,width=3cm,height=2.4cm}{\addplot[domain=-0.8:0.8,samples=40]{4*x^3};}
+\end{minipage}
+\rep{120pt}{a) i) D : $\mathbb R$ ; I : $\mathbb R$ \quad ii) $x\to-\infty$, $y\to+\infty$ ; $x\to+\infty$, $y\to-\infty$ : du Q2 au Q4 \quad iii) symétrie par rapport à l'origine\par\vspace{4pt}
+b) i) D : $\mathbb R$ ; I : $[0\,;+\infty[$ \quad ii) $x\to\pm\infty$, $y\to+\infty$ : du Q2 au Q1 \quad iii) symétrie par rapport à l'axe des $y$ ($x=0$)\par\vspace{4pt}
+c) i) D : $\mathbb R$ ; I : $\mathbb R$ \quad ii) $x\to-\infty$, $y\to-\infty$ ; $x\to+\infty$, $y\to+\infty$ : du Q3 au Q1 \quad iii) symétrie par rapport à l'origine}
+\end{exemple}
+
+\end{document}

@@ -1,0 +1,83 @@
+\documentclass{mmebernatchez}
+\lecon{2.1}\titrelecon{La division de polynômes et le théorème du reste}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\begin{document}
+
+\partie{A}{Rappel : la division longue (diviser, multiplier, soustraire, abaisser)}
+
+\begin{aretenir}
+On répète les étapes jusqu'à ce qu'il n'y ait plus rien à abaisser :\quad \textbf{1.}~diviser \quad \textbf{2.}~multiplier \quad \textbf{3.}~soustraire \quad \textbf{4.}~abaisser.\par\vspace{3pt}
+Tout énoncé de division peut s'écrire de deux façons. Pour $107\div4$ :\quad
+$107=(4)(\blanc{1cm}{26})+\blanc{1cm}{3}$ \quad ou \quad $\dfrac{107}{4}=\blanc{1cm}{26}+\dfrac{\blanc{0.8cm}{3}}{4}$
+\end{aretenir}
+
+\begin{exemple}[Division de nombres]
+Utilise la division longue pour calculer $753\div22$.
+\rep{70pt}{$753\div22=34$ reste $5$ \qquad $753=(22)(34)+5$ \qquad ou \qquad $\dfrac{753}{22}=34+\dfrac{5}{22}$}
+\end{exemple}
+
+\partie{B}{Diviser un polynôme par un binôme}
+
+\begin{aretenir}
+\begin{itemize}[leftmargin=14pt,itemsep=1pt]
+\item Ordonne les termes par degré décroissant ; ajoute $0$ comme coefficient pour toute puissance manquante.
+\item Divise le premier terme du dividende par le premier terme du diviseur : c'est le premier terme du quotient.
+\item Multiplie ce terme par le diviseur, soustrais, abaisse le terme suivant, et recommence.
+\item On s'arrête quand le degré du reste est inférieur au degré du diviseur.
+\end{itemize}
+Le résultat de la division de $P(x)$ par $x-b$ s'écrit
+\[\frac{P(x)}{x-b}=Q(x)+\frac{R}{x-b}\qquad\text{ou}\qquad P(x)=(x-b)\,Q(x)+R\]
+où $Q(x)$ est le \blanc{2cm}{quotient} et $R$ est le \blanc{1.6cm}{reste}. La 2\textsuperscript{e} forme sert à \textbf{vérifier} la division.
+\end{aretenir}
+
+\begin{exemple}[Division longue]
+Divise $3x^3-5x^2-7x-1$ par $x-3$.
+\divlongue{3x^3-5x^2-7x-1}{x-3}{4.2cm}
+\rep{30pt}{$\dfrac{3x^3-5x^2-7x-1}{x-3}=3x^2+4x+5+\dfrac{14}{x-3}$ \qquad ou \qquad $3x^3-5x^2-7x-1=(x-3)(3x^2+4x+5)+14$}
+\end{exemple}
+
+\begin{exemple}[Écrire le résultat de deux façons]
+Trouve le quotient et le reste. Écris l'énoncé qui permet de vérifier la division.\par\vspace{3pt}
+a) $(x^2+5x+7)\div(x+2)$
+\divlongue{x^2+5x+7}{x+2}{2.6cm}
+\rep{25pt}{$x^2+5x+7=(x+2)(x+3)+1$}
+b) $(2x^3-3x^2+8x-12)\div(x-1)$
+\divlongue{2x^3-3x^2+8x-12}{x-1}{4.2cm}
+\rep{25pt}{$2x^3-3x^2+8x-12=(x-1)(2x^2-x+7)-5$}
+c) $(4x^2+9x-12)\div(2x+1)$
+\divlongue{4x^2+9x-12}{2x+1}{2.6cm}
+\rep{30pt}{$\dfrac{4x^2+9x-12}{2x+1}=2x+\dfrac72-\dfrac{31/2}{2x+1}$ \qquad ou \qquad $4x^2+9x-12=(2x+1)\left(2x+\frac72\right)-\frac{31}{2}$}
+\end{exemple}
+
+\begin{exemple}[Une boîte]
+Le volume, en cm$^3$, d'une boîte rectangulaire est $V(x)=x^3+7x^2+14x+8$. Détermine des expressions pour les dimensions possibles de la boîte si la hauteur est $x+2$.
+\divlongue{x^3+7x^2+14x+8}{x+2}{3.6cm}
+\rep{40pt}{Aire de la base : $\dfrac{V(x)}{x+2}=x^2+5x+4=(x+1)(x+4)$\par
+Dimensions possibles : hauteur $x+2$, longueur $x+4$, largeur $x+1$ (en cm)}
+\end{exemple}
+
+\partie{C}{Le théorème du reste}
+
+\begin{aretenir}
+Quand on divise un polynôme $P(x)$ par $x-b$, le reste est \blanc{1.4cm}{$P(b)$}.\par
+Quand on le divise par $ax-b$, le reste est \blanc{1.6cm}{$P\!\left(\frac ba\right)$}, où $a$ et $b$ sont des entiers et $a\ne0$.\par
+\emph{Astuce : $b$ (ou $\frac ba$) est la valeur de $x$ qui annule le diviseur.}
+\end{aretenir}
+
+\begin{exemple}[Appliquer le théorème du reste]
+a) Détermine le reste de la division de $P(x)=2x^3+x^2-3x-6$ par $x+1$.
+\rep{45pt}{$P(-1)=2(-1)^3+(-1)^2-3(-1)-6=-2+1+3-6=-4$ \ : le reste est $-4$.}
+b) Vérifie ta réponse à l'aide de la division longue.
+\divlongue{2x^3+x^2-3x-6}{x+1}{4cm}
+\end{exemple}
+
+\begin{exemple}[Diviseur de la forme $ax-b$]
+Détermine le reste de la division de $P(x)=2x^3+x^2-3x-6$ par $2x-3$.
+\rep{50pt}{$P\!\left(\frac32\right)=2\left(\frac{27}{8}\right)+\frac94-\frac92-6=\frac{27}{4}+\frac94-\frac{18}{4}-\frac{24}{4}=-\frac64=-\frac32$}
+\end{exemple}
+
+\begin{exemple}[Trouver une valeur inconnue]
+Détermine la valeur de $k$ si la division de $3x^4+kx^3-7x-10$ par $x-2$ donne un reste de $8$.
+\rep{55pt}{$P(2)=8$ : \ $3(16)+k(8)-7(2)-10=8$ \ $\Rightarrow$ \ $24+8k=8$ \ $\Rightarrow$ \ $k=-2$}
+\end{exemple}
+
+\end{document}
