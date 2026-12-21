@@ -1,0 +1,34 @@
+\documentclass{mmebernatchez}
+\lecon{7.2}\titrelecon{Le quotient de fonctions linéaires}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\input{rat}
+\begin{document}
+
+\partie{A}{Caractéristiques clés}
+
+\begin{aretenir}[Caractéristiques de $f(x)=\dfrac{ax+b}{cx+d}$]
+\begin{itemize}[leftmargin=14pt,itemsep=2pt]
+\item Si une valeur de $x$ est un zéro du dénominateur \textbf{seulement}, il y a une asymptote verticale : \ $x=$ \blanc{1.2cm}{$-\dfrac dc$}
+\item Si une valeur de $x$ est un zéro du numérateur \textbf{et} du dénominateur, il y a un \blanc{1.6cm}{trou} dans le graphique, et non une asymptote verticale.
+\item L'asymptote horizontale est le rapport des coefficients dominants : \ $y=$ \blanc{1cm}{$\dfrac ac$}
+\item Forme une \blanc{2.4cm}{hyperbole} : les deux branches sont équidistantes du point d'intersection des asymptotes. Une fois qu'on connaît une branche, on peut translater les points pour tracer l'autre.
+\item Abscisse à l'origine (pose $y=0$) : \ $x=$ \blanc{1.2cm}{$-\dfrac ba$} \qquad Ordonnée à l'origine (pose $x=0$) : \ $y=$ \blanc{1cm}{$\dfrac bd$}
+\end{itemize}
+\end{aretenir}
+
+\partie{B}{Tracer le graphique}
+
+\begin{exemple}[]
+Trace le graphique de chaque fonction.\par\vspace{3pt}
+\begin{minipage}[t]{0.49\linewidth}\vspace{0pt}
+a) $f(x)=\dfrac{x-3}{x+2}$\par
+\rouge{AV : $x=-2$ ; AH : $y=1$ ; abscisse $(3,0)$ ; ordonnée $\left(0,-\frac32\right)$}\par
+\gr{xmin=-8,xmax=8,ymin=-8,ymax=8,xtick={-6,-4,...,6},ytick={-6,-4,...,6}}{\addplot[reponse,thick,rat,domain=-8:8]{(x-3)/(x+2)};\av{-2}\addplot[encre!60,dashed,domain=-8:8]{1};}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\vspace{0pt}
+b) $g(x)=\dfrac{2x-3}{x-1}$\par
+\rouge{AV : $x=1$ ; AH : $y=2$ ; abscisse $\left(\frac32,0\right)$ ; ordonnée $(0,3)$}\par
+\gr{xmin=-8,xmax=8,ymin=-8,ymax=8,xtick={-6,-4,...,6},ytick={-6,-4,...,6}}{\addplot[reponse,thick,rat,domain=-8:8]{(2*x-3)/(x-1)};\av{1}\addplot[encre!60,dashed,domain=-8:8]{2};}
+\end{minipage}
+\end{exemple}
+
+\end{document}

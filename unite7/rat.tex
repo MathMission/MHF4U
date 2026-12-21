@@ -1,0 +1,4 @@
+\pgfplotsset{rat/.style={samples=400,unbounded coords=jump,restrict y to domain=-40:40}}
+% \gr{xmin,xmax,ymin,ymax options}{tracés}
+\newcommand{\gr}[2]{\grillegraphe{width=7.2cm,height=6.4cm,#1}{#2}}
+\newcommand{\av}[1]{\addplot[encre!60,dashed] coordinates {(#1,-100)(#1,100)};}

@@ -1,0 +1,36 @@
+\documentclass{mmebernatchez}
+\lecon{7.2}\titrelecon{Le quotient de fonctions linéaires}\typedoc{Devoir}\credit{Kyle Jensen (jensenmath.ca)}
+\input{rat}
+\newcommand{\pb}[4]{\begin{minipage}[t]{0.49\linewidth}\vspace{0pt}#1\par\rouge{\small #4}\par\gr{#2}{#3}\end{minipage}}
+\newcommand{\ah}[1]{\addplot[encre!60,dashed,domain=-30:30]{#1};}
+\begin{document}
+
+\begin{question}Indique l'équation des asymptotes verticale et horizontale de chaque fonction.\par
+a) $p(x)=\dfrac x{x-6}$ \qquad b) $q(x)=\dfrac{3x}{x+4}$ \qquad c) $r(x)=\dfrac{x-1}{x+1}$ \qquad d) $s(x)=\dfrac{5x-2}{2x+3}$
+\rep{40pt}{a) AV $x=6$, AH $y=1$ \quad b) AV $x=-4$, AH $y=3$ \quad c) AV $x=-1$, AH $y=1$ \quad d) AV $x=-1{,}5$, AH $y=2{,}5$}
+\end{question}
+
+\begin{question}Trace le graphique de chaque fonction. Indique les caractéristiques clés (abscisses et ordonnées à l'origine, asymptotes).\par\vspace{3pt}
+\pb{a) $f(x)=\dfrac x{x-5}$}{xmin=-10,xmax=10,ymin=-10,ymax=10,xtick={-8,-4,4,8},ytick={-8,-4,4,8}}{\addplot[reponse,thick,rat,domain=-10:10]{x/(x-5)};\av{5}\ah{1}}{AV $x=5$, AH $y=1$ ; $(0,0)$ ; $(4,-4)$}\hfill
+\pb{b) $c(x)=\dfrac{4x}{x+8}$}{xmin=-20,xmax=20,ymin=-20,ymax=20,xtick={-16,-8,8,16},ytick={-16,-8,8,16}}{\addplot[reponse,thick,rat,domain=-20:20]{4*x/(x+8)};\av{-8}\ah{4}}{AV $x=-8$, AH $y=4$ ; $(0,0)$ ; $(-6,-12)$}
+\end{question}
+
+\begin{question}\pb{c) $k(x)=\dfrac{x+1}{4-x}$}{xmin=-10,xmax=10,ymin=-10,ymax=10,xtick={-8,-4,4,8},ytick={-8,-4,4,8}}{\addplot[reponse,thick,rat,domain=-10:10]{(x+1)/(4-x)};\av{4}\ah{-1}}{AV $x=4$, AH $y=-1$ ; $(-1,0)$ ; $\left(0,\frac14\right)$ ; $(3,4)$}\hfill
+\pb{d) $u(x)=\dfrac{x+2}{4x-5}$}{xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4}}{\addplot[reponse,thick,rat,domain=-5:5]{(x+2)/(4*x-5)};\av{1.25}\ah{0.25}}{AV $x=1{,}25$, AH $y=0{,}25$ ; $(-2,0)$ ; $(0;-0{,}4)$ ; $(1,-3)$}
+\end{question}
+
+\begin{question}\pb{e) $d(x)=\dfrac{-2x-3}{x+5}$}{xmin=-10,xmax=10,ymin=-10,ymax=10,xtick={-8,-4,4,8},ytick={-8,-4,4,8}}{\addplot[reponse,thick,rat,domain=-10:10]{(-2*x-3)/(x+5)};\av{-5}\ah{-2}}{AV $x=-5$, AH $y=-2$ ; $(-1{,}5\,;0)$ ; $(0;-0{,}6)$ ; $(-4,5)$}\hfill
+\pb{f) $m(x)=\dfrac{3x+1}{2x+1}$}{xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,-2,2,4},ytick={-4,-2,2,4}}{\addplot[reponse,thick,rat,domain=-5:5]{(3*x+1)/(2*x+1)};\av{-0.5}\ah{1.5}}{AV $x=-0{,}5$, AH $y=1{,}5$ ; $\left(-\frac13,0\right)$ ; $(0,1)$}
+\end{question}
+
+\begin{question}\pb{g) $g(x)=\dfrac{x-2}{x^2+3x+2}$ \ (utilise une calculatrice graphique ou Desmos)}{xmin=-6,xmax=6,ymin=-6,ymax=6,xtick={-4,-2,2,4},ytick={-4,-2,2,4}}{\addplot[reponse,thick,rat,domain=-6:6]{(x-2)/(x^2+3*x+2)};\av{-2}\av{-1}}{$\frac{x-2}{(x+2)(x+1)}$ : AH $y=0$ ; AV $x=-2$, $x=-1$ ; $(2,0)$ ; $(0,-1)$}
+\end{question}
+
+\begin{reponses}
+\item a) $x=6$, $y=1$ b) $x=-4$, $y=3$ c) $x=-1$, $y=1$ d) $x=-1{,}5$, $y=2{,}5$
+\item a) AV $x=5$, AH $y=1$ b) AV $x=-8$, AH $y=4$
+\item c) AV $x=4$, AH $y=-1$ d) AV $x=1{,}25$, AH $y=0{,}25$
+\item e) AV $x=-5$, AH $y=-2$ f) AV $x=-0{,}5$, AH $y=1{,}5$
+\item g) AH $y=0$, AV $x=-2$ et $x=-1$
+\end{reponses}
+\end{document}

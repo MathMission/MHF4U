@@ -1,0 +1,48 @@
+\documentclass{mmebernatchez}
+\lecon{7.4}\titrelecon{Les fonctions composées}\typedoc{Notes de cours}\credit{Kyle Jensen (jensenmath.ca)}
+\begin{document}
+
+Deux fonctions $f$ et $g$ peuvent être combinées par la \textbf{composition}, représentée par $f(g(x))$ ou $(f\circ g)(x)$. Cela se lit « $f$ rond $g$ ».
+
+\partie{A}{Déterminer la composition de deux fonctions}
+
+\begin{aretenir}
+Pour déterminer $f(g(x))$, on substitue \blanc{1.2cm}{$g(x)$} à $x$ dans \blanc{1.2cm}{$f(x)$}.
+\end{aretenir}
+
+\begin{exemple}[]
+Si $f(x)=x^2$ et $g(x)=x+3$, détermine une équation pour chaque fonction composée, puis trace son graphique.\par
+a) $(f\circ g)(x)$ \qquad b) $(g\circ f)(x)$ \qquad c) $g^{-1}(g(x))$
+\rep{70pt}{a) $f(g(x))=f(x+3)=(x+3)^2$ \qquad b) $g(f(x))=g(x^2)=x^2+3$\par\vspace{4pt}
+c) $g^{-1}$ : $y=x+3$ $\to$ $x=y+3$ $\to$ $g^{-1}(x)=x-3$ ; \ $g^{-1}(g(x))=(x+3)-3=x$}
+\begin{center}
+\begin{tikzpicture}\begin{axis}[mmeb,width=8cm,height=6.4cm,xmin=-7,xmax=4,ymin=-3,ymax=9,xtick={-6,...,3},ytick={-2,...,8}]
+\ifenseignant
+\addplot[reponse,thick,domain=-6.1:0.1,samples=80]{(x+3)^2} node[pos=0.03,right,font=\tiny]{$(f\circ g)(x)$};
+\addplot[bleu,thick,domain=-2.4:2.4,samples=80]{x^2+3} node[pos=0.97,right,font=\tiny]{$(g\circ f)(x)$};
+\addplot[sarcelle,thick,domain=-3:4]{x} node[pos=0.9,above left,font=\tiny]{$g^{-1}(g(x))$};
+\fi
+\end{axis}\end{tikzpicture}
+\end{center}
+\end{exemple}
+
+\partie{B}{Évaluer une fonction composée}
+
+\begin{aretenir}
+Pour évaluer $f(g(x))$ à une valeur précise, évalue d'abord \blanc{1.2cm}{$g(x)$} à cette valeur, puis substitue le résultat dans \blanc{1.2cm}{$f(x)$}.
+\end{aretenir}
+
+\begin{exemple}[]
+Si $u(x)=x^2+3x+2$ et $w(x)=\dfrac1{x-1}$, évalue : \quad a) $(u\circ w)(2)$ \qquad b) $w(u(-3))$
+\rep{50pt}{a) $w(2)=\frac1{2-1}=1$ ; \ $u(1)=1+3+2=6$ \qquad b) $u(-3)=9-9+2=2$ ; \ $w(2)=1$}
+\end{exemple}
+
+\partie{C}{Application}
+
+\begin{exemple}[]
+Le nombre de lapins $R$ dans une réserve faunique en fonction du temps $t$, en années, est modélisé par $R(t)=50\cos(t)+100$. Le nombre de loups $W$ est modélisé par $W(t)=0{,}2\,R(t-2)$. Détermine l'équation complète de $W(t)$.
+\rep{55pt}{$R(t-2)=50\cos(t-2)+100$\par
+$W(t)=0{,}2\left[50\cos(t-2)+100\right]=10\cos(t-2)+20$}
+\end{exemple}
+
+\end{document}
