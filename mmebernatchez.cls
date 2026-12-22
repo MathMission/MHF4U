@@ -164,4 +164,19 @@
 % Division longue / synthétique : affichée en couleur dans la version enseignante, espace vide pour l'élève
 \newcommand{\divlongue}[3]{\par\begin{center}\ifenseignant{\color{reponse}\polylongdiv{#1}{#2}}\else\vspace*{#3}\fi\end{center}\par}
 \newcommand{\horner}[3]{\par\begin{center}\ifenseignant{\color{reponse}\polyhornerscheme[x=#1]{#2}}\else\vspace*{#3}\fi\end{center}\par}
+% ---------- documents convertis (révisions d.examen) ----------
+\RequirePackage{colortbl}\RequirePackage{cancel}
+\providecommand{\degree}{^{\circ}}
+\RequirePackage{hyperref}\hypersetup{hidelinks}
+% image différente pour l'élève (à compléter) et l'enseignante (solution)
+\newcommand{\imgpaire}[3]{\ifenseignant\includegraphics[width=#1]{#3}\else\includegraphics[width=#1]{#2}\fi}
+% image de solution seulement : espace vide de la même taille pour l'élève
+\newcommand{\imgsol}[2]{\ifenseignant\includegraphics[width=#1]{#2}\else\phantom{\includegraphics[width=#1]{#2}}\fi}
+\newcommand{\etiq}[1]{{\sffamily\bfseries\color{sarcelle}#1}}
+\newcommand{\num}[1]{{\sffamily\bfseries\color{sarcelle}#1}}
+\newcommand{\soustitre}[1]{\par\Needspace{5\baselineskip}\vspace{8pt}{\fontsize{14}{17}\selectfont\titrefont\color{sarcelle}#1}\par\nobreak\vspace{4pt}}
+% \blanclong{réponse} : longue réponse dans le texte — rouge (enseignante), lignes (élève)
+\newcommand{\blanclong}[1]{\ifenseignant\textcolor{reponse}{#1}\else\begingroup\setbox0\hbox{#1}\dimen0=\wd0\relax
+  \leavevmode\hrulefill\par\advance\dimen0 by -0.45\linewidth
+  \loop\ifdim\dimen0>0pt \noindent\rule{0pt}{1.8em}\hrulefill\par\advance\dimen0 by -\linewidth\repeat\endgroup\fi}
 \endinput
